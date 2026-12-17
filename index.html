@@ -1727,6 +1727,241 @@
       border-color: var(--accent-green);
       color: var(--accent-green);
     }
+
+    /* Cloud Sync UI */
+    .btn-icon.cloud-signed-in {
+      border-color: var(--accent-green);
+      box-shadow: 0 0 0 1px var(--accent-green-glow);
+      position: relative;
+    }
+
+    .btn-icon.cloud-signed-in::after {
+      content: '';
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-green);
+    }
+
+    .cloud-sync-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cloud-sync-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cloud-user-info {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .cloud-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(59, 130, 246, 0.16);
+      color: var(--accent-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .cloud-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cloud-user-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .cloud-user-name {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cloud-user-sub {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn-google-signin {
+      width: 100%;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-google-signin:hover {
+      border-color: var(--accent-blue);
+    }
+
+    .btn-google-signin:active {
+      transform: scale(0.98);
+    }
+
+    /* Pace Mode Selector */
+    .pace-mode-selector {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .pace-target-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .pace-target-row label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .pace-hint-text {
+      margin-top: 8px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .pace-hint-text strong {
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+    }
+
+    /* Formula & Early Finish Badges */
+    .formula-badge {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      color: var(--accent-primary);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: var(--radius-sm);
+      margin-left: 5px;
+      vertical-align: middle;
+    }
+
+    .early-finish-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      color: var(--accent-blue);
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .history-early-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 1px 6px;
+      border-radius: var(--radius-sm);
+      background: rgba(59, 130, 246, 0.14);
+      color: var(--accent-blue);
+      font-size: 0.68rem;
+      font-weight: 800;
+      margin-left: 4px;
+    }
+
+    .finish-partial-sub {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--accent-green);
+      margin-top: 2px;
+    }
+
+    /* Partial Round Input Card on Finish Screen */
+    .partial-round-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .partial-ex-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 6px 8px;
+    }
+
+    .partial-ex-name {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .partial-ex-cap {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-left: 4px;
+    }
   </style>
 </head>
 <body>
@@ -1751,6 +1986,9 @@
       </button>
       <button class="btn-icon" id="btn-theme-toggle" title="Смена темы (Dark, OLED, Cyber, Light)" aria-label="Тема">
         🌓
+      </button>
+      <button class="btn-icon" id="btn-cloud-sync" title="Google Облако и синхронизация" aria-label="Google Облако">
+        ☁️
       </button>
       <button class="btn-icon" id="btn-open-history" title="История тренировок" aria-label="История">
         📋
@@ -1811,6 +2049,28 @@
         <label for="input-custom-minutes">Свое время (мин):</label>
         <input type="number" id="input-custom-minutes" class="input-number" min="1" max="180" value="20" />
       </div>
+    </section>
+
+    <!-- Pace Reference Mode Setup -->
+    <section class="card">
+      <div class="card-header">
+        <span class="card-title">Ориентир темпа</span>
+        <span class="stat-box-val" style="font-size: 0.85rem; color: var(--accent-blue);" id="pace-target-split-badge">по рекорду</span>
+      </div>
+      <div class="pace-mode-selector" id="pace-mode-selector">
+        <button type="button" class="btn-pill active" data-pace-mode="record">Рекорд</button>
+        <button type="button" class="btn-pill" data-pace-mode="target">Цель</button>
+        <button type="button" class="btn-pill" data-pace-mode="session">Текущий ср.</button>
+      </div>
+      <div class="pace-target-row" id="pace-target-row" style="display:none;">
+        <label for="input-target-rounds">Цель на тренировку (кругов):</label>
+        <div class="stepper">
+          <button type="button" class="btn-step" id="btn-target-minus">−</button>
+          <input type="number" id="input-target-rounds" class="reps-input" min="1" max="300" value="18" />
+          <button type="button" class="btn-step" id="btn-target-plus">+</button>
+        </div>
+      </div>
+      <div class="pace-hint-text" id="pace-mode-hint">Сравнивает круг со средним темпом лучшего результата этой программы</div>
     </section>
 
     <!-- Exercises Setup -->
@@ -1914,7 +2174,18 @@
       <div class="finish-headline">ТРЕНИРОВКА ЗАВЕРШЕНА</div>
       <div class="finish-rounds-big" id="finish-rounds-count">0</div>
       <div class="finish-rounds-label" id="finish-rounds-text">ПОЛНЫХ КРУГОВ</div>
+      <div class="finish-partial-sub" id="finish-partial-sub" style="display:none;"></div>
+      <div id="finish-early-meta"></div>
       <div id="finish-record-badge-container"></div>
+    </div>
+
+    <!-- Partial Final Round Reps Card -->
+    <div class="card" id="finish-partial-card">
+      <div class="card-header" style="margin-bottom: 6px;">
+        <span class="card-title">Неполный последний круг</span>
+        <span id="finish-partial-summary" style="font-size: 0.78rem; font-weight: 800; color: var(--accent-green);">+0 повт.</span>
+      </div>
+      <div class="partial-round-list" id="finish-partial-list"></div>
     </div>
 
     <!-- Exercises Reps Summary -->
@@ -2011,6 +2282,9 @@
         <div class="history-kpi-row" id="history-kpi-row"></div>
         <div class="history-chart-wrap" id="history-progress-chart"></div>
       </div>
+
+      <!-- Google Cloud Sync Section -->
+      <div class="cloud-sync-box" id="history-cloud-box"></div>
 
       <!-- Backup & Restore Section -->
       <div class="history-backup-box">
@@ -2312,9 +2586,23 @@
   </div>
 </div>
 
+<!-- MODAL: GOOGLE CLOUD SYNC -->
+<div class="modal-backdrop" id="modal-cloud-sync" role="dialog" aria-modal="true" aria-labelledby="cloud-modal-title">
+  <div class="modal-dialog" style="max-width: 390px;">
+    <div class="modal-header">
+      <div class="modal-title" id="cloud-modal-title">☁️ Google Облако</div>
+      <button type="button" class="btn-icon" id="btn-close-cloud-modal" style="width: 32px; height: 32px;">✕</button>
+    </div>
+    <div class="modal-body" id="cloud-modal-body">
+      <!-- Rendered dynamically -->
+    </div>
+  </div>
+</div>
+
 <!-- Toast -->
 <div class="toast" id="toast-message"></div>
 
+<script type="module" src="./cloud-sync.js"></script>
 <script>
 (function() {
   'use strict';
@@ -2329,6 +2617,8 @@
   const STORAGE_KEY_PRESETS = 'amrap_custom_presets_v2';
   const STORAGE_KEY_AUTO_BACKUP = 'amrap_auto_backup_v1';
   const STORAGE_KEY_LAST_BACKUP = 'amrap_last_backup_at_v1';
+  const STORAGE_KEY_PACE_MODE = 'amrap_pace_mode_v1';
+  const STORAGE_KEY_TARGET_ROUNDS = 'amrap_target_rounds_v1';
   const ROUND_COOLDOWN_MS = 2500;
 
   const DEFAULT_VOICE_PREFS = {
@@ -2402,6 +2692,8 @@
     voicePrefs: { ...DEFAULT_VOICE_PREFS },
     autoBackupEnabled: true,
     lastBackupAt: '',
+    paceMode: 'record', // 'record' | 'target' | 'session'
+    targetRounds: 0,
     theme: 'dark', // 'dark', 'oled', 'cyber', 'light'
     customPresets: []
   };
@@ -2411,6 +2703,56 @@
     metric: 'rounds' // 'rounds' | 'pace'
   };
   let editingPresetId = null;
+  let currentFinishRecordId = null;
+  let currentFinishPartialReps = []; // [{ name, reps, cap }]
+  let cloudStateCache = { initialized: false, authReady: false, user: null, syncStatus: 'idle', lastSyncedAt: null, initError: null };
+  let cloudSyncedUid = null;
+
+  function getFormulaKey(exercises) {
+    if (!Array.isArray(exercises) || exercises.length === 0) return '';
+    return exercises.map(e => Math.max(0, parseInt(e && (e.repsPerRound ?? e.reps)) || 0)).join('/');
+  }
+
+  function getRecordFormulaKey(record) {
+    if (!record) return '';
+    if (typeof record.formulaKey === 'string' && record.formulaKey.trim()) return record.formulaKey.trim();
+    return getFormulaKey(record.exercises);
+  }
+
+  function isEarlyFinishRecord(record) {
+    if (!record) return false;
+    if (typeof record.earlyFinish === 'boolean') return record.earlyFinish;
+    const plannedMs = (Number(record.presetMinutes) || 0) * 60000;
+    const actualMs = Number(record.totalDurationMs) || 0;
+    return plannedMs > 0 && actualMs > 0 && actualMs < plannedMs - 30000;
+  }
+
+  function getProjectedFullRounds(record) {
+    if (!record || !record.presetMinutes) return null;
+    const plannedMs = record.presetMinutes * 60000;
+    if (record.avgSplitMs > 0) {
+      return plannedMs / record.avgSplitMs;
+    }
+    if (record.totalDurationMs > 0 && record.completedRounds > 0) {
+      return record.completedRounds * (plannedMs / record.totalDurationMs);
+    }
+    return null;
+  }
+
+  function getCurrentSettingsForCloud() {
+    return {
+      theme: state.theme,
+      soundEnabled: state.soundEnabled,
+      voiceEnabled: state.voiceEnabled,
+      autoBackupEnabled: state.autoBackupEnabled,
+      paceMode: state.paceMode,
+      targetRounds: state.targetRounds,
+      workoutName: state.workoutName,
+      durationMinutes: state.durationMinutes,
+      exercises: state.exercises,
+      voicePrefs: state.voicePrefs
+    };
+  }
 
   // Persisted workout snapshot is namespaced to this app; it never touches other apps' storage.
   const STORAGE_KEY_ACTIVE_WORKOUT = 'amrap_active_workout_v1';
@@ -2947,13 +3289,26 @@
     const savedLastBackup = readLocalStr(STORAGE_KEY_LAST_BACKUP);
     if (savedLastBackup) state.lastBackupAt = savedLastBackup;
 
+    const savedPaceMode = readLocalStr(STORAGE_KEY_PACE_MODE);
+    if (savedPaceMode && ['record', 'target', 'session'].includes(savedPaceMode)) {
+      state.paceMode = savedPaceMode;
+    }
+
+    const savedTargetRounds = readLocalStr(STORAGE_KEY_TARGET_ROUNDS);
+    if (savedTargetRounds !== null) {
+      const parsedTarget = parseInt(savedTargetRounds);
+      if (Number.isFinite(parsedTarget) && parsedTarget >= 0 && parsedTarget <= 300) {
+        state.targetRounds = parsedTarget;
+      }
+    }
+
     applyTheme();
     updateTogglesUI();
     syncVoiceSettingsModalUI();
     syncBackupUI();
   }
 
-  function saveSettings(skipMirror = false) {
+  function saveSettings(skipMirror = false, skipCloud = false) {
     try {
       localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify({
         workoutName: state.workoutName,
@@ -2966,9 +3321,14 @@
       localStorage.setItem(STORAGE_KEY_VOICE, state.voiceEnabled.toString());
       localStorage.setItem(STORAGE_KEY_VOICE_PREFS, JSON.stringify(state.voicePrefs));
       localStorage.setItem(STORAGE_KEY_AUTO_BACKUP, state.autoBackupEnabled.toString());
+      localStorage.setItem(STORAGE_KEY_PACE_MODE, state.paceMode);
+      localStorage.setItem(STORAGE_KEY_TARGET_ROUNDS, String(state.targetRounds || 0));
       if (state.lastBackupAt) localStorage.setItem(STORAGE_KEY_LAST_BACKUP, state.lastBackupAt);
     } catch (e) {}
     if (!skipMirror) saveDurableSnapshot();
+    if (!skipCloud && window.AMRAPCloud) {
+      window.AMRAPCloud.scheduleSettingsSync(getCurrentSettingsForCloud());
+    }
   }
 
   function applyTheme() {
@@ -3023,7 +3383,7 @@
   function buildBackupPayload() {
     return {
       app: 'AMRAP-Timer',
-      version: 1,
+      version: 2,
       exportedAt: new Date().toISOString(),
       history: getHistory(),
       customPresets: state.customPresets,
@@ -3034,6 +3394,8 @@
         theme: state.theme,
         soundEnabled: state.soundEnabled,
         voiceEnabled: state.voiceEnabled,
+        paceMode: state.paceMode,
+        targetRounds: state.targetRounds,
         voicePrefs: state.voicePrefs
       }
     };
@@ -3119,14 +3481,23 @@
       }
     });
 
-    // Restore full settings (theme, voice, sound, active workout) on recovery or explicit import
+    // Restore full settings (theme, voice, sound, paceMode, active workout) on recovery or explicit import
     if (incomingSettings) {
       if (incomingSettings.voicePrefs && typeof incomingSettings.voicePrefs === 'object') {
         state.voicePrefs = { ...DEFAULT_VOICE_PREFS, ...incomingSettings.voicePrefs };
       }
-      if (incomingSettings.theme) state.theme = incomingSettings.theme;
+      if (incomingSettings.theme && ['dark', 'oled', 'cyber', 'light'].includes(incomingSettings.theme)) {
+        state.theme = incomingSettings.theme;
+      }
       if (typeof incomingSettings.soundEnabled === 'boolean') state.soundEnabled = incomingSettings.soundEnabled;
       if (typeof incomingSettings.voiceEnabled === 'boolean') state.voiceEnabled = incomingSettings.voiceEnabled;
+      if (typeof incomingSettings.autoBackupEnabled === 'boolean') state.autoBackupEnabled = incomingSettings.autoBackupEnabled;
+      if (incomingSettings.paceMode && ['record', 'target', 'session'].includes(incomingSettings.paceMode)) {
+        state.paceMode = incomingSettings.paceMode;
+      }
+      if (Number.isFinite(Number(incomingSettings.targetRounds)) && Number(incomingSettings.targetRounds) >= 0) {
+        state.targetRounds = Math.min(300, Math.round(Number(incomingSettings.targetRounds)));
+      }
       if (options.restoreAllSettings || hadEmptyHistory) {
         if (incomingSettings.workoutName) state.workoutName = incomingSettings.workoutName;
         if (incomingSettings.durationMinutes) state.durationMinutes = incomingSettings.durationMinutes;
@@ -3138,11 +3509,15 @@
 
     applyTheme();
     updateTogglesUI();
-    saveSettings();
+    saveSettings(false, !!options.fromCloud);
     syncVoiceSettingsModalUI();
     syncBackupUI();
     updateSetupUI();
     renderHistoryModalContent();
+
+    if (!options.fromCloud && window.AMRAPCloud && cloudStateCache.user && (addedHistoryCount > 0 || addedPresetsCount > 0)) {
+      triggerCloudSync(true);
+    }
 
     if (!silent) {
       if (addedHistoryCount > 0 || addedPresetsCount > 0) {
@@ -3162,6 +3537,9 @@
     try { localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(history)); } catch (e) {}
     saveDurableSnapshot();
     updateOverviewStats();
+    if (window.AMRAPCloud && cloudStateCache.user) {
+      window.AMRAPCloud.saveWorkoutToCloud(record, getCurrentSettingsForCloud()).catch(() => {});
+    }
     if (state.autoBackupEnabled && record.completedRounds > 0) {
       exportBackupFile(true);
     }
@@ -3208,6 +3586,7 @@
   const btnVoiceToggle = document.getElementById('btn-voice-toggle');
   const btnSoundToggle = document.getElementById('btn-sound-toggle');
   const btnThemeToggle = document.getElementById('btn-theme-toggle');
+  const btnCloudSync = document.getElementById('btn-cloud-sync');
   const btnOpenHistory = document.getElementById('btn-open-history');
 
   const statTodayRounds = document.getElementById('stat-today-rounds');
@@ -3220,6 +3599,13 @@
   const durationDisplay = document.getElementById('duration-display');
   const inputCustomMinutes = document.getElementById('input-custom-minutes');
   const durationPills = document.querySelectorAll('.duration-selector .btn-pill');
+  const paceModeSelector = document.getElementById('pace-mode-selector');
+  const paceTargetSplitBadge = document.getElementById('pace-target-split-badge');
+  const paceTargetRow = document.getElementById('pace-target-row');
+  const btnTargetMinus = document.getElementById('btn-target-minus');
+  const btnTargetPlus = document.getElementById('btn-target-plus');
+  const inputTargetRounds = document.getElementById('input-target-rounds');
+  const paceModeHint = document.getElementById('pace-mode-hint');
   const exerciseListContainer = document.getElementById('exercise-list-container');
   const totalRoundRepsCount = document.getElementById('total-round-reps-count');
   const btnAddExercise = document.getElementById('btn-add-exercise');
@@ -3255,7 +3641,12 @@
   // Finish Screen
   const finishRoundsCount = document.getElementById('finish-rounds-count');
   const finishRoundsText = document.getElementById('finish-rounds-text');
+  const finishPartialSub = document.getElementById('finish-partial-sub');
+  const finishEarlyMeta = document.getElementById('finish-early-meta');
   const finishRecordBadgeContainer = document.getElementById('finish-record-badge-container');
+  const finishPartialCard = document.getElementById('finish-partial-card');
+  const finishPartialSummary = document.getElementById('finish-partial-summary');
+  const finishPartialList = document.getElementById('finish-partial-list');
   const finishTotalRepsSum = document.getElementById('finish-total-reps-sum');
   const finishExerciseRepsList = document.getElementById('finish-exercise-reps-list');
   const finishTotalTime = document.getElementById('finish-total-time');
@@ -3277,6 +3668,10 @@
   const btnCloseHistory = document.getElementById('btn-close-history');
   const btnCloseHistoryFooter = document.getElementById('btn-close-history-footer');
   const historyItemsContainer = document.getElementById('history-items-container');
+  const historyCloudBox = document.getElementById('history-cloud-box');
+  const modalCloudSync = document.getElementById('modal-cloud-sync');
+  const btnCloseCloudModal = document.getElementById('btn-close-cloud-modal');
+  const cloudModalBody = document.getElementById('cloud-modal-body');
   const historyProgressBox = document.getElementById('history-progress-box');
   const historyMetricTabs = document.getElementById('history-metric-tabs');
   const historyFilterBar = document.getElementById('history-filter-bar');
@@ -3431,6 +3826,9 @@
     state.customPresets.push(newPreset);
     state.workoutName = name;
     saveSettings();
+    if (window.AMRAPCloud && cloudStateCache.user) {
+      window.AMRAPCloud.savePresetToCloud(newPreset, getCurrentSettingsForCloud()).catch(() => {});
+    }
     updateSetupUI();
     modalSavePreset.classList.remove('active');
     showToast(`Шаблон "${name}" сохранён!`);
@@ -3460,7 +3858,11 @@
     if (state.workoutName === oldName) {
       state.workoutName = newName;
     }
+    const updatedPreset = state.customPresets[idx];
     saveSettings();
+    if (window.AMRAPCloud && cloudStateCache.user) {
+      window.AMRAPCloud.savePresetToCloud(updatedPreset, getCurrentSettingsForCloud()).catch(() => {});
+    }
     updateSetupUI();
     closeManagePresetModal();
     showToast(`WOD обновлён: "${newName}"`);
@@ -3468,15 +3870,53 @@
 
   btnDeletePreset.addEventListener('click', () => {
     if (!editingPresetId) return;
-    const target = state.customPresets.find(p => p.id === editingPresetId);
-    state.customPresets = state.customPresets.filter(p => p.id !== editingPresetId);
+    const deletedId = editingPresetId;
+    const target = state.customPresets.find(p => p.id === deletedId);
+    state.customPresets = state.customPresets.filter(p => p.id !== deletedId);
     saveSettings();
+    if (window.AMRAPCloud && cloudStateCache.user) {
+      window.AMRAPCloud.deletePresetFromCloud(deletedId).catch(() => {});
+    }
     updateSetupUI();
     closeManagePresetModal();
     showToast(target ? `Шаблон "${target.name}" удалён` : 'Шаблон удалён');
   });
 
   // SETUP UI
+  function updatePaceModeUI() {
+    const formula = getFormulaKey(state.exercises);
+    const ref = findHistoryReference(state.workoutName, state.durationMinutes, formula);
+    const mode = state.paceMode || 'record';
+
+    paceModeSelector.querySelectorAll('.btn-pill').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.paceMode === mode);
+    });
+
+    const effectiveTarget = state.targetRounds > 0
+      ? state.targetRounds
+      : (ref.recordRounds > 0 ? ref.recordRounds + 1 : 15);
+    inputTargetRounds.value = effectiveTarget;
+    paceTargetRow.style.display = mode === 'target' ? 'flex' : 'none';
+
+    if (mode === 'target') {
+      const targetSplitMs = (state.durationMinutes * 60000) / Math.max(1, effectiveTarget);
+      paceTargetSplitBadge.textContent = `${formatDurationMs(targetSplitMs)} / круг`;
+      paceModeHint.innerHTML = `Цель: <strong>${effectiveTarget} ${pluralRu(effectiveTarget, 'круг', 'круга', 'кругов')}</strong> за ${state.durationMinutes} мин — держи круг по <strong>${formatDurationMs(targetSplitMs)}</strong> (без ложных задержек из-за быстрого старта)`;
+    } else if (mode === 'record') {
+      if (ref.avgSplitMs > 0) {
+        const schemeTag = ref.exactFormulaMatch && formula ? ` (${formula})` : '';
+        paceTargetSplitBadge.textContent = `${formatDurationMs(ref.avgSplitMs)} / круг`;
+        paceModeHint.innerHTML = `Ориентир — рекорд${schemeTag}: <strong>${ref.recordRounds} кр · ${formatDurationMs(ref.avgSplitMs)}/кр</strong>. Опережение и задержка считаются от него.`;
+      } else {
+        paceTargetSplitBadge.textContent = 'авто';
+        paceModeHint.textContent = 'Рекорда для этой схемы ещё нет — в 1-й тренировке ориентиром будет твой средний темп.';
+      }
+    } else {
+      paceTargetSplitBadge.textContent = 'по текущему ср.';
+      paceModeHint.textContent = 'Сравнивает каждый круг со средним временем уже пройденных кругов текущей тренировки.';
+    }
+  }
+
   function updateSetupUI() {
     setupTitle.textContent = state.workoutName || `${state.durationMinutes} MIN AMRAP`;
     headerWorkoutName.textContent = state.workoutName || `${state.durationMinutes} MIN AMRAP`;
@@ -3489,6 +3929,7 @@
 
     renderExerciseList();
     renderPresets();
+    updatePaceModeUI();
     updateOverviewStats();
   }
 
@@ -3498,7 +3939,7 @@
       totalReps += ex.reps;
       return `
         <div class="exercise-item" data-index="${idx}">
-          <input type="text" class="exercise-name-input" value="${ex.name}" placeholder="Название упражнения" data-index="${idx}" />
+          <input type="text" class="exercise-name-input" value="${escapeHtml(ex.name)}" placeholder="Название упражнения" data-index="${idx}" />
           <div class="stepper">
             <button type="button" class="btn-step btn-minus" data-index="${idx}">−</button>
             <input type="number" class="reps-input" value="${ex.reps}" min="1" max="999" data-index="${idx}" />
@@ -3509,8 +3950,45 @@
       `;
     }).join('');
 
-    totalRoundRepsCount.textContent = `${totalReps} повт/круг`;
+    const formula = getFormulaKey(state.exercises);
+    totalRoundRepsCount.textContent = formula ? `${formula} · ${totalReps} повт/круг` : `${totalReps} повт/круг`;
   }
+
+  // Pace mode events
+  paceModeSelector.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-pace-mode]');
+    if (!btn) return;
+    const mode = btn.dataset.paceMode;
+    if (!['record', 'target', 'session'].includes(mode)) return;
+    state.paceMode = mode;
+    if (mode === 'target' && (!state.targetRounds || state.targetRounds <= 0)) {
+      const ref = findHistoryReference(state.workoutName, state.durationMinutes, getFormulaKey(state.exercises));
+      state.targetRounds = ref.recordRounds > 0 ? ref.recordRounds + 1 : 15;
+    }
+    saveSettings();
+    updatePaceModeUI();
+  });
+
+  btnTargetMinus.addEventListener('click', () => {
+    const cur = parseInt(inputTargetRounds.value) || 15;
+    state.targetRounds = Math.max(1, cur - 1);
+    saveSettings();
+    updatePaceModeUI();
+  });
+
+  btnTargetPlus.addEventListener('click', () => {
+    const cur = parseInt(inputTargetRounds.value) || 15;
+    state.targetRounds = Math.min(300, cur + 1);
+    saveSettings();
+    updatePaceModeUI();
+  });
+
+  inputTargetRounds.addEventListener('change', (e) => {
+    const val = Math.max(1, Math.min(300, parseInt(e.target.value) || 15));
+    state.targetRounds = val;
+    saveSettings();
+    updatePaceModeUI();
+  });
 
   // Duration pill clicks
   durationPills.forEach(pill => {
@@ -3539,16 +4017,19 @@
       if (state.exercises[idx].reps > 1) {
         state.exercises[idx].reps -= 1;
         renderExerciseList();
+        updatePaceModeUI();
         saveSettings();
       }
     } else if (target.classList.contains('btn-plus')) {
       state.exercises[idx].reps += 1;
       renderExerciseList();
+      updatePaceModeUI();
       saveSettings();
     } else if (target.classList.contains('btn-del-exercise')) {
       if (state.exercises.length > 1) {
         state.exercises.splice(idx, 1);
         renderExerciseList();
+        updatePaceModeUI();
         saveSettings();
       } else {
         showToast('Должно остаться хотя бы одно упражнение');
@@ -3567,7 +4048,10 @@
     } else if (target.classList.contains('reps-input')) {
       const val = parseInt(target.value) || 1;
       state.exercises[idx].reps = Math.max(1, val);
-      totalRoundRepsCount.textContent = `${state.exercises.reduce((a, b) => a + b.reps, 0)} повт/круг`;
+      const formula = getFormulaKey(state.exercises);
+      const totalReps = state.exercises.reduce((a, b) => a + b.reps, 0);
+      totalRoundRepsCount.textContent = formula ? `${formula} · ${totalReps} повт/круг` : `${totalReps} повт/круг`;
+      updatePaceModeUI();
       saveSettings();
     }
   });
@@ -3649,30 +4133,65 @@
     }, 1000);
   }
 
-  function findHistoryReference(workoutName, durationMinutes) {
+  function findHistoryReference(workoutName, durationMinutes, formulaKey = '') {
     const history = getHistory();
-    const matching = history.filter(item =>
+    const normName = (workoutName || '').trim().toLowerCase();
+    const normFormula = (formulaKey || '').trim();
+    const sameWod = history.filter(item =>
       item &&
       item.completedRounds > 0 &&
       item.presetMinutes === durationMinutes &&
-      (item.workoutName || '').trim().toLowerCase() === (workoutName || '').trim().toLowerCase()
+      (item.workoutName || '').trim().toLowerCase() === normName
     );
-    if (matching.length > 0) {
-      matching.sort((a, b) => (b.completedRounds - a.completedRounds) || ((a.avgSplitMs || 999999) - (b.avgSplitMs || 999999)));
+    const exactFormulaMatches = normFormula
+      ? sameWod.filter(item => getRecordFormulaKey(item) === normFormula)
+      : [];
+    const pool = exactFormulaMatches.length > 0 ? exactFormulaMatches : sameWod;
+
+    if (pool.length > 0) {
+      pool.sort((a, b) =>
+        (b.completedRounds - a.completedRounds) ||
+        ((b.partialRepsTotal || 0) - (a.partialRepsTotal || 0)) ||
+        ((a.avgSplitMs || 999999) - (b.avgSplitMs || 999999))
+      );
       return {
-        avgSplitMs: matching[0].avgSplitMs || 0,
-        recordRounds: matching[0].completedRounds || 0
+        avgSplitMs: pool[0].avgSplitMs || 0,
+        recordRounds: pool[0].completedRounds || 0,
+        exactFormulaMatch: exactFormulaMatches.length > 0
       };
     }
     const overallRecord = history.reduce((max, item) => Math.max(max, item.completedRounds || 0), 0);
-    return { avgSplitMs: 0, recordRounds: overallRecord };
+    return { avgSplitMs: 0, recordRounds: overallRecord, exactFormulaMatch: false };
+  }
+
+  function getPaceRefMeta() {
+    const mode = workout.paceMode || state.paceMode || 'record';
+    if (mode === 'target' && workout.targetRounds > 0) {
+      return {
+        ms: workout.durationMs / workout.targetRounds,
+        shortLabel: 'цель'
+      };
+    }
+    if (mode === 'record' && workout.historyRefAvgMs > 0) {
+      return {
+        ms: workout.historyRefAvgMs,
+        shortLabel: 'рекорд'
+      };
+    }
+    if (workout.roundSplits.length > 0) {
+      return {
+        ms: workout.roundSplits.reduce((acc, s) => acc + s.durationMs, 0) / workout.roundSplits.length,
+        shortLabel: 'ср.'
+      };
+    }
+    return {
+      ms: workout.historyRefAvgMs || 0,
+      shortLabel: workout.historyRefAvgMs > 0 ? 'рекорд' : ''
+    };
   }
 
   function getReferenceSplitMs() {
-    if (workout.roundSplits.length > 0) {
-      return workout.roundSplits.reduce((acc, s) => acc + s.durationMs, 0) / workout.roundSplits.length;
-    }
-    return workout.historyRefAvgMs || 0;
+    return getPaceRefMeta().ms;
   }
 
   function getCurrentRoundElapsedMs(now = Date.now()) {
@@ -3709,7 +4228,11 @@
     clearRoundCooldown();
     const durationMs = state.durationMinutes * 60 * 1000;
     const now = Date.now();
-    const histRef = findHistoryReference(state.workoutName, state.durationMinutes);
+    const formulaKey = getFormulaKey(state.exercises);
+    const histRef = findHistoryReference(state.workoutName, state.durationMinutes, formulaKey);
+    const activeTargetRounds = state.paceMode === 'target'
+      ? (state.targetRounds > 0 ? state.targetRounds : (histRef.recordRounds > 0 ? histRef.recordRounds + 1 : 15))
+      : 0;
 
     workout = {
       active: true,
@@ -3722,6 +4245,9 @@
       completedRounds: 0,
       roundSplits: [],
       lastRoundTimestamp: now,
+      formulaKey: formulaKey,
+      paceMode: state.paceMode || 'record',
+      targetRounds: activeTargetRounds,
       historyRefAvgMs: histRef.avgSplitMs,
       previousRecordRounds: histRef.recordRounds,
       lastSpokenRoundSec: 0,
@@ -3943,7 +4469,11 @@
   }
 
   function calculateLivePace(curRoundElapsedMs) {
-    const refSplitMs = getReferenceSplitMs();
+    const refMeta = getPaceRefMeta();
+    const refSplitMs = refMeta.ms;
+    const refSuffix = refMeta.shortLabel === 'цель'
+      ? ' (цель)'
+      : (refMeta.shortLabel === 'рекорд' ? ' (рекорд)' : '');
     const lastSplitObj = workout.roundSplits.length > 0 ? workout.roundSplits[workout.roundSplits.length - 1] : null;
     const lastDelta = lastSplitObj && Number.isFinite(lastSplitObj.deltaSecs) ? lastSplitObj.deltaSecs : null;
 
@@ -3966,7 +4496,7 @@
       const delaySecs = Math.max(1, Math.round((curRoundElapsedMs - refSplitMs) / 1000));
       livePaceDeltaTile.className = 'pace-tile behind';
       livePaceDeltaVal.textContent = `−${delaySecs}с`;
-      livePaceDeltaSub.textContent = 'задержка';
+      livePaceDeltaSub.textContent = `задержка${refSuffix}`;
       return;
     }
 
@@ -3974,21 +4504,23 @@
       if (lastDelta >= 2) {
         livePaceDeltaTile.className = 'pace-tile ahead';
         livePaceDeltaVal.textContent = `+${lastDelta}с`;
-        livePaceDeltaSub.textContent = 'опережение';
+        livePaceDeltaSub.textContent = `опережение${refSuffix}`;
       } else if (lastDelta <= -2) {
         livePaceDeltaTile.className = 'pace-tile behind';
         livePaceDeltaVal.textContent = `−${Math.abs(lastDelta)}с`;
-        livePaceDeltaSub.textContent = 'отставание';
+        livePaceDeltaSub.textContent = `отставание${refSuffix}`;
       } else {
         livePaceDeltaTile.className = 'pace-tile neutral';
         livePaceDeltaVal.textContent = '0с';
-        livePaceDeltaSub.textContent = 'в темпе';
+        livePaceDeltaSub.textContent = `в темпе${refSuffix}`;
       }
     } else if (refSplitMs > 0) {
       const leftToAvgSecs = Math.max(0, Math.ceil((refSplitMs - curRoundElapsedMs) / 1000));
       livePaceDeltaTile.className = 'pace-tile ahead';
       livePaceDeltaVal.textContent = `+${leftToAvgSecs}с`;
-      livePaceDeltaSub.textContent = 'запас';
+      livePaceDeltaSub.textContent = refMeta.shortLabel === 'цель'
+        ? `цель ${formatDurationMs(refSplitMs)}`
+        : (refMeta.shortLabel === 'рекорд' ? `рекорд ${formatDurationMs(refSplitMs)}` : 'запас');
     } else {
       livePaceDeltaTile.className = 'pace-tile neutral';
       livePaceDeltaVal.textContent = '—';
@@ -4362,14 +4894,30 @@
 
   function renderResultsScreen(actualDurationMs) {
     const history = getHistory();
-    const previousRecord = history.reduce((max, item) => Math.max(max, item.completedRounds), 0);
+    const formulaKey = getFormulaKey(state.exercises);
+    const normName = (state.workoutName || '').trim().toLowerCase();
+    const sameWodSameFormula = history.filter(item =>
+      item &&
+      item.completedRounds > 0 &&
+      item.presetMinutes === state.durationMinutes &&
+      (item.workoutName || '').trim().toLowerCase() === normName &&
+      getRecordFormulaKey(item) === formulaKey
+    );
+    const previousRecord = sameWodSameFormula.length > 0
+      ? sameWodSameFormula.reduce((max, item) => Math.max(max, item.completedRounds || 0), 0)
+      : 0;
     const isNewRecord = workout.completedRounds > previousRecord && workout.completedRounds > 0;
+    const plannedMs = state.durationMinutes * 60000;
+    const isEarlyFinish = actualDurationMs < plannedMs - 30000;
 
     finishRoundsCount.textContent = workout.completedRounds;
     finishRoundsText.textContent = getPluralRounds(workout.completedRounds);
+    finishPartialSub.style.display = 'none';
+    finishPartialSub.textContent = '';
 
     if (isNewRecord) {
-      finishRecordBadgeContainer.innerHTML = `<div class="record-badge">🔥 НОВЫЙ РЕКОРД!</div>`;
+      const schemeTag = formulaKey ? ` (${escapeHtml(formulaKey)})` : '';
+      finishRecordBadgeContainer.innerHTML = `<div class="record-badge">🔥 НОВЫЙ РЕКОРД${schemeTag}!</div>`;
     } else {
       finishRecordBadgeContainer.innerHTML = '';
     }
@@ -4386,6 +4934,16 @@
       lastSplitMs = workout.roundSplits[workout.roundSplits.length - 1].durationMs;
     }
 
+    if (isEarlyFinish) {
+      const proj = avgSplitMs > 0
+        ? (plannedMs / avgSplitMs)
+        : (workout.completedRounds > 0 ? workout.completedRounds * (plannedMs / Math.max(1000, actualDurationMs)) : 0);
+      const projPart = proj > 0 ? ` · темп ≈ ${proj.toFixed(1)} кр/${state.durationMinutes}м` : '';
+      finishEarlyMeta.innerHTML = `<div class="early-finish-badge">⏱ Досрочно (${formatDurationMs(actualDurationMs)} из ${state.durationMinutes}:00)${projPart}</div>`;
+    } else {
+      finishEarlyMeta.innerHTML = '';
+    }
+
     finishAvgSplit.textContent = formatDurationMs(avgSplitMs);
     finishBestSplit.textContent = formatDurationMs(bestSplitMs);
     finishLastSplit.textContent = formatDurationMs(lastSplitMs);
@@ -4393,7 +4951,7 @@
     // Render personalized coach breakdown BEFORE prepending current workout to history
     renderFinishCoachAnalysis(history, actualDurationMs, avgSplitMs, bestSplitMs, isNewRecord);
 
-    updateSummaryRepsAndSave(actualDurationMs, avgSplitMs, bestSplitMs, lastSplitMs);
+    updateSummaryRepsAndSave(actualDurationMs, avgSplitMs, bestSplitMs, lastSplitMs, isEarlyFinish, formulaKey);
 
     // Splits table
     finishSplitsCount.textContent = `${workout.roundSplits.length} кругов`;
@@ -4408,32 +4966,138 @@
     renderPaceChart(finishChartContainer, workout.roundSplits, avgSplitMs, bestSplitMs);
   }
 
-  function updateSummaryRepsAndSave(actualDurationMs, avgSplitMs, bestSplitMs, lastSplitMs) {
+  function renderFinishExerciseRepsList() {
     let overallRepsSum = 0;
-    finishExerciseRepsList.innerHTML = state.exercises.map(ex => {
+    let partialTotal = 0;
+
+    finishExerciseRepsList.innerHTML = state.exercises.map((ex, idx) => {
+      const partialObj = currentFinishPartialReps[idx];
+      const partialReps = partialObj ? Math.max(0, partialObj.reps || 0) : 0;
       const fullReps = ex.reps * workout.completedRounds;
-      overallRepsSum += fullReps;
+      const totalForEx = fullReps + partialReps;
+      overallRepsSum += totalForEx;
+      partialTotal += partialReps;
+      const partialTag = partialReps > 0
+        ? ` <span style="color:var(--accent-green); font-size:0.76rem;">(+${partialReps})</span>`
+        : '';
       return `
         <div style="display:flex; justify-content:space-between; font-size:0.85rem; padding:4px 0; border-bottom:1px solid var(--border-color);">
-          <span style="font-weight:700;">${ex.name}</span>
+          <span style="font-weight:700;">${escapeHtml(ex.name)}</span>
           <span style="font-family:var(--font-mono); font-weight:800;">
-            ${fullReps} повт.
+            ${totalForEx} повт.${partialTag}
           </span>
         </div>
       `;
     }).join('');
 
     finishTotalRepsSum.textContent = `${overallRepsSum} повторений`;
+    finishPartialSummary.textContent = `+${partialTotal} повт.`;
+    if (partialTotal > 0) {
+      finishPartialSub.style.display = 'block';
+      finishPartialSub.textContent = `+ ${partialTotal} повт. (круг ${workout.completedRounds + 1})`;
+    } else {
+      finishPartialSub.style.display = 'none';
+      finishPartialSub.textContent = '';
+    }
+    return { overallRepsSum, partialTotal };
+  }
+
+  function renderFinishPartialControls() {
+    if (!finishPartialList) return;
+    finishPartialList.innerHTML = currentFinishPartialReps.map((item, idx) => `
+      <div class="partial-ex-row">
+        <div class="partial-ex-name">
+          ${escapeHtml(item.name)}<span class="partial-ex-cap">(до ${item.cap})</span>
+        </div>
+        <div class="stepper">
+          <button type="button" class="btn-step partial-minus" data-pidx="${idx}">−</button>
+          <input type="number" class="reps-input partial-input" value="${item.reps}" min="0" max="999" data-pidx="${idx}" />
+          <button type="button" class="btn-step partial-plus" data-pidx="${idx}">+</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function persistPartialRepsUpdate() {
+    const { overallRepsSum, partialTotal } = renderFinishExerciseRepsList();
+    const partialBreakdown = currentFinishPartialReps
+      .filter(p => p.reps > 0)
+      .map(p => ({ name: p.name, reps: p.reps }));
+
+    if (!currentFinishRecordId) return;
+    const history = getHistory();
+    const idx = history.findIndex(item => item && item.id === currentFinishRecordId);
+    if (idx === -1) return;
+
+    history[idx].partialRepsTotal = partialTotal;
+    history[idx].partialBreakdown = partialBreakdown;
+    history[idx].totalRepsSum = overallRepsSum;
+    if (Array.isArray(history[idx].exercises)) {
+      history[idx].exercises = state.exercises.map((e, i) => {
+        const extra = currentFinishPartialReps[i] ? (currentFinishPartialReps[i].reps || 0) : 0;
+        return {
+          name: e.name,
+          repsPerRound: e.reps,
+          totalReps: e.reps * workout.completedRounds + extra
+        };
+      });
+    }
+    try { localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(history)); } catch (e) {}
+    saveDurableSnapshot();
+    if (window.AMRAPCloud && cloudStateCache.user) {
+      window.AMRAPCloud.updateWorkoutPartialInCloud(currentFinishRecordId, partialTotal, partialBreakdown).catch(() => {});
+    }
+  }
+
+  finishPartialList.addEventListener('click', (e) => {
+    const btn = e.target.closest('.partial-minus, .partial-plus');
+    if (!btn) return;
+    const idx = parseInt(btn.dataset.pidx);
+    if (isNaN(idx) || !currentFinishPartialReps[idx]) return;
+    if (btn.classList.contains('partial-minus')) {
+      currentFinishPartialReps[idx].reps = Math.max(0, (currentFinishPartialReps[idx].reps || 0) - 1);
+    } else {
+      currentFinishPartialReps[idx].reps = Math.min(999, (currentFinishPartialReps[idx].reps || 0) + 1);
+    }
+    renderFinishPartialControls();
+    persistPartialRepsUpdate();
+  });
+
+  finishPartialList.addEventListener('input', (e) => {
+    const inp = e.target.closest('.partial-input');
+    if (!inp) return;
+    const idx = parseInt(inp.dataset.pidx);
+    if (isNaN(idx) || !currentFinishPartialReps[idx]) return;
+    const val = Math.max(0, Math.min(999, parseInt(inp.value) || 0));
+    currentFinishPartialReps[idx].reps = val;
+    persistPartialRepsUpdate();
+  });
+
+  function updateSummaryRepsAndSave(actualDurationMs, avgSplitMs, bestSplitMs, lastSplitMs, isEarlyFinish = false, formulaKey = '') {
+    currentFinishPartialReps = state.exercises.map(ex => ({
+      name: ex.name,
+      reps: 0,
+      cap: ex.reps
+    }));
+    renderFinishPartialControls();
+    const { overallRepsSum } = renderFinishExerciseRepsList();
 
     // Save record to history
+    const recId = 'wod_' + Date.now();
+    currentFinishRecordId = recId;
     const record = {
-      id: 'wod_' + Date.now(),
+      id: recId,
       date: new Date().toISOString(),
       workoutName: state.workoutName,
       presetMinutes: state.durationMinutes,
       totalDurationMs: actualDurationMs,
+      earlyFinish: !!isEarlyFinish,
+      formulaKey: formulaKey || getFormulaKey(state.exercises),
+      paceMode: workout.paceMode || state.paceMode || 'record',
+      targetRounds: workout.targetRounds || 0,
       completedRounds: workout.completedRounds,
       partialRepsTotal: 0,
+      partialBreakdown: [],
       totalRepsSum: overallRepsSum,
       avgSplitMs: avgSplitMs || 0,
       bestSplitMs: bestSplitMs || 0,
@@ -4559,19 +5223,49 @@
     }
   }
 
-  // HISTORY MODAL (Progress Chart + Backup/Import + Expandable Splits)
+  // HISTORY MODAL (Progress Chart + Cloud Sync + Backup/Import + Formula Filter + Expandable Splits)
+  function buildHistoryFilterKey(item, multiFormulaNames) {
+    const name = (item.workoutName || 'AMRAP').trim();
+    const formula = getRecordFormulaKey(item);
+    if (formula && multiFormulaNames.has(name)) {
+      return `${name}||${formula}`;
+    }
+    return name;
+  }
+
+  function getMultiFormulaWodSet(history) {
+    const formulasByName = new Map();
+    history.forEach(item => {
+      const name = (item.workoutName || 'AMRAP').trim();
+      const formula = getRecordFormulaKey(item);
+      if (!formulasByName.has(name)) formulasByName.set(name, new Set());
+      if (formula) formulasByName.get(name).add(formula);
+    });
+    const multi = new Set();
+    formulasByName.forEach((set, name) => {
+      if (set.size > 1) multi.add(name);
+    });
+    return multi;
+  }
+
   function openHistoryModal() {
     const history = getHistory();
-    const currentWodNorm = (state.workoutName || '').trim().toLowerCase();
+    const multiFormulas = getMultiFormulaWodSet(history);
+    const currentWodName = (state.workoutName || 'AMRAP').trim();
+    const currentFormula = getFormulaKey(state.exercises);
+    const preferredKey = (currentFormula && multiFormulas.has(currentWodName))
+      ? `${currentWodName}||${currentFormula}`
+      : currentWodName;
     const matchingCurrent = history.filter(item =>
-      (item.workoutName || 'AMRAP').trim().toLowerCase() === currentWodNorm
+      buildHistoryFilterKey(item, multiFormulas).toLowerCase() === preferredKey.toLowerCase()
     );
     if (matchingCurrent.length >= 2) {
-      historyViewState.filterWod = (matchingCurrent[0].workoutName || 'AMRAP').trim();
+      historyViewState.filterWod = buildHistoryFilterKey(matchingCurrent[0], multiFormulas);
     } else {
       historyViewState.filterWod = '__ALL__';
     }
     syncBackupUI();
+    renderCloudUI();
     renderHistoryModalContent();
     modalHistory.classList.add('active');
   }
@@ -4658,7 +5352,7 @@
       const x = padL + (i / (pointsSource.length - 1)) * plotW;
       const val = values[i];
       const y = padT + plotH - ((val - low) / span) * plotH;
-      return { x, y, val, dateLabel: formatShortDate(item.date) };
+      return { x, y, val, early: isEarlyFinishRecord(item), dateLabel: formatShortDate(item.date) };
     });
 
     const strokeColor = isPace ? '#3b82f6' : '#f59e0b';
@@ -4672,12 +5366,15 @@
     const dotsSvg = coords.map((c, idx) => {
       const isLast = idx === coords.length - 1;
       const isBest = isPace ? c.val === minVal : c.val === maxVal;
-      const dotColor = isBest ? '#10b981' : strokeColor;
-      const valStr = isPace ? formatTime(c.val) : String(c.val);
-      const showVal = coords.length <= 9 || idx === 0 || isLast || isBest || idx % 2 === 0;
+      const dotColor = isBest ? '#10b981' : (c.early && !isPace ? '#3b82f6' : strokeColor);
+      const valStr = isPace ? formatTime(c.val) : (c.early ? `${c.val}*` : String(c.val));
+      const showVal = coords.length <= 9 || idx === 0 || isLast || isBest || c.early || idx % 2 === 0;
       const showDate = idx === 0 || isLast || idx % showEveryDate === 0;
+      const circleFill = (c.early && !isPace) ? 'var(--bg-secondary)' : dotColor;
+      const circleStroke = (c.early && !isPace) ? dotColor : 'var(--bg-secondary)';
+      const circleStrokeW = (c.early && !isPace) ? 2.3 : 1.5;
       return `
-        <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${isLast ? 4.5 : 3.5}" fill="${dotColor}" stroke="var(--bg-secondary)" stroke-width="1.5" />
+        <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${isLast ? 4.5 : 3.5}" fill="${circleFill}" stroke="${circleStroke}" stroke-width="${circleStrokeW}" />
         ${showVal ? `<text x="${c.x.toFixed(1)}" y="${(c.y - 7).toFixed(1)}" text-anchor="middle" font-size="${isPace ? 8.5 : 9.5}" font-weight="800" font-family="var(--font-mono)" fill="${dotColor}" style="paint-order:stroke; stroke:var(--bg-secondary); stroke-width:3px;">${valStr}</text>` : ''}
         ${showDate ? `<text x="${c.x.toFixed(1)}" y="${height - 4}" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--text-muted)">${c.dateLabel}</text>` : ''}
       `;
@@ -4709,15 +5406,21 @@
 
     historyProgressBox.style.display = 'block';
 
-    // Build WOD filter chips
-    const wodCounts = new Map();
+    // Build WOD + rep-scheme filter chips (separates formulas automatically when a WOD has multiple rep schemes)
+    const multiFormulas = getMultiFormulaWodSet(history);
+    const filterCounts = new Map();
+    const filterLabels = new Map();
     history.forEach(item => {
-      const label = (item.workoutName || 'AMRAP').trim();
-      wodCounts.set(label, (wodCounts.get(label) || 0) + 1);
+      const key = buildHistoryFilterKey(item, multiFormulas);
+      filterCounts.set(key, (filterCounts.get(key) || 0) + 1);
+      if (!filterLabels.has(key)) {
+        const parts = key.split('||');
+        filterLabels.set(key, parts.length === 2 ? `${parts[0]} (${parts[1]})` : parts[0]);
+      }
     });
-    const wodNames = Array.from(wodCounts.keys());
+    const filterKeys = Array.from(filterCounts.keys());
 
-    if (historyViewState.filterWod !== '__ALL__' && !wodCounts.has(historyViewState.filterWod)) {
+    if (historyViewState.filterWod !== '__ALL__' && !filterCounts.has(historyViewState.filterWod)) {
       historyViewState.filterWod = '__ALL__';
     }
 
@@ -4725,9 +5428,9 @@
       <button type="button" class="history-filter-chip ${historyViewState.filterWod === '__ALL__' ? 'active' : ''}" data-filter="__ALL__">
         Все (${history.length})
       </button>
-      ${wodNames.map(name => `
-        <button type="button" class="history-filter-chip ${historyViewState.filterWod === name ? 'active' : ''}" data-filter="${escapeHtml(name)}">
-          ${escapeHtml(name)} (${wodCounts.get(name)})
+      ${filterKeys.map(key => `
+        <button type="button" class="history-filter-chip ${historyViewState.filterWod === key ? 'active' : ''}" data-filter="${escapeHtml(key)}">
+          ${escapeHtml(filterLabels.get(key))} (${filterCounts.get(key)})
         </button>
       `).join('')}
     `;
@@ -4738,13 +5441,20 @@
 
     const filtered = historyViewState.filterWod === '__ALL__'
       ? history
-      : history.filter(item => (item.workoutName || 'AMRAP').trim() === historyViewState.filterWod);
+      : history.filter(item => buildHistoryFilterKey(item, multiFormulas) === historyViewState.filterWod);
 
     renderHistoryProgressChart(filtered);
 
     historyItemsContainer.innerHTML = filtered.map((item, idx) => {
       const exStr = item.exercises ? item.exercises.map(e => `${e.totalReps} ${escapeHtml(e.name)}`).join(' • ') : '';
       const itemId = item.id || ('wod_' + idx);
+      const formula = getRecordFormulaKey(item);
+      const formulaBadge = formula ? `<span class="formula-badge">${escapeHtml(formula)}</span>` : '';
+      const isEarly = isEarlyFinishRecord(item);
+      const projRounds = isEarly ? getProjectedFullRounds(item) : null;
+      const earlyTag = isEarly
+        ? `<span class="history-early-tag">⏱ досрочно${projRounds ? ` · ≈ ${projRounds.toFixed(1)} кр` : ''}</span>`
+        : '';
       const scoreStr = item.partialRepsTotal > 0
         ? `${item.completedRounds} кр. + ${item.partialRepsTotal}`
         : `${item.completedRounds} ${getPluralRounds(item.completedRounds)}`;
@@ -4768,8 +5478,8 @@
               <button type="button" class="btn-del-history-item" data-id="${escapeHtml(itemId)}" title="Удалить запись">🗑️</button>
             </div>
           </div>
-          <div style="font-size:0.78rem; color:var(--text-secondary); line-height:1.4;">
-            <div><strong>${escapeHtml(item.workoutName || 'AMRAP')}:</strong> ${formatDurationMs(item.totalDurationMs)} / ${item.presetMinutes} мин</div>
+          <div style="font-size:0.78rem; color:var(--text-secondary); line-height:1.45;">
+            <div><strong>${escapeHtml(item.workoutName || 'AMRAP')}</strong>${formulaBadge}: ${formatDurationMs(item.totalDurationMs)} / ${item.presetMinutes} мин${earlyTag}</div>
             <div>${exStr}</div>
             <div style="color:var(--text-muted); margin-top:2px;">Ср. круг: ${formatDurationMs(item.avgSplitMs)} • Лучший: ${formatDurationMs(item.bestSplitMs)}</div>
             ${splitsHtml}
@@ -4850,8 +5560,12 @@
     history = history.filter((item, idx) => (item.id || ('wod_' + idx)) !== id);
     localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(history));
     saveDurableSnapshot();
+    if (window.AMRAPCloud && cloudStateCache.user) {
+      window.AMRAPCloud.deleteWorkoutFromCloud(id).catch(() => {});
+    }
     renderHistoryModalContent();
     updateOverviewStats();
+    updatePaceModeUI();
     showToast('Тренировка удалена');
   });
 
@@ -4869,9 +5583,13 @@
   btnConfirmClearHistory.addEventListener('click', () => {
     localStorage.removeItem(STORAGE_KEY_HISTORY);
     saveDurableSnapshot();
+    if (window.AMRAPCloud && cloudStateCache.user) {
+      window.AMRAPCloud.clearAllWorkoutsFromCloud().catch(() => {});
+    }
     modalConfirmClearHistory.classList.remove('active');
     renderHistoryModalContent();
     updateOverviewStats();
+    updatePaceModeUI();
     showToast('Вся история очищена');
   });
 
@@ -4980,7 +5698,10 @@
         exercises: state.exercises, startTime: workout.startTime, pauseStartTime: workout.pauseStartTime,
         totalPausedMs: workout.totalPausedMs, pausedMsAtLastRound: workout.pausedMsAtLastRound || 0,
         paused: workout.paused, completedRounds: workout.completedRounds,
-        roundSplits: workout.roundSplits, lastRoundTimestamp: workout.lastRoundTimestamp
+        roundSplits: workout.roundSplits, lastRoundTimestamp: workout.lastRoundTimestamp,
+        paceMode: workout.paceMode || state.paceMode || 'record',
+        targetRounds: workout.targetRounds || 0,
+        formulaKey: workout.formulaKey || getFormulaKey(state.exercises)
       }));
     } catch (e) {}
   }
@@ -5003,7 +5724,8 @@
       updateSetupUI();
       clearRoundCooldown();
       const now = Date.now();
-      const histRef = findHistoryReference(state.workoutName, state.durationMinutes);
+      const restoredFormula = saved.formulaKey || getFormulaKey(state.exercises);
+      const histRef = findHistoryReference(state.workoutName, state.durationMinutes, restoredFormula);
       const effectivePausedMs = saved.paused && Number.isFinite(saved.pauseStartTime) && saved.pauseStartTime > 0
         ? (saved.totalPausedMs || 0) + Math.max(0, now - saved.pauseStartTime)
         : (saved.totalPausedMs || 0);
@@ -5022,6 +5744,9 @@
         completedRounds: saved.completedRounds || 0,
         roundSplits: saved.roundSplits || [],
         lastRoundTimestamp: saved.lastRoundTimestamp || saved.startTime,
+        formulaKey: restoredFormula,
+        paceMode: saved.paceMode || state.paceMode || 'record',
+        targetRounds: Number(saved.targetRounds) || 0,
         historyRefAvgMs: histRef.avgSplitMs,
         previousRecordRounds: histRef.recordRounds,
         lastSpokenRoundSec: 0,
@@ -5115,9 +5840,187 @@
       }).catch(() => {});
   }
 
+  // ==================== GOOGLE CLOUD SYNC BRIDGE ====================
+  function buildCloudPanelMarkup(compact = false) {
+    const cs = cloudStateCache;
+    if (!cs.authReady) {
+      return `
+        <div class="cloud-sync-row">
+          <div class="cloud-user-info">
+            <div class="cloud-avatar">☁️</div>
+            <div class="cloud-user-text">
+              <div class="cloud-user-name">Google Облако</div>
+              <div class="cloud-user-sub">Подключение...</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    if (cs.user) {
+      const initials = (cs.user.displayName || cs.user.email || 'G').trim().charAt(0).toUpperCase();
+      const avatarHtml = cs.user.photoURL
+        ? `<img src="${escapeHtml(cs.user.photoURL)}" alt="" referrerpolicy="no-referrer" />`
+        : escapeHtml(initials);
+      const syncText = cs.syncStatus === 'syncing'
+        ? 'Синхронизация...'
+        : (cs.lastSyncedAt ? `Синхр.: ${formatDateRussian(cs.lastSyncedAt)}` : 'Подключено к Google Облаку');
+
+      return `
+        <div class="cloud-sync-row">
+          <div class="cloud-user-info">
+            <div class="cloud-avatar">${avatarHtml}</div>
+            <div class="cloud-user-text">
+              <div class="cloud-user-name">${escapeHtml(cs.user.displayName || cs.user.email)}</div>
+              <div class="cloud-user-sub">${escapeHtml(cs.user.email || '')}</div>
+              <div class="cloud-user-sub" style="color:var(--accent-green);">${escapeHtml(syncText)}</div>
+            </div>
+          </div>
+        </div>
+        <div class="history-backup-actions">
+          <button type="button" class="btn-backup-action" data-cloud-action="sync" ${cs.syncStatus === 'syncing' ? 'disabled' : ''}>🔄 Синхронизировать</button>
+          <button type="button" class="btn-backup-action" data-cloud-action="signout">Выйти</button>
+        </div>
+      `;
+    }
+
+    const hintText = cs.initError
+      ? 'Офлайн-режим: облако станет доступно при подключении к сети'
+      : 'Сохраняет историю, рекорды и WOD в ваш аккаунт Google';
+
+    return `
+      <div class="cloud-sync-row">
+        <div class="cloud-user-info">
+          <div class="cloud-avatar">☁️</div>
+          <div class="cloud-user-text">
+            <div class="cloud-user-name">Google Облако</div>
+            <div class="cloud-user-sub">${escapeHtml(hintText)}</div>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="btn-google-signin" data-cloud-action="signin" ${!cs.initialized ? 'disabled' : ''}>
+        <span>🔐</span> Войти через Google
+      </button>
+    `;
+  }
+
+  function renderCloudUI() {
+    const signedIn = !!(cloudStateCache && cloudStateCache.user);
+    if (btnCloudSync) {
+      btnCloudSync.classList.toggle('cloud-signed-in', signedIn);
+      btnCloudSync.title = signedIn
+        ? `Google Облако: ${cloudStateCache.user.email || 'подключено'}`
+        : 'Войти в Google Облако';
+    }
+    if (historyCloudBox) {
+      historyCloudBox.innerHTML = buildCloudPanelMarkup(true);
+    }
+    if (cloudModalBody) {
+      cloudModalBody.innerHTML = buildCloudPanelMarkup(false);
+    }
+  }
+
+  async function triggerCloudSync(silent = false) {
+    if (!window.AMRAPCloud || !cloudStateCache.user) return;
+    try {
+      const localData = {
+        history: getHistory(),
+        customPresets: state.customPresets,
+        settings: getCurrentSettingsForCloud()
+      };
+      const result = await window.AMRAPCloud.performFullSync(localData);
+      if (!result) return;
+
+      const hadEmptyLocal = localData.history.length === 0;
+      if (result.cloudWorkouts.length > 0 || result.cloudPresets.length > 0 || (hadEmptyLocal && result.cloudProfile)) {
+        importBackupPayload({
+          history: result.cloudWorkouts,
+          customPresets: result.cloudPresets,
+          settings: hadEmptyLocal ? result.cloudProfile : null
+        }, { silent: true, restoreAllSettings: hadEmptyLocal, fromCloud: true });
+      }
+      renderCloudUI();
+      if (!silent) {
+        showToast('Синхронизировано с Google Облаком');
+      }
+    } catch (err) {
+      renderCloudUI();
+      const msg = err instanceof Error ? err.message : String(err);
+      if (msg.includes('Quota exceeded')) {
+        showToast('Превышена дневная квота облачной базы (обновится завтра)');
+      } else if (!silent) {
+        showToast('Ошибка синхронизации с облаком');
+      }
+    }
+  }
+
+  async function handleCloudActionClick(e) {
+    const btn = e.target.closest('[data-cloud-action]');
+    if (!btn || !window.AMRAPCloud) return;
+    const action = btn.dataset.cloudAction;
+    if (action === 'signin') {
+      try {
+        await window.AMRAPCloud.signIn();
+      } catch (err) {
+        const code = err && err.code ? err.code : '';
+        if (code !== 'auth/popup-closed-by-user' && code !== 'auth/cancelled-popup-request') {
+          showToast('Не удалось войти через Google');
+        }
+      }
+    } else if (action === 'signout') {
+      try {
+        cloudSyncedUid = null;
+        await window.AMRAPCloud.signOut();
+        showToast('Вы вышли из Google Облака');
+      } catch (err) {
+        showToast('Не удалось выйти');
+      }
+    } else if (action === 'sync') {
+      await triggerCloudSync(false);
+    }
+  }
+
+  if (historyCloudBox) historyCloudBox.addEventListener('click', handleCloudActionClick);
+  if (cloudModalBody) cloudModalBody.addEventListener('click', handleCloudActionClick);
+
+  if (btnCloudSync) {
+    btnCloudSync.addEventListener('click', () => {
+      renderCloudUI();
+      modalCloudSync.classList.add('active');
+    });
+  }
+  if (btnCloseCloudModal) {
+    btnCloseCloudModal.addEventListener('click', () => modalCloudSync.classList.remove('active'));
+  }
+  if (modalCloudSync) {
+    modalCloudSync.addEventListener('click', (e) => {
+      if (e.target === modalCloudSync) modalCloudSync.classList.remove('active');
+    });
+  }
+
+  let cloudBridgeSubscribed = false;
+  function attachCloudBridge() {
+    if (cloudBridgeSubscribed || !window.AMRAPCloud) return;
+    cloudBridgeSubscribed = true;
+    window.AMRAPCloud.subscribe((cs) => {
+      cloudStateCache = cs;
+      renderCloudUI();
+      if (cs.authReady && cs.user && cs.user.emailVerified && cloudSyncedUid !== cs.user.uid) {
+        cloudSyncedUid = cs.user.uid;
+        triggerCloudSync(true);
+      } else if (!cs.user) {
+        cloudSyncedUid = null;
+      }
+    });
+  }
+
+  window.addEventListener('amrap-cloud-ready', attachCloudBridge);
+
   // INITIALIZE APP
   loadSettings();
   updateSetupUI();
+  renderCloudUI();
+  attachCloudBridge();
   initDurableStorage();
   restoreInterruptedWorkout();
   setupOfflineUpdates();

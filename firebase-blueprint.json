@@ -1,0 +1,281 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private AMRAP user settings and sync profile owned exclusively by the authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Authenticated Firebase UID of the profile owner."
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["dark", "oled", "cyber", "light"],
+          "maxLength": 16,
+          "description": "Active UI theme identifier."
+        },
+        "soundEnabled": {
+          "type": "boolean",
+          "description": "Whether audio beeps are enabled."
+        },
+        "voiceEnabled": {
+          "type": "boolean",
+          "description": "Whether voice coaching announcements are enabled."
+        },
+        "autoBackupEnabled": {
+          "type": "boolean",
+          "description": "Whether automatic local JSON export after workouts is enabled."
+        },
+        "paceMode": {
+          "type": "string",
+          "enum": ["session", "record", "target"],
+          "maxLength": 16,
+          "description": "Reference pace comparison mode: current session average, best matching record, or fixed target rounds."
+        },
+        "targetRounds": {
+          "type": "number",
+          "description": "User-selected target round count for target pace mode (0 to 300)."
+        },
+        "workoutName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Currently configured active WOD name."
+        },
+        "durationMinutes": {
+          "type": "number",
+          "description": "Currently configured AMRAP duration in minutes (1 to 180)."
+        },
+        "exercises": {
+          "type": "array",
+          "description": "Bounded list (max 15 items) of active WOD exercises."
+        },
+        "voicePrefs": {
+          "type": "object",
+          "description": "Voice coach toggles and speech rate preferences."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest profile settings update."
+        }
+      },
+      "required": [
+        "ownerId",
+        "theme",
+        "soundEnabled",
+        "voiceEnabled",
+        "autoBackupEnabled",
+        "paceMode",
+        "targetRounds",
+        "workoutName",
+        "durationMinutes",
+        "exercises",
+        "voicePrefs",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WorkoutRecord": {
+      "title": "WorkoutRecord",
+      "description": "Completed AMRAP workout record including splits, rep scheme formula, partial final round reps, and early finish metadata.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique workout identifier matching the document ID."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Authenticated Firebase UID of the workout owner."
+        },
+        "workoutName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Name of the workout."
+        },
+        "date": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "ISO timestamp string when the workout finished."
+        },
+        "durationMinutes": {
+          "type": "number",
+          "description": "Planned AMRAP duration in minutes (1 to 180)."
+        },
+        "completedSeconds": {
+          "type": "number",
+          "description": "Actual elapsed workout duration in seconds (0 to 21600)."
+        },
+        "earlyFinish": {
+          "type": "boolean",
+          "description": "True if the workout ended meaningfully before planned duration."
+        },
+        "rounds": {
+          "type": "number",
+          "description": "Number of full completed rounds (0 to 500)."
+        },
+        "partialReps": {
+          "type": "number",
+          "description": "Additional reps completed in an unfinished final round (0 to 5000)."
+        },
+        "partialBreakdown": {
+          "type": "array",
+          "description": "Optional per-exercise partial reps list (max 15 items)."
+        },
+        "formulaKey": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Normalized rep scheme formula string such as 2/4/4 or 5/4/4."
+        },
+        "avgRoundSeconds": {
+          "type": "number",
+          "description": "Average completed round duration in seconds (0 to 21600)."
+        },
+        "bestRoundSeconds": {
+          "type": "number",
+          "description": "Fastest completed round duration in seconds (0 to 21600)."
+        },
+        "lastRoundSeconds": {
+          "type": "number",
+          "description": "Final completed round duration in seconds (0 to 21600)."
+        },
+        "paceMode": {
+          "type": "string",
+          "enum": ["session", "record", "target"],
+          "maxLength": 16,
+          "description": "Pace reference mode used during this workout."
+        },
+        "targetRounds": {
+          "type": "number",
+          "description": "Target rounds configured for this workout (0 to 300)."
+        },
+        "exercises": {
+          "type": "array",
+          "description": "Bounded list (max 15 items) of exercises performed per round."
+        },
+        "splits": {
+          "type": "array",
+          "description": "Bounded list (max 500 items) of per-round split objects."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the workout record was stored."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the workout record was last updated."
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "workoutName",
+        "date",
+        "durationMinutes",
+        "completedSeconds",
+        "earlyFinish",
+        "rounds",
+        "partialReps",
+        "partialBreakdown",
+        "formulaKey",
+        "avgRoundSeconds",
+        "bestRoundSeconds",
+        "lastRoundSeconds",
+        "paceMode",
+        "targetRounds",
+        "exercises",
+        "splits",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WorkoutPreset": {
+      "title": "WorkoutPreset",
+      "description": "User-saved custom AMRAP WOD template.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique preset identifier matching the document ID."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Authenticated Firebase UID of the preset owner."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Preset WOD name."
+        },
+        "durationMinutes": {
+          "type": "number",
+          "description": "Preset AMRAP duration in minutes (1 to 180)."
+        },
+        "exercises": {
+          "type": "array",
+          "description": "Bounded list (max 15 items) of exercises in the preset."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the preset was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the preset was last updated."
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "name",
+        "durationMinutes",
+        "exercises",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user settings and cloud sync root profile."
+    },
+    "/users/{userId}/workouts/{workoutId}": {
+      "schema": { "$ref": "#/entities/WorkoutRecord" },
+      "description": "Owner-only subcollection of completed AMRAP workout records."
+    },
+    "/users/{userId}/presets/{presetId}": {
+      "schema": { "$ref": "#/entities/WorkoutPreset" },
+      "description": "Owner-only subcollection of custom saved WOD presets."
+    }
+  }
+}

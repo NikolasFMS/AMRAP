@@ -1,0 +1,286 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net: default deny everything
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ==================== PRIMITIVE HELPERS ====================
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function hasParentUserProfile(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId)) &&
+        get(/databases/$(database)/documents/users/$(userId)).data.ownerId == request.auth.uid;
+    }
+
+    function isValidTheme(val) {
+      return val is string && val.size() <= 16 && val in ['dark', 'oled', 'cyber', 'light'];
+    }
+
+    function isValidPaceMode(val) {
+      return val is string && val.size() <= 16 && val in ['session', 'record', 'target'];
+    }
+
+    function isValidExercisesList(listVal) {
+      return listVal is list &&
+        listVal.size() <= 15 &&
+        (listVal.size() == 0 || (listVal[0] is map && listVal[0].keys().size() <= 6));
+    }
+
+    function isValidSplitsList(listVal) {
+      return listVal is list &&
+        listVal.size() <= 500 &&
+        (listVal.size() == 0 || (listVal[0] is map && listVal[0].keys().size() <= 10));
+    }
+
+    function isValidVoicePrefs(vp) {
+      return vp is map &&
+        vp.keys().hasAll(['roundSummary', 'roundIntervals', 'delayWarnings', 'motivation', 'countdown', 'rate']) &&
+        vp.keys().hasOnly(['roundSummary', 'roundIntervals', 'delayWarnings', 'motivation', 'countdown', 'rate']) &&
+        vp.roundSummary is bool &&
+        vp.roundIntervals is bool &&
+        vp.delayWarnings is bool &&
+        vp.motivation is bool &&
+        vp.countdown is bool &&
+        vp.rate is number && vp.rate >= 0.5 && vp.rate <= 2.0;
+    }
+
+    // ==================== VALIDATION BLUEPRINTS ====================
+    function isValidUserProfile(data) {
+      return data.keys().hasAll([
+          'ownerId', 'theme', 'soundEnabled', 'voiceEnabled', 'autoBackupEnabled',
+          'paceMode', 'targetRounds', 'workoutName', 'durationMinutes',
+          'exercises', 'voicePrefs', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerId', 'theme', 'soundEnabled', 'voiceEnabled', 'autoBackupEnabled',
+          'paceMode', 'targetRounds', 'workoutName', 'durationMinutes',
+          'exercises', 'voicePrefs', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.ownerId) &&
+        data.ownerId == request.auth.uid &&
+        isValidTheme(data.theme) &&
+        data.soundEnabled is bool &&
+        data.voiceEnabled is bool &&
+        data.autoBackupEnabled is bool &&
+        isValidPaceMode(data.paceMode) &&
+        data.targetRounds is number && data.targetRounds >= 0 && data.targetRounds <= 300 &&
+        data.workoutName is string && data.workoutName.size() >= 1 && data.workoutName.size() <= 80 &&
+        data.durationMinutes is number && data.durationMinutes >= 1 && data.durationMinutes <= 180 &&
+        isValidExercisesList(data.exercises) &&
+        isValidVoicePrefs(data.voicePrefs) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidWorkoutRecord(data, workoutId) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'workoutName', 'date', 'durationMinutes', 'completedSeconds',
+          'earlyFinish', 'rounds', 'partialReps', 'partialBreakdown', 'formulaKey',
+          'avgRoundSeconds', 'bestRoundSeconds', 'lastRoundSeconds',
+          'paceMode', 'targetRounds', 'exercises', 'splits', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'ownerId', 'workoutName', 'date', 'durationMinutes', 'completedSeconds',
+          'earlyFinish', 'rounds', 'partialReps', 'partialBreakdown', 'formulaKey',
+          'avgRoundSeconds', 'bestRoundSeconds', 'lastRoundSeconds',
+          'paceMode', 'targetRounds', 'exercises', 'splits', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == workoutId &&
+        isValidId(data.ownerId) &&
+        data.ownerId == request.auth.uid &&
+        data.workoutName is string && data.workoutName.size() >= 1 && data.workoutName.size() <= 80 &&
+        data.date is string && data.date.size() >= 1 && data.date.size() <= 40 &&
+        data.durationMinutes is number && data.durationMinutes >= 1 && data.durationMinutes <= 180 &&
+        data.completedSeconds is number && data.completedSeconds >= 0 && data.completedSeconds <= 21600 &&
+        data.earlyFinish is bool &&
+        data.rounds is number && data.rounds >= 0 && data.rounds <= 500 &&
+        data.partialReps is number && data.partialReps >= 0 && data.partialReps <= 5000 &&
+        isValidExercisesList(data.partialBreakdown) &&
+        data.formulaKey is string && data.formulaKey.size() <= 64 &&
+        data.avgRoundSeconds is number && data.avgRoundSeconds >= 0 && data.avgRoundSeconds <= 21600 &&
+        data.bestRoundSeconds is number && data.bestRoundSeconds >= 0 && data.bestRoundSeconds <= 21600 &&
+        data.lastRoundSeconds is number && data.lastRoundSeconds >= 0 && data.lastRoundSeconds <= 21600 &&
+        isValidPaceMode(data.paceMode) &&
+        data.targetRounds is number && data.targetRounds >= 0 && data.targetRounds <= 300 &&
+        isValidExercisesList(data.exercises) &&
+        isValidSplitsList(data.splits) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidWorkoutPreset(data, presetId) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'name', 'durationMinutes', 'exercises', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'ownerId', 'name', 'durationMinutes', 'exercises', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == presetId &&
+        isValidId(data.ownerId) &&
+        data.ownerId == request.auth.uid &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 80 &&
+        data.durationMinutes is number && data.durationMinutes >= 1 && data.durationMinutes <= 180 &&
+        isValidExercisesList(data.exercises) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // ==================== COLLECTION RULES ====================
+    match /users/{userId} {
+      allow get: if isSignedIn() && isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isVerifiedUser() &&
+        isOwner(userId) &&
+        isValidId(userId) &&
+        isValidUserProfile(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser() &&
+        isValidUserProfile(incoming()) &&
+        isOwner(userId) &&
+        isValidId(userId) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          // Action: Update user settings & active workout configuration
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'theme', 'soundEnabled', 'voiceEnabled', 'autoBackupEnabled',
+            'paceMode', 'targetRounds', 'workoutName', 'durationMinutes',
+            'exercises', 'voicePrefs', 'updatedAt'
+          ])
+        );
+
+      allow delete: if isVerifiedUser() && isOwner(userId) && isValidId(userId);
+
+      match /workouts/{workoutId} {
+        allow get: if isSignedIn() &&
+          isOwner(userId) &&
+          isValidId(userId) &&
+          isValidId(workoutId) &&
+          hasParentUserProfile(userId);
+
+        allow list: if isSignedIn() &&
+          isOwner(userId) &&
+          isValidId(userId) &&
+          resource.data.ownerId == request.auth.uid &&
+          hasParentUserProfile(userId);
+
+        allow create: if isVerifiedUser() &&
+          isOwner(userId) &&
+          isValidId(userId) &&
+          isValidId(workoutId) &&
+          isValidWorkoutRecord(incoming(), workoutId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          hasParentUserProfile(userId);
+
+        allow update: if isVerifiedUser() &&
+          isValidWorkoutRecord(incoming(), workoutId) &&
+          isOwner(userId) &&
+          isValidId(userId) &&
+          isValidId(workoutId) &&
+          incoming().id == existing().id &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          (
+            // Action: Update partial round reps after finishing a workout
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'partialReps', 'partialBreakdown', 'updatedAt'
+            ]) ||
+            // Action: Merge/sync workout metadata from backup import
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'workoutName', 'date', 'durationMinutes', 'completedSeconds', 'earlyFinish',
+              'rounds', 'partialReps', 'partialBreakdown', 'formulaKey',
+              'avgRoundSeconds', 'bestRoundSeconds', 'lastRoundSeconds',
+              'paceMode', 'targetRounds', 'exercises', 'splits', 'updatedAt'
+            ])
+          ) &&
+          hasParentUserProfile(userId);
+
+        allow delete: if isVerifiedUser() &&
+          isOwner(userId) &&
+          isValidId(userId) &&
+          isValidId(workoutId) &&
+          hasParentUserProfile(userId);
+      }
+
+      match /presets/{presetId} {
+        allow get: if isSignedIn() &&
+          isOwner(userId) &&
+          isValidId(userId) &&
+          isValidId(presetId) &&
+          hasParentUserProfile(userId);
+
+        allow list: if isSignedIn() &&
+          isOwner(userId) &&
+          isValidId(userId) &&
+          resource.data.ownerId == request.auth.uid &&
+          hasParentUserProfile(userId);
+
+        allow create: if isVerifiedUser() &&
+          isOwner(userId) &&
+          isValidId(userId) &&
+          isValidId(presetId) &&
+          isValidWorkoutPreset(incoming(), presetId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          hasParentUserProfile(userId);
+
+        allow update: if isVerifiedUser() &&
+          isValidWorkoutPreset(incoming(), presetId) &&
+          isOwner(userId) &&
+          isValidId(userId) &&
+          isValidId(presetId) &&
+          incoming().id == existing().id &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          (
+            // Action: Rename or edit custom WOD preset
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'name', 'durationMinutes', 'exercises', 'updatedAt'
+            ])
+          ) &&
+          hasParentUserProfile(userId);
+
+        allow delete: if isVerifiedUser() &&
+          isOwner(userId) &&
+          isValidId(userId) &&
+          isValidId(presetId) &&
+          hasParentUserProfile(userId);
+      }
+    }
+  }
+}

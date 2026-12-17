@@ -14,6 +14,12 @@ const BLOCKED_PATHS = new Set([
   '/package.json',
   '/package-lock.json',
   '/metadata.json',
+  '/firestore.rules',
+  '/DRAFT_firestore.rules',
+  '/firebase-blueprint.json',
+  '/security_spec.md',
+  '/firestore.rules.test.ts',
+  '/eslint.config.mjs',
 ]);
 
 app.use((req, res, next) => {

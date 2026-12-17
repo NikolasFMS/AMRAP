@@ -1,7 +1,7 @@
 /* AMRAP-only offline cache. Keep this worker and cache scoped to the app subdirectory. */
 const CACHE_PREFIX = 'amrap-pwa-shell-';
-const CACHE_NAME = CACHE_PREFIX + 'v7';
-const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png'];
+const CACHE_NAME = CACHE_PREFIX + 'v8';
+const APP_SHELL = ['./', './index.html', './cloud-sync.js', './manifest.webmanifest', './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)));
 });
@@ -14,6 +14,10 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
   const url = new URL(request.url);
   if (!url.pathname.startsWith(new URL('./', self.registration.scope).pathname)) return;
+  if (url.pathname.endsWith('/firebase-applet-config.json')) {
+    event.respondWith(fetch(request).catch(() => caches.match(request)));
+    return;
+  }
   if (request.mode === 'navigate') {
     event.respondWith(fetch(request).then(response => {
       if (response.ok) { const copy = response.clone(); caches.open(CACHE_NAME).then(cache => cache.put('./index.html', copy)); }
