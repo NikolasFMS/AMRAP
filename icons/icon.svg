@@ -1,1 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="100" fill="#0b0f17"/><circle cx="256" cy="256" r="185" fill="none" stroke="#f59e0b" stroke-width="30"/><path d="M285 85 165 280h88l-26 147 120-207h-91z" fill="#10b981"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="64" y1="32" x2="448" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#172033"/>
+      <stop offset="55%" stop-color="#0C111C"/>
+      <stop offset="100%" stop-color="#070A11"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="112" y1="96" x2="408" y2="416" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="55%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+    <linearGradient id="bolt" x1="196" y1="138" x2="324" y2="376" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+  <!-- Full-bleed dark athletic canvas (safe for iOS squircle & Android mask) -->
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- Subtle inner chronograph bevel -->
+  <circle cx="256" cy="256" r="196" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="2"/>
+  <!-- Track background ring -->
+  <circle cx="256" cy="256" r="158" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="26"/>
+  <!-- Chronograph precision tick marks (12, 3, 6, 9) -->
+  <line x1="256" y1="54" x2="256" y2="74" stroke="#F8FAFC" stroke-opacity="0.45" stroke-width="8" stroke-linecap="round"/>
+  <line x1="458" y1="256" x2="438" y2="256" stroke="#F8FAFC" stroke-opacity="0.3" stroke-width="8" stroke-linecap="round"/>
+  <line x1="256" y1="458" x2="256" y2="438" stroke="#F8FAFC" stroke-opacity="0.3" stroke-width="8" stroke-linecap="round"/>
+  <line x1="54" y1="256" x2="74" y2="256" stroke="#F8FAFC" stroke-opacity="0.3" stroke-width="8" stroke-linecap="round"/>
+  <!-- Active kinetic AMRAP arc (285 deg sweep) -->
+  <path d="M 256 98 A 158 158 0 1 1 119.2 177" stroke="url(#ring)" stroke-width="28" stroke-linecap="round"/>
+  <!-- Active arc endpoint beacon -->
+  <circle cx="256" cy="98" r="14" fill="#FEF3C7"/>
+  <!-- Center kinetic lap-arrow / pulse mark -->
+  <path d="M 284 148 L 194 268 H 256 L 230 366 L 322 242 H 260 Z" fill="url(#bolt)"/>
+</svg>

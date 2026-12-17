@@ -1,33 +1,39 @@
 {
   "id": "./",
-  "name": "AMRAP — спортивный таймер",
+  "name": "AMRAP — Спортивный таймер",
   "short_name": "AMRAP",
-  "description": "Офлайн-таймер AMRAP для тренировок",
+  "description": "Модульный офлайн-таймер AMRAP с голосовым тренером и облачной синхронизацией",
   "lang": "ru",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0b0f17",
-  "theme_color": "#000000",
+  "background_color": "#090d16",
+  "theme_color": "#090d16",
   "icons": [
     {
       "src": "icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
       "src": "icons/icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }

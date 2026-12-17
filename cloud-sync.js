@@ -39,6 +39,8 @@ let currentUser = null;
 let authReady = false;
 let initialized = false;
 let initError = null;
+let lastError = null; // { code: string, message: string } | null
+let projectId = '';
 let syncStatus = 'idle'; // 'idle' | 'syncing' | 'synced' | 'error' | 'offline'
 let lastSyncedAt = null;
 let lastSettingsHash = '';
@@ -61,6 +63,8 @@ function getCloudState() {
     initialized,
     authReady,
     initError,
+    lastError,
+    projectId,
     syncStatus,
     lastSyncedAt,
     user: currentUser
@@ -628,9 +632,30 @@ async function performFullSync(localData) {
 
 async function signInWithGoogle() {
   if (!initialized || !auth || !googleProvider) {
-    throw new Error('Firebase ещё не инициализирован');
+    const err = new Error(initError || 'Firebase ещё не инициализирован');
+    err.code = 'cloud/not-initialized';
+    lastError = { code: err.code, message: err.message };
+    notifyListeners();
+    throw err;
   }
-  return signInWithPopup(auth, googleProvider);
+  lastError = null;
+  notifyListeners();
+  try {
+    const res = await signInWithPopup(auth, googleProvider);
+    lastError = null;
+    notifyListeners();
+    return res;
+  } catch (err) {
+    const code = (err && err.code) || 'auth/unknown';
+    if (code !== 'auth/popup-closed-by-user' && code !== 'auth/cancelled-popup-request') {
+      lastError = {
+        code,
+        message: err instanceof Error ? err.message : String(err),
+      };
+      notifyListeners();
+    }
+    throw err;
+  }
 }
 
 async function signOutGoogle() {
@@ -641,24 +666,29 @@ async function signOutGoogle() {
   lastSettingsHash = '';
   syncStatus = 'idle';
   lastSyncedAt = null;
+  lastError = null;
   await signOut(auth);
 }
 
 // ==================== INITIALIZATION ====================
 async function initCloudSync() {
+  initError = null;
+  lastError = null;
   try {
     const resp = await fetch('./firebase-applet-config.json', { cache: 'no-store' });
-    if (!resp.ok) throw new Error('Не найден конфиг Firebase');
+    if (!resp.ok) throw new Error(`Конфиг Firebase недоступен (HTTP ${resp.status})`);
     const cfg = await resp.json();
     if (!cfg || !cfg.apiKey || !cfg.projectId) {
       throw new Error('Некорректный конфиг Firebase');
     }
 
+    projectId = cfg.projectId;
     app = initializeApp(cfg);
     // CRITICAL: Always pass cfg.firestoreDatabaseId explicitly
     db = getFirestore(app, cfg.firestoreDatabaseId);
     auth = getAuth(app);
     googleProvider = new GoogleAuthProvider();
+    googleProvider.setCustomParameters({ prompt: 'select_account' });
     initialized = true;
 
     testConnection();
@@ -666,7 +696,9 @@ async function initCloudSync() {
     onAuthStateChanged(auth, (user) => {
       currentUser = user || null;
       authReady = true;
-      if (!user) {
+      if (user) {
+        lastError = null;
+      } else {
         profileEnsuredUid = null;
         knownCloudWorkoutIds.clear();
         knownCloudPresetIds.clear();
@@ -676,9 +708,17 @@ async function initCloudSync() {
     });
   } catch (err) {
     initError = err instanceof Error ? err.message : String(err);
+    lastError = { code: 'cloud/init-failed', message: initError };
     authReady = true;
     notifyListeners();
   }
+}
+
+async function retryInit() {
+  if (initialized) return;
+  authReady = false;
+  notifyListeners();
+  await initCloudSync();
 }
 
 window.AMRAPCloud = {
@@ -690,6 +730,7 @@ window.AMRAPCloud = {
   },
   signIn: signInWithGoogle,
   signOut: signOutGoogle,
+  retryInit,
   performFullSync,
   scheduleSettingsSync,
   saveWorkoutToCloud,

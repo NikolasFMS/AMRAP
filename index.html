@@ -2,12 +2,22 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#000000" />
-  <meta name="description" content="Офлайн-таймер AMRAP для тренировок с сохранением прогресса." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta id="meta-theme-color" name="theme-color" content="#090d16" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="AMRAP" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="description" content="Современный офлайн-таймер AMRAP с голосовым тренером, аналитикой темпа и синхронизацией в Google Облако." />
+  <meta property="og:title" content="AMRAP — Спортивный таймер и счетчик кругов" />
+  <meta property="og:description" content="Современный офлайн-таймер AMRAP с голосовым тренером, аналитикой темпа и синхронизацией в Google Облако." />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <title>AMRAP — Спортивный таймер и счетчик кругов</title>
   <style>
     *, *::before, *::after {
@@ -19,414 +29,876 @@
     }
 
     :root {
-      --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      
-      /* Dark Theme (Default) */
-      --bg-primary: #0b0f17;
-      --bg-secondary: #141b26;
-      --bg-card: #1c2636;
-      --bg-card-hover: #243044;
-      --border-color: #2a374d;
-      --text-primary: #f3f6fa;
+      --font-family: "Manrope", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --topbar-h: 52px;
+      --tabbar-h: 62px;
+
+      /* Dark Obsidian Theme (Default) */
+      --bg-primary: #090d16;
+      --bg-secondary: #111827;
+      --bg-card: #161f30;
+      --bg-card-hover: #1e2a40;
+      --bg-glass: rgba(9, 13, 22, 0.84);
+      --border-color: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.24);
+      --text-primary: #f8fafc;
       --text-secondary: #94a3b8;
       --text-muted: #64748b;
       --accent-primary: #f59e0b;
-      --accent-glow: rgba(245, 158, 11, 0.25);
+      --accent-secondary: #fb923c;
+      --accent-ink: #090d16;
+      --accent-glow: rgba(245, 158, 11, 0.24);
+      --accent-soft: rgba(245, 158, 11, 0.12);
       --accent-green: #10b981;
-      --accent-green-glow: rgba(16, 185, 129, 0.25);
+      --accent-green-glow: rgba(16, 185, 129, 0.24);
       --accent-red: #ef4444;
-      --accent-blue: #3b82f6;
-      --radius-sm: 4px;
-      --radius-md: 8px;
-      --radius-lg: 12px;
-      --radius-pill: 9999px;
+      --accent-blue: #38bdf8;
+      --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.28);
+      --shadow-cta: 0 10px 26px rgba(245, 158, 11, 0.28);
+      --radius-sm: 10px;
+      --radius-md: 15px;
+      --radius-lg: 20px;
+      --radius-xl: 24px;
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* OLED Black Theme */
     [data-theme="oled"] {
       --bg-primary: #000000;
-      --bg-secondary: #0a0a0a;
-      --bg-card: #141414;
-      --bg-card-hover: #1f1f1f;
-      --border-color: #2e2e2e;
+      --bg-secondary: #0a0a0c;
+      --bg-card: #121216;
+      --bg-card-hover: #1c1c23;
+      --bg-glass: rgba(0, 0, 0, 0.88);
+      --border-color: rgba(255, 255, 255, 0.11);
+      --border-strong: rgba(255, 255, 255, 0.22);
       --text-primary: #ffffff;
-      --text-secondary: #a3a3a3;
-      --text-muted: #737373;
-      --accent-primary: #fbbf24;
-      --accent-glow: rgba(251, 191, 36, 0.3);
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --accent-primary: #f59e0b;
+      --accent-secondary: #fbbf24;
+      --accent-ink: #000000;
+      --accent-glow: rgba(245, 158, 11, 0.22);
+      --accent-soft: rgba(245, 158, 11, 0.13);
       --accent-green: #22c55e;
-      --accent-green-glow: rgba(34, 197, 94, 0.3);
-      --accent-red: #f87171;
-      --accent-blue: #60a5fa;
+      --accent-green-glow: rgba(34, 197, 94, 0.24);
+      --accent-red: #ef4444;
+      --accent-blue: #38bdf8;
+      --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.6);
+      --shadow-cta: 0 10px 24px rgba(245, 158, 11, 0.26);
     }
 
-    /* Cyber / Neon Theme */
     [data-theme="cyber"] {
-      --bg-primary: #050d0a;
-      --bg-secondary: #0a1c15;
-      --bg-card: #102a20;
-      --bg-card-hover: #183e2f;
-      --border-color: #1e523e;
-      --text-primary: #e6fff4;
+      --bg-primary: #030a07;
+      --bg-secondary: #07140e;
+      --bg-card: #0c1f16;
+      --bg-card-hover: #122c20;
+      --bg-glass: rgba(3, 10, 7, 0.86);
+      --border-color: rgba(16, 185, 129, 0.22);
+      --border-strong: rgba(52, 211, 153, 0.36);
+      --text-primary: #ecfdf5;
       --text-secondary: #6ee7b7;
       --text-muted: #34d399;
       --accent-primary: #10b981;
-      --accent-glow: rgba(16, 185, 129, 0.35);
-      --accent-green: #00ff88;
-      --accent-green-glow: rgba(0, 255, 136, 0.35);
-      --accent-red: #ff3366;
-      --accent-blue: #00e5ff;
+      --accent-secondary: #34d399;
+      --accent-ink: #03110b;
+      --accent-glow: rgba(16, 185, 129, 0.32);
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --accent-green: #34d399;
+      --accent-green-glow: rgba(52, 211, 153, 0.28);
+      --accent-red: #f43f5e;
+      --accent-blue: #22d3ee;
+      --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.45);
+      --shadow-cta: 0 10px 28px rgba(16, 185, 129, 0.32);
     }
 
-    /* Light Theme */
     [data-theme="light"] {
-      --bg-primary: #f8fafc;
-      --bg-secondary: #ffffff;
-      --bg-card: #f1f5f9;
-      --bg-card-hover: #e2e8f0;
-      --border-color: #cbd5e1;
+      --bg-primary: #f2f5fa;
+      --bg-secondary: #e6ecf5;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f8fafc;
+      --bg-glass: rgba(242, 245, 250, 0.86);
+      --border-color: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.17);
       --text-primary: #0f172a;
       --text-secondary: #475569;
-      --text-muted: #94a3b8;
+      --text-muted: #64748b;
       --accent-primary: #d97706;
+      --accent-secondary: #f59e0b;
+      --accent-ink: #ffffff;
       --accent-glow: rgba(217, 119, 6, 0.2);
+      --accent-soft: rgba(217, 119, 6, 0.1);
       --accent-green: #059669;
-      --accent-green-glow: rgba(5, 150, 105, 0.2);
+      --accent-green-glow: rgba(5, 150, 105, 0.18);
       --accent-red: #dc2626;
-      --accent-blue: #2563eb;
+      --accent-blue: #0284c7;
+      --shadow-card: 0 4px 16px rgba(15, 23, 42, 0.05);
+      --shadow-cta: 0 10px 22px rgba(217, 119, 6, 0.24);
+    }
+
+    html {
+      height: 100%;
+      background-color: var(--bg-primary);
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
       font-family: var(--font-family);
       background-color: var(--bg-primary);
       color: var(--text-primary);
-      min-height: 100vh;
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
       overflow-x: hidden;
+      line-height: 1.35;
       touch-action: manipulation;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
+    input, button, textarea, select {
+      font-family: inherit;
+    }
+
+    input[type="text"], input[type="number"] {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    /* ==================== KEYFRAMES (Compositor-Only) ==================== */
+    @keyframes screenEnter {
+      from { opacity: 0; transform: translateY(10px) scale(0.992); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes sheetSlideUp {
+      from { opacity: 0; transform: translateY(36px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes modalPopIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.95); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes roundTapPop {
+      0%   { transform: scale(1); }
+      35%  { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes countdownPop {
+      0%   { opacity: 0; transform: scale(0.68); }
+      60%  { opacity: 1; transform: scale(1.06); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes logoArcBreath {
+      0%, 100% { opacity: 0.92; transform: rotate(0deg); }
+      50%      { opacity: 1; transform: rotate(10deg); }
+    }
+
+    @keyframes overtimePulse {
+      0%, 100% { opacity: 1; }
+      50%      { opacity: 0.55; }
+    }
+
+    @keyframes delayRingPulse {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.012); }
+    }
+
+    @keyframes roundCooldownDrain {
+      from { transform: scaleX(1); }
+      to   { transform: scaleX(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* ==================== APP SHELL ==================== */
     #app-container {
       width: 100%;
-      max-width: 580px;
-      min-height: 100vh;
+      max-width: 520px;
+      margin: 0 auto;
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
-      padding: 14px 12px;
       position: relative;
+      padding-top: var(--safe-top);
     }
 
-    /* Header */
+    /* ==================== ULTRA-CLEAN TOP HEADER ==================== */
     .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: var(--topbar-h);
+      padding: 0 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 4px 0 14px;
-      gap: 6px;
+      gap: 12px;
+      background: var(--bg-glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-color);
+      flex-shrink: 0;
     }
 
-    .brand-title {
-      font-size: clamp(0.88rem, 3.6vw, 1.08rem);
-      font-weight: 900;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--text-primary);
+    .brand-lockup {
       display: flex;
       align-items: center;
-      gap: 6px;
-      flex: 1;
+      gap: 10px;
       min-width: 0;
+      flex: 1;
+    }
+
+    .brand-logo-mark {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, #131c2e 0%, #090d16 100%);
+      border: 1px solid rgba(245, 158, 11, 0.34);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
       overflow: hidden;
     }
 
-    #header-workout-name {
+    [data-theme="cyber"] .brand-logo-mark {
+      background: linear-gradient(145deg, #0c261b 0%, #030a07 100%);
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+
+    .brand-logo-svg {
+      width: 26px;
+      height: 26px;
+      display: block;
+    }
+
+    .brand-logo-arc {
+      transform-origin: 50% 50%;
+      animation: logoArcBreath 7s ease-in-out infinite;
+    }
+
+    .brand-text-col {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      gap: 1px;
+    }
+
+    .brand-wordmark {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-primary);
+      line-height: 1;
+    }
+
+    .brand-subtitle {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      white-space: nowrap;
-      min-width: 0;
+      letter-spacing: -0.015em;
+      line-height: 1.15;
     }
 
-    .brand-tag {
-      background-color: var(--accent-primary);
-      color: #000;
-      font-size: 0.68rem;
-      font-weight: 900;
-      padding: 2px 6px;
-      border-radius: var(--radius-sm);
-      letter-spacing: 0.08em;
-      flex-shrink: 0;
-    }
-
-    .icon-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .btn-icon {
-      background: var(--bg-card);
+    .btn-settings-gear {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
       border: 1px solid var(--border-color);
+      background: var(--bg-card);
       color: var(--text-primary);
-      width: 38px;
-      height: 38px;
-      border-radius: var(--radius-md);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      font-size: 1.05rem;
-      transition: all 0.15s ease;
+      flex-shrink: 0;
+      transition: transform 0.16s var(--ease-spring), background-color 0.2s ease, border-color 0.2s ease;
     }
 
-    .btn-icon:active {
-      transform: scale(0.92);
+    .btn-settings-gear:hover {
+      border-color: var(--border-strong);
       background: var(--bg-card-hover);
     }
 
-    .btn-icon.active-mode {
-      border-color: var(--accent-primary);
-      color: var(--accent-primary);
+    .btn-settings-gear:active {
+      transform: scale(0.92);
     }
 
-    /* Screen Views */
+    .btn-settings-gear svg {
+      width: 21px;
+      height: 21px;
+      transition: transform 0.35s var(--ease-spring);
+    }
+
+    .btn-settings-gear.open svg {
+      transform: rotate(65deg);
+    }
+
+    .btn-settings-gear .cloud-dot {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      border: 1.5px solid var(--bg-card);
+      opacity: 0;
+      transform: scale(0.5);
+      transition: opacity 0.2s ease, transform 0.2s var(--ease-spring);
+      pointer-events: none;
+    }
+
+    .btn-settings-gear.cloud-signed-in .cloud-dot {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    #app-update-banner {
+      display: none;
+      margin: 8px 16px 0;
+      padding: 10px 14px;
+      border: 1px solid var(--accent-primary);
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ==================== MODULAR SCREENS ==================== */
     .screen {
       display: none;
       flex-direction: column;
       flex: 1;
-      width: 100%;
-      animation: fadeIn 0.18s ease-out;
+      padding: 12px 16px calc(var(--tabbar-h) + var(--safe-bottom) + 12px);
+      gap: 11px;
+      animation: screenEnter 0.26s var(--ease-spring) both;
     }
 
     .screen.active {
       display: flex;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(5px); }
-      to { opacity: 1; transform: translateY(0); }
+    /* Setup fits 100% inside a single modern iPhone viewport */
+    #screen-setup.active {
+      min-height: calc(100dvh - var(--topbar-h) - var(--safe-top));
+      justify-content: space-between;
+      gap: 10px;
     }
 
-    /* Cards */
+    .setup-main-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Workout Focus Screen fills exact viewport height without scroll */
+    #screen-workout.active {
+      height: calc(100dvh - var(--topbar-h) - var(--safe-top));
+      min-height: 0;
+      padding: 10px 16px calc(var(--safe-bottom) + 12px);
+      justify-content: space-between;
+      gap: 8px;
+      overflow: hidden;
+    }
+
+    #screen-finish.active {
+      padding: 14px 16px calc(var(--safe-bottom) + 24px);
+      gap: 12px;
+    }
+
+    /* ==================== BOTTOM TAB BAR ==================== */
+    .bottom-tab-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 520px;
+      z-index: 45;
+      padding: 6px 12px calc(6px + var(--safe-bottom));
+      background: var(--bg-glass);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-top: 1px solid var(--border-color);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      transition: transform 0.28s var(--ease-spring), opacity 0.22s ease;
+    }
+
+    body.focus-mode .bottom-tab-bar {
+      transform: translate(-50%, 120%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .tab-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 48px;
+      padding: 5px 8px;
+      border: none;
+      border-radius: 14px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      transition: color 0.18s ease, background-color 0.2s ease, transform 0.15s var(--ease-spring);
+    }
+
+    .tab-btn svg {
+      width: 21px;
+      height: 21px;
+      transition: transform 0.22s var(--ease-spring);
+    }
+
+    .tab-btn.active {
+      color: var(--accent-primary);
+      background: var(--accent-soft);
+    }
+
+    .tab-btn.active svg {
+      transform: translateY(-1px) scale(1.06);
+    }
+
+    .tab-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* ==================== SHARED CARDS ==================== */
     .card {
-      background-color: var(--bg-secondary);
+      background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-lg);
-      padding: 16px;
-      margin-bottom: 14px;
+      padding: 13px 14px;
+      box-shadow: var(--shadow-card);
     }
 
     .card-header {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 9px;
     }
 
     .card-title {
-      font-size: 0.85rem;
+      font-size: 0.72rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.07em;
       color: var(--text-secondary);
     }
 
-    /* Setup Banner & Stats */
-    .hero-banner {
-      text-align: center;
-      padding: 18px 12px;
-      margin-bottom: 12px;
-      background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-secondary) 100%);
+    .btn-inline-link {
+      background: transparent;
+      border: none;
+      color: var(--accent-primary);
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 4px 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      min-height: 32px;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-inline-link:active {
+      opacity: 0.7;
+      transform: translateX(2px);
+    }
+
+    /* ==================== TAB 1: START / SETUP ==================== */
+    .setup-hero-card {
+      background: linear-gradient(155deg, var(--bg-card) 0%, var(--bg-secondary) 100%);
       border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
+      border-radius: var(--radius-xl);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .setup-hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .setup-hero-eyebrow {
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--accent-primary);
+      margin-bottom: 3px;
     }
 
     .hero-title {
-      font-size: 1.85rem;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-      margin-bottom: 4px;
+      font-size: 1.42rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      line-height: 1.12;
+      word-break: break-word;
     }
 
-    .hero-subtitle {
-      font-size: 0.88rem;
+    .setup-wod-meta {
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
       color: var(--text-secondary);
-      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
     }
 
+    .setup-wod-exercises-preview {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn-edit-wod-jump {
+      flex-shrink: 0;
+      min-height: 36px;
+      padding: 0 11px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.14s ease, border-color 0.18s ease;
+    }
+
+    .btn-edit-wod-jump:active {
+      transform: scale(0.95);
+    }
+
+    /* Compact 3-KPI Strip */
     .stats-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-bottom: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
     }
 
     .stat-box {
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 10px 4px;
+      padding: 10px 8px;
       text-align: center;
+      position: relative;
+    }
+
+    .stat-box + .stat-box::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 18%;
+      bottom: 18%;
+      width: 1px;
+      background: var(--border-color);
     }
 
     .stat-box-val {
-      font-size: 1.2rem;
-      font-weight: 900;
+      font-size: 1.25rem;
+      font-weight: 800;
       font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+      line-height: 1.15;
+    }
+
+    #stat-record-rounds {
       color: var(--accent-primary);
     }
 
     .stat-box-lbl {
-      font-size: 0.65rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
+      font-size: 0.64rem;
       font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
       margin-top: 2px;
     }
 
-    /* Presets Strip */
+    /* Horizontal Snap WOD Switcher */
     .presets-scroll {
       display: flex;
-      gap: 6px;
+      gap: 8px;
       overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 10px;
+      scroll-snap-type: x proximity;
+      padding: 2px 0 2px;
       scrollbar-width: none;
     }
+
     .presets-scroll::-webkit-scrollbar { display: none; }
+
+    .preset-chip {
+      flex: 0 0 auto;
+      scroll-snap-align: start;
+      min-height: 38px;
+      padding: 0 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.14s var(--ease-spring);
+    }
+
+    .preset-chip:active { transform: scale(0.96); }
+
+    .preset-chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
 
     .preset-chip-group {
       display: inline-flex;
       align-items: stretch;
-      flex-shrink: 0;
-      border-radius: var(--radius-sm);
-      overflow: hidden;
+      flex: 0 0 auto;
+      scroll-snap-align: start;
+      border-radius: 12px;
       border: 1px solid var(--border-color);
-      background: var(--bg-card);
+      background: var(--bg-secondary);
+      overflow: hidden;
     }
 
     .preset-chip-group.active {
       border-color: var(--accent-primary);
-      background: var(--accent-primary);
-    }
-
-    .preset-chip {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      color: var(--text-primary);
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-      transition: all 0.12s ease;
+      background: var(--accent-soft);
     }
 
     .preset-chip-group .preset-chip {
       border: none;
       border-radius: 0;
       background: transparent;
-      padding-right: 8px;
-    }
-
-    .preset-chip:active, .preset-chip.active {
-      background: var(--accent-primary);
-      border-color: var(--accent-primary);
-      color: #000;
-      font-weight: 800;
-    }
-
-    .preset-chip-group.active .preset-chip {
-      background: transparent;
-      color: #000;
-      font-weight: 800;
+      padding-right: 9px;
     }
 
     .btn-edit-preset {
-      background: transparent;
       border: none;
-      border-left: 1px solid rgba(148, 163, 184, 0.28);
+      border-left: 1px solid var(--border-color);
+      background: transparent;
       color: var(--text-secondary);
+      min-width: 34px;
       padding: 0 8px;
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       cursor: pointer;
-      display: inline-flex;
+      display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .preset-chip-group.active .btn-edit-preset {
-      color: #000;
-      border-left-color: rgba(0, 0, 0, 0.2);
+    .btn-edit-preset:hover {
+      background: var(--bg-card-hover);
+      color: var(--text-primary);
     }
 
-    .btn-edit-preset:active {
-      opacity: 0.7;
-    }
-
-    /* Duration Selector */
+    /* Segmented Controls (Pace & Duration) */
+    .pace-mode-selector,
     .duration-selector {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
       gap: 6px;
-      margin-bottom: 10px;
+      background: var(--bg-secondary);
+      padding: 4px;
+      border-radius: 14px;
+      border: 1px solid var(--border-color);
     }
+
+    .pace-mode-selector { grid-template-columns: repeat(3, 1fr); }
+    .duration-selector  { grid-template-columns: repeat(4, 1fr); }
 
     .btn-pill {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      color: var(--text-primary);
-      font-family: var(--font-mono);
+      min-height: 38px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
       font-weight: 700;
-      font-size: 0.9rem;
-      padding: 8px 2px;
-      border-radius: var(--radius-md);
       cursor: pointer;
-      text-align: center;
+      transition: background-color 0.18s ease, color 0.18s ease, transform 0.14s var(--ease-spring);
     }
 
+    .btn-pill:active { transform: scale(0.96); }
+
     .btn-pill.active {
-      background: var(--accent-primary);
-      border-color: var(--accent-primary);
-      color: #000;
+      background: var(--bg-card);
+      border-color: var(--border-strong);
+      color: var(--accent-primary);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+    }
+
+    .pace-badge-inline {
+      font-size: 0.78rem;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--accent-blue);
+    }
+
+    .pace-target-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .pace-hint-text {
+      margin-top: 7px;
+      font-size: 0.73rem;
+      font-weight: 500;
+      line-height: 1.38;
+      color: var(--text-muted);
+    }
+
+    .pace-hint-text strong {
+      color: var(--text-primary);
+      font-weight: 700;
+      font-family: var(--font-mono);
+    }
+
+    /* Primary CTA */
+    .btn-cta {
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 18px;
+      border: none;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+      color: var(--accent-ink);
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      box-shadow: var(--shadow-cta);
+      transition: transform 0.16s var(--ease-spring), filter 0.18s ease;
+    }
+
+    .btn-cta:hover  { filter: brightness(1.04); }
+    .btn-cta:active { transform: scale(0.975); }
+
+    .btn-secondary {
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.16s ease, transform 0.14s var(--ease-spring);
+    }
+
+    .btn-secondary:active { transform: scale(0.96); }
+
+    /* ==================== TAB 2: PROGRAM / BUILDER ==================== */
+    .screen-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 2px 2px 0;
+    }
+
+    .screen-heading {
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
     }
 
     .custom-time-input-group {
       display: flex;
       align-items: center;
-      gap: 8px;
-    }
-
-    .custom-time-input-group label {
-      font-size: 0.82rem;
+      justify-content: space-between;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.84rem;
+      font-weight: 700;
       color: var(--text-secondary);
-      font-weight: 600;
     }
 
     .input-number {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
+      width: 82px;
+      min-height: 38px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-secondary);
       color: var(--text-primary);
       font-family: var(--font-mono);
-      font-size: 1.05rem;
+      font-size: 0.95rem;
       font-weight: 700;
-      padding: 6px 8px;
-      border-radius: var(--radius-sm);
-      width: 75px;
       text-align: center;
-      user-select: text;
+      outline: none;
     }
 
-    /* Exercises List */
+    .input-number:focus { border-color: var(--accent-primary); }
+
     .exercise-list {
       display: flex;
       flex-direction: column;
@@ -436,73 +908,74 @@
     .exercise-item {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      background: var(--bg-card);
+      gap: 7px;
+      background: var(--bg-secondary);
       border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
+      border-radius: 13px;
       padding: 6px 8px;
-      gap: 6px;
       min-width: 0;
     }
 
     .exercise-name-input {
+      flex: 1 1 0%;
+      min-width: 0;
+      width: 0;
       background: transparent;
       border: none;
       color: var(--text-primary);
       font-size: 0.9rem;
       font-weight: 700;
-      flex: 1 1 0%;
-      min-width: 0;
-      width: 0;
-      user-select: text;
+      outline: none;
+      padding: 4px;
     }
 
     .exercise-name-input:focus {
-      outline: none;
       border-bottom: 1px solid var(--accent-primary);
     }
 
     .stepper {
       display: inline-flex;
       align-items: center;
-      gap: 1px;
+      gap: 3px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 2px;
       flex-shrink: 0;
-      padding: 1px;
     }
 
     .btn-step {
-      width: 28px;
-      height: 28px;
+      width: 32px;
+      height: 32px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
       color: var(--text-primary);
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-sm);
       font-size: 1.05rem;
       font-weight: 800;
+      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
+      transition: background-color 0.14s ease, transform 0.12s ease;
     }
 
     .btn-step:active {
-      background: var(--accent-primary);
-      color: #000;
+      background: var(--bg-card-hover);
+      transform: scale(0.9);
     }
 
     .reps-input {
-      width: 32px;
-      text-align: center;
+      width: 38px;
       background: transparent;
       border: none;
       color: var(--accent-primary);
       font-family: var(--font-mono);
-      font-size: 1.05rem;
+      font-size: 0.92rem;
       font-weight: 800;
-      padding: 0;
-      flex-shrink: 0;
-      user-select: text;
+      text-align: center;
+      outline: none;
+      font-variant-numeric: tabular-nums;
       -moz-appearance: textfield;
     }
 
@@ -513,106 +986,308 @@
     }
 
     .btn-del-exercise {
-      background: transparent;
+      width: 32px;
+      height: 32px;
       border: none;
+      border-radius: 9px;
+      background: transparent;
       color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 800;
       cursor: pointer;
-      font-size: 0.95rem;
-      width: 26px;
-      height: 26px;
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
-      border-radius: var(--radius-sm);
     }
 
-    .btn-del-exercise:hover, .btn-del-exercise:active {
+    .btn-del-exercise:hover {
       color: var(--accent-red);
-      background: rgba(239, 68, 68, 0.15);
+      background: rgba(239, 68, 68, 0.12);
     }
 
     .exercise-actions-row {
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr auto;
       gap: 8px;
-      margin-top: 8px;
+      margin-top: 10px;
     }
 
     .btn-sub-action {
-      flex: 1;
+      min-height: 40px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px dashed var(--border-strong);
       background: transparent;
-      border: 1px dashed var(--border-color);
       color: var(--text-secondary);
-      padding: 8px;
-      border-radius: var(--radius-md);
-      font-weight: 700;
       font-size: 0.8rem;
+      font-weight: 700;
       cursor: pointer;
-      text-align: center;
+      transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
     }
 
-    .btn-sub-action:hover, .btn-sub-action:active {
+    .btn-sub-action:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+      background: var(--accent-soft);
+    }
+
+    .builder-presets-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* ==================== TAB 3: HISTORY SCREEN ==================== */
+    .history-progress-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 13px 14px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .history-progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .history-metric-tabs {
+      display: inline-flex;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .history-metric-tab {
+      border: none;
+      border-radius: 8px;
+      padding: 5px 10px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .history-metric-tab.active {
+      background: var(--bg-card);
+      color: var(--accent-primary);
+    }
+
+    .history-filter-scroll {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+
+    .history-filter-scroll::-webkit-scrollbar { display: none; }
+
+    .history-filter-chip {
+      flex: 0 0 auto;
+      min-height: 32px;
+      padding: 4px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      font-size: 0.73rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .history-filter-chip.active {
+      background: var(--accent-soft);
       border-color: var(--accent-primary);
       color: var(--accent-primary);
     }
 
-    /* Start Button */
-    .btn-cta {
-      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-      color: #000000;
-      border: none;
-      border-radius: var(--radius-lg);
-      padding: 18px 20px;
-      font-size: 1.3rem;
-      font-weight: 900;
-      letter-spacing: 0.04em;
+    .history-kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .history-kpi-cell {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    .history-kpi-val {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .history-kpi-lbl {
+      font-size: 0.62rem;
+      font-weight: 700;
       text-transform: uppercase;
-      cursor: pointer;
-      box-shadow: 0 6px 20px var(--accent-glow);
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .history-chart-wrap {
+      width: 100%;
+      height: 152px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 8px 6px 4px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      margin-top: auto;
-      margin-bottom: 8px;
     }
 
-    .btn-cta:active {
-      transform: scale(0.97);
+    .history-list-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
     }
 
-    /* ============================================================ */
-    /* ACTIVE WORKOUT SCREEN                                        */
-    /* ============================================================ */
+    .history-card-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-card);
+    }
 
-    #screen-workout {
+    .history-card-header {
+      display: flex;
       justify-content: space-between;
-      gap: 10px;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
     }
 
-    /* Tier 1: Calm Compact Overall Timer Bar */
-    .workout-header {
+    .formula-badge {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent-primary);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 800;
+      vertical-align: middle;
+    }
+
+    .history-early-tag {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent-blue);
+      font-size: 0.68rem;
+      font-weight: 700;
+      vertical-align: middle;
+    }
+
+    .btn-del-history-item {
+      width: 32px;
+      height: 32px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+    }
+
+    .btn-del-history-item:hover {
+      background: rgba(239, 68, 68, 0.14);
+      color: var(--accent-red);
+    }
+
+    .history-splits-toggle {
+      margin-top: 8px;
+      padding: 5px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border-color);
       background: var(--bg-secondary);
+      color: var(--text-secondary);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .history-splits-drawer {
+      display: none;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .history-splits-drawer.open { display: flex; }
+
+    .history-split-chip {
+      padding: 3px 7px;
+      border-radius: 7px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .history-split-chip.best {
+      border-color: var(--accent-green);
+      color: var(--accent-green);
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    /* ==================== SCREEN 4: ACTIVE WORKOUT (FOCUS MODE) ==================== */
+    .workout-header {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-lg);
       padding: 10px 14px;
+      flex-shrink: 0;
     }
 
     .workout-top-row {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
     }
 
     .status-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 0.72rem;
+      gap: 7px;
+      font-size: 0.7rem;
       font-weight: 800;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
       color: var(--text-secondary);
     }
 
@@ -620,175 +1295,182 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background-color: var(--accent-green);
-      animation: pulseDot 1.5s infinite;
-      flex-shrink: 0;
-    }
-
-    @keyframes pulseDot {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.4; }
+      background: var(--accent-green);
     }
 
     .timer-overall {
       font-family: var(--font-mono);
-      font-size: 2rem;
-      font-weight: 900;
-      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      font-size: 1.75rem;
+      font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--text-primary);
-      font-variant-numeric: tabular-nums;
+      line-height: 1;
     }
 
-    .timer-overall.warning {
-      color: var(--accent-primary);
-    }
-
-    .timer-overall.overtime {
-      color: var(--accent-red);
-      animation: flashTimer 1.2s infinite;
-    }
-
-    @keyframes flashTimer {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.5; }
-    }
+    .timer-overall.warning  { color: var(--accent-primary); }
+    .timer-overall.overtime { color: var(--accent-red); animation: overtimePulse 1s ease-in-out infinite; }
 
     .progress-bar-container {
       width: 100%;
       height: 6px;
-      background: var(--bg-card);
-      border-radius: var(--radius-pill);
+      border-radius: 99px;
+      background: var(--bg-secondary);
       overflow: hidden;
-      margin-top: 8px;
     }
 
     .progress-bar-fill {
       height: 100%;
       width: 100%;
+      border-radius: 99px;
       background: linear-gradient(90deg, var(--accent-green) 0%, var(--accent-primary) 70%, var(--accent-red) 100%);
-      border-radius: var(--radius-pill);
-      transition: width 0.3s linear;
+      transition: width 0.25s linear;
     }
 
-    /* Tier 2: Center Hero — Current Round Stopwatch + Round N + Giant Button */
     .round-hero-section {
+      flex: 1;
+      min-height: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      flex: 1;
       gap: 10px;
-      padding: 4px 0;
     }
 
     .round-timer-block {
       width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      padding: 6px 0 2px;
+      background: linear-gradient(160deg, var(--bg-card) 0%, var(--bg-secondary) 100%);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      padding: 14px 16px 12px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .round-timer-block.pace-ahead {
+      border-color: var(--accent-green);
+      box-shadow: 0 0 26px var(--accent-green-glow);
+    }
+
+    .round-timer-block.pace-warn {
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 22px var(--accent-glow);
+    }
+
+    .round-timer-block.pace-delay {
+      border-color: var(--accent-red);
+      box-shadow: 0 0 24px rgba(239, 68, 68, 0.26);
+      animation: delayRingPulse 1.5s ease-in-out infinite;
     }
 
     .round-timer-eyebrow {
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 800;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--text-muted);
     }
 
     .round-timer-display {
       font-family: var(--font-mono);
-      font-size: clamp(3.5rem, 15vw, 4.4rem);
-      font-weight: 900;
-      line-height: 1;
-      letter-spacing: -0.03em;
-      color: var(--text-primary);
       font-variant-numeric: tabular-nums;
-      transition: color 0.2s ease;
+      font-size: clamp(2.85rem, 12.5vw, 4.1rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--text-primary);
+      margin: 4px 0 6px;
     }
 
-    .round-timer-block.pace-ahead .round-timer-display {
-      color: var(--accent-green);
-    }
-
-    .round-timer-block.pace-warn .round-timer-display {
-      color: var(--accent-primary);
-    }
-
-    .round-timer-block.pace-delay .round-timer-display {
-      color: var(--accent-red);
-    }
+    .round-timer-block.pace-ahead .round-timer-display { color: var(--accent-green); }
+    .round-timer-block.pace-warn .round-timer-display  { color: var(--accent-primary); }
+    .round-timer-block.pace-delay .round-timer-display { color: var(--accent-red); }
 
     .current-round-banner {
-      font-size: 1.5rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      text-align: center;
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
       gap: 8px;
-      margin-top: 2px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--text-secondary);
     }
 
     .round-number-pill {
-      background: var(--accent-primary);
-      color: #000;
-      padding: 2px 13px;
-      border-radius: var(--radius-md);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent-primary);
       font-family: var(--font-mono);
-      font-size: 1.45rem;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .round-number-pill.pop {
+      animation: roundTapPop 0.34s var(--ease-spring);
     }
 
     .round-task-preview {
-      font-size: 0.84rem;
-      font-weight: 600;
+      font-size: 0.82rem;
+      font-weight: 700;
       color: var(--text-secondary);
       text-align: center;
       line-height: 1.3;
-      max-width: 96%;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
-    /* Giant Button */
     .btn-round-finish {
       position: relative;
       overflow: hidden;
       width: 100%;
-      min-height: 118px;
-      background: linear-gradient(180deg, #10b981 0%, #059669 100%);
-      color: #ffffff;
-      border: 3px solid #34d399;
-      border-radius: var(--radius-lg);
-      font-size: 1.7rem;
-      font-weight: 900;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      cursor: pointer;
-      box-shadow: 0 8px 24px var(--accent-green-glow);
+      flex: 1;
+      min-height: 92px;
+      max-height: 142px;
+      border: none;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(135deg, var(--accent-green) 0%, #059669 100%);
+      color: #03150e;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 4px;
-      touch-action: manipulation;
-      transition: transform 0.1s ease, filter 0.15s ease, opacity 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+      cursor: pointer;
+      box-shadow: 0 12px 28px var(--accent-green-glow);
+      transition: transform 0.14s var(--ease-spring), filter 0.18s ease, opacity 0.18s ease;
     }
 
-    .btn-round-finish:active:not(.cooldown) {
-      transform: scale(0.96);
-      filter: brightness(1.15);
+    [data-theme="light"] .btn-round-finish { color: #ffffff; }
+    .btn-round-finish:active:not(.cooldown) { transform: scale(0.97); }
+
+    .btn-round-finish #btn-round-label {
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      z-index: 2;
+    }
+
+    .btn-round-sub {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      opacity: 0.82;
+      z-index: 2;
     }
 
     .btn-round-finish.cooldown {
-      background: linear-gradient(180deg, #065f46 0%, #064e3b 100%);
-      border-color: rgba(52, 211, 153, 0.55);
-      box-shadow: 0 2px 10px rgba(16, 185, 129, 0.15);
+      opacity: 0.78;
+      filter: saturate(0.7);
       cursor: default;
-      opacity: 0.92;
     }
 
     .btn-round-cooldown-bar {
@@ -796,8 +1478,11 @@
       left: 0;
       bottom: 0;
       height: 5px;
-      width: 0%;
-      background: rgba(255, 255, 255, 0.72);
+      width: 100%;
+      transform-origin: left center;
+      transform: scaleX(0);
+      background: rgba(255, 255, 255, 0.8);
+      z-index: 3;
       pointer-events: none;
     }
 
@@ -805,59 +1490,35 @@
       animation: roundCooldownDrain 2.5s linear forwards;
     }
 
-    @keyframes roundCooldownDrain {
-      from { width: 100%; }
-      to { width: 0%; }
-    }
-
-    .btn-round-sub {
-      font-size: 0.76rem;
-      font-weight: 700;
-      opacity: 0.9;
-      letter-spacing: 0.08em;
-    }
-
-    /* Tier 3: Clean Paired Pace & Last Round Strip */
-    .live-stats-card {
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-    }
+    .live-stats-card { flex-shrink: 0; }
 
     .pace-pair-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
+      gap: 8px;
     }
 
     .pace-tile {
-      padding: 12px 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 9px 11px;
       text-align: center;
-      gap: 3px;
-      transition: background-color 0.2s ease;
-    }
-
-    .pace-tile:first-child {
-      border-right: 1px solid var(--border-color);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
     }
 
     .pace-tile.ahead {
+      border-color: rgba(16, 185, 129, 0.42);
       background: rgba(16, 185, 129, 0.08);
     }
 
     .pace-tile.behind {
-      background: rgba(239, 68, 68, 0.1);
-    }
-
-    .pace-tile.neutral {
-      background: transparent;
+      border-color: rgba(239, 68, 68, 0.42);
+      background: rgba(239, 68, 68, 0.08);
     }
 
     .pace-tile-lbl {
-      font-size: 0.68rem;
+      font-size: 0.65rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -866,114 +1527,462 @@
 
     .pace-tile-val {
       font-family: var(--font-mono);
-      font-size: 1.7rem;
-      font-weight: 900;
-      line-height: 1.08;
-      color: var(--text-primary);
       font-variant-numeric: tabular-nums;
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 2px 0;
+      line-height: 1.1;
     }
 
-    .pace-tile.ahead .pace-tile-val { color: var(--accent-green); }
+    .pace-tile.ahead .pace-tile-val  { color: var(--accent-green); }
     .pace-tile.behind .pace-tile-val { color: var(--accent-red); }
-    .pace-tile.neutral .pace-tile-val { color: var(--text-primary); }
 
     .pace-tile-sub {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       color: var(--text-secondary);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 100%;
     }
 
     .live-reps-summary {
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--text-muted);
       text-align: center;
-      padding: 0 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      flex-shrink: 0;
     }
 
-    /* Bottom workout controls */
     .workout-controls-bottom {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 6px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      flex-shrink: 0;
     }
 
     .btn-workout-ctrl {
+      min-height: 46px;
+      padding: 9px 10px;
+      border-radius: 14px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: transform 0.14s var(--ease-spring);
+    }
+
+    .btn-workout-ctrl:active { transform: scale(0.95); }
+
+    .btn-workout-ctrl.warning {
+      color: var(--accent-primary);
+      border-color: rgba(245, 158, 11, 0.32);
+    }
+
+    .btn-workout-ctrl.danger {
+      color: var(--accent-red);
+      border-color: rgba(239, 68, 68, 0.34);
+      background: rgba(239, 68, 68, 0.08);
+    }
+
+    .countdown-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: rgba(7, 10, 18, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .countdown-overlay.active { display: flex; }
+
+    .countdown-num {
+      font-family: var(--font-mono);
+      font-size: 7.2rem;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--accent-primary);
+      text-shadow: 0 0 40px var(--accent-glow);
+      animation: countdownPop 0.45s var(--ease-spring);
+    }
+
+    /* ==================== SCREEN 5: FINISH ==================== */
+    .finish-hero {
+      background: linear-gradient(155deg, var(--bg-card) 0%, var(--bg-secondary) 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .finish-headline {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .finish-rounds-big {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 4.1rem;
+      font-weight: 800;
+      line-height: 1.02;
+      color: var(--accent-primary);
+      margin: 6px 0 2px;
+    }
+
+    .finish-rounds-label {
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--text-primary);
+    }
+
+    .finish-partial-sub {
+      margin-top: 6px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--accent-green);
+      font-family: var(--font-mono);
+    }
+
+    .record-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 6px 14px;
+      border-radius: 99px;
+      background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+    }
+
+    .early-finish-badge {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 10px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent-blue);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .partial-round-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .partial-ex-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 11px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+    }
+
+    .partial-ex-name {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .partial-ex-cap {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-left: 4px;
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .result-item {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
-      color: var(--text-primary);
-      padding: 10px 4px;
       border-radius: var(--radius-md);
+      padding: 12px 13px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .result-item-val {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 1.32rem;
       font-weight: 800;
-      font-size: 0.8rem;
+      color: var(--text-primary);
+      line-height: 1.1;
+    }
+
+    .result-item-lbl {
+      font-size: 0.67rem;
+      font-weight: 800;
       text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .chart-container {
+      width: 100%;
+      height: 152px;
+      margin-top: 6px;
+      padding: 8px 6px 4px;
+      border-radius: 14px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      display: block;
+    }
+
+    .coach-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .coach-verdict-badge {
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      background: var(--accent-soft);
+      color: var(--accent-primary);
+    }
+
+    .coach-verdict-badge.good {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--accent-green);
+    }
+
+    .coach-metrics-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin: 8px 0 10px;
+    }
+
+    .coach-metric-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 11px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    .coach-metric-val {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .coach-metric-lbl {
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .coach-tips-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .coach-tip-item {
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--text-secondary);
+    }
+
+    .coach-tip-item strong { color: var(--text-primary); }
+
+    .coach-tip-item.positive {
+      border-color: rgba(16, 185, 129, 0.35);
+      color: var(--text-primary);
+    }
+
+    .splits-history-list {
+      max-height: 240px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+    }
+
+    .split-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .split-row:last-child { border-bottom: none; }
+
+    .split-row.best-split {
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--accent-green);
+    }
+
+    /* ==================== CENTER MODALS & POPUPS ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(4, 7, 14, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.active { display: flex; }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 390px;
+      max-height: 86dvh;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: modalPopIn 0.24s var(--ease-spring) both;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .modal-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .btn-close-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 800;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      flex-shrink: 0;
     }
 
-    .btn-workout-ctrl:active { transform: scale(0.96); }
-    .btn-workout-ctrl.danger { color: var(--accent-red); border-color: rgba(239, 68, 68, 0.4); }
-    .btn-workout-ctrl.warning { color: var(--accent-primary); border-color: rgba(245, 158, 11, 0.4); }
-
-    /* Overlays */
-    .countdown-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 120;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      text-align: center;
-      background: var(--bg-primary);
+    .modal-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
 
-    .countdown-overlay.active {
+    .modal-footer {
       display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: 12px 16px;
+      border-top: 1px solid var(--border-color);
     }
 
     .center-popup-body {
-      padding: 22px 20px 18px;
-      text-align: center;
+      padding: 22px 18px 18px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
+      text-align: center;
+      gap: 10px;
     }
 
     .center-popup-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      background: var(--accent-soft);
+      color: var(--accent-primary);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.45rem;
-      background: var(--accent-glow);
-      color: var(--accent-primary);
+      font-size: 1.5rem;
     }
 
     .center-popup-title {
-      font-size: 1.35rem;
-      font-weight: 900;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+      font-size: 1.25rem;
+      font-weight: 800;
       color: var(--text-primary);
     }
 
     .center-popup-subtitle {
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
       color: var(--text-secondary);
       line-height: 1.4;
@@ -984,21 +1993,20 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin: 2px 0;
+      margin: 4px 0;
     }
 
     .popup-summary-cell {
-      background: var(--bg-card);
+      background: var(--bg-secondary);
       border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 8px 10px;
-      text-align: center;
+      border-radius: 13px;
+      padding: 10px 8px;
     }
 
     .popup-summary-val {
       font-family: var(--font-mono);
-      font-size: 1.05rem;
-      font-weight: 900;
+      font-size: 1.25rem;
+      font-weight: 800;
       color: var(--text-primary);
     }
 
@@ -1015,316 +2023,95 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      margin-top: 4px;
+      margin-top: 6px;
     }
 
-    .countdown-num {
-      font-size: 7.5rem;
-      font-weight: 900;
-      font-family: var(--font-mono);
-      color: var(--accent-primary);
-      line-height: 1;
-    }
-
-    /* ============================================================ */
-    /* RESULTS & FINISH SCREEN                                      */
-    /* ============================================================ */
-
-    .finish-hero {
-      text-align: center;
-      padding: 22px 14px;
-      background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-secondary) 100%);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      margin-bottom: 12px;
-    }
-
-    .finish-headline {
-      font-size: 0.85rem;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-secondary);
-      margin-bottom: 4px;
-    }
-
-    .finish-rounds-big {
-      font-size: 3.4rem;
-      font-weight: 900;
-      font-family: var(--font-mono);
-      line-height: 1;
-      color: var(--accent-primary);
-    }
-
-    .finish-rounds-label {
-      font-size: 1.15rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-top: 4px;
-    }
-
-    .record-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
-      color: #000;
-      font-size: 0.8rem;
-      font-weight: 900;
-      padding: 5px 14px;
-      border-radius: var(--radius-pill);
-      margin-top: 10px;
-    }
-
-    /* Unfinished round partial reps logger */
-    .partial-reps-card {
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-
-    .partial-reps-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .partial-rep-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 6px 10px;
-      gap: 8px;
-    }
-
-    .partial-rep-name {
-      font-size: 0.85rem;
-      font-weight: 700;
-      flex: 1;
-    }
-
-    .partial-steppers {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .btn-quick-add {
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-color);
-      color: var(--text-primary);
-      padding: 4px 8px;
-      border-radius: 4px;
-      font-size: 0.75rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .btn-quick-add:active {
-      background: var(--accent-primary);
-      color: #000;
-    }
-
-    .results-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .result-item {
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 10px 12px;
-    }
-
-    .result-item-val {
-      font-family: var(--font-mono);
-      font-size: 1.15rem;
-      font-weight: 800;
-    }
-
-    .result-item-lbl {
-      font-size: 0.68rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    /* SVG Pace Chart */
-    .chart-container {
-      width: 100%;
-      height: 140px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 8px;
-      margin-top: 8px;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      position: relative;
-    }
-
-    .chart-svg {
-      width: 100%;
-      height: 100%;
-      overflow: visible;
-    }
-
-    .splits-history-list {
-      max-height: 160px;
-      overflow-y: auto;
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      background: var(--bg-card);
-      margin-top: 8px;
-    }
-
-    .split-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 6px 10px;
-      border-bottom: 1px solid var(--border-color);
-      font-size: 0.8rem;
-      font-weight: 600;
-    }
-
-    .split-row:last-child { border-bottom: none; }
-    .split-row.best-split { background: rgba(16, 185, 129, 0.15); color: var(--accent-green); }
-
-    /* Modals */
-    .modal-backdrop {
+    /* ==================== UNIFIED MOBILE SETTINGS BOTTOM SHEET ==================== */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      background: rgba(4, 7, 14, 0.68);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       display: none;
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(0,0,0,0.75);
-      backdrop-filter: blur(4px);
-      z-index: 100;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
-      padding: 16px;
     }
 
-    .modal-backdrop.active { display: flex; }
+    .sheet-backdrop.active { display: flex; }
 
-    .modal-dialog {
+    .settings-sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 88dvh;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border-strong);
+      border-radius: 26px 26px 0 0;
+      box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.52);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: sheetSlideUp 0.28s var(--ease-spring) both;
+    }
+
+    .sheet-handle-bar {
+      width: 40px;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--border-strong);
+      margin: 10px auto 2px;
+      flex-shrink: 0;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 18px 12px;
+      border-bottom: 1px solid var(--border-color);
+      flex-shrink: 0;
+    }
+
+    .sheet-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
+    .sheet-body {
+      padding: 14px 16px calc(22px + var(--safe-bottom));
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .settings-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .settings-group-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      padding-left: 4px;
+    }
+
+    .settings-panel {
       background: var(--bg-secondary);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-lg);
-      width: 100%;
-      max-width: 480px;
-      max-height: 85vh;
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 12px 36px rgba(0,0,0,0.5);
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .modal-title {
-      font-size: 1rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .modal-body {
-      padding: 14px 18px;
-      overflow-y: auto;
-      flex: 1;
-    }
-
-    .modal-footer {
-      padding: 12px 18px;
-      border-top: 1px solid var(--border-color);
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-    }
-
-    .history-card-item {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 10px 12px;
-      margin-bottom: 8px;
-    }
-
-    .history-card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 4px;
-    }
-
-    .btn-del-history-item {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      cursor: pointer;
-      font-size: 1rem;
-      padding: 2px 6px;
-      border-radius: var(--radius-sm);
-    }
-
-    .btn-del-history-item:hover, .btn-del-history-item:active {
-      color: var(--accent-red);
-      background: rgba(239, 68, 68, 0.15);
-    }
-
-    .btn-secondary {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      color: var(--text-primary);
-      padding: 8px 14px;
-      border-radius: var(--radius-md);
-      font-weight: 700;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(100px);
-      background: var(--text-primary);
-      color: var(--bg-primary);
-      padding: 10px 18px;
-      border-radius: var(--radius-pill);
-      font-size: 0.85rem;
-      font-weight: 800;
-      z-index: 200;
-      transition: transform 0.2s ease-out;
-      pointer-events: none;
-    }
-
-    .toast.show {
-      transform: translateX(-50%) translateY(0);
-    }
-
-    /* Voice Settings Modal Controls */
-    .voice-settings-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
 
     .voice-setting-row {
@@ -1332,29 +2119,13 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 10px 12px;
       cursor: pointer;
-      transition: opacity 0.2s ease, border-color 0.2s ease;
+      padding: 3px 2px;
     }
 
-    .voice-setting-row.master {
-      border-color: var(--accent-primary);
-      background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-secondary) 100%);
-    }
-
-    .voice-sub-group {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      transition: opacity 0.2s ease;
-    }
-
-    .voice-sub-group.disabled {
-      opacity: 0.45;
-      pointer-events: none;
+    .voice-setting-row + .voice-setting-row {
+      padding-top: 10px;
+      border-top: 1px solid var(--border-color);
     }
 
     .voice-setting-info {
@@ -1362,26 +2133,41 @@
       flex-direction: column;
       gap: 2px;
       min-width: 0;
+      flex: 1;
     }
 
     .voice-setting-title {
-      font-size: 0.88rem;
-      font-weight: 800;
+      font-size: 0.85rem;
+      font-weight: 700;
       color: var(--text-primary);
     }
 
     .voice-setting-desc {
-      font-size: 0.72rem;
-      font-weight: 600;
+      font-size: 0.71rem;
+      font-weight: 500;
       color: var(--text-muted);
-      line-height: 1.25;
+      line-height: 1.3;
+    }
+
+    .voice-sub-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-color);
+      transition: opacity 0.2s ease;
+    }
+
+    .voice-sub-group.disabled {
+      opacity: 0.42;
+      pointer-events: none;
     }
 
     .switch-toggle {
       position: relative;
-      display: inline-flex;
-      width: 44px;
-      height: 24px;
+      display: inline-block;
+      width: 46px;
+      height: 26px;
       flex-shrink: 0;
     }
 
@@ -1389,32 +2175,32 @@
       opacity: 0;
       width: 0;
       height: 0;
-      position: absolute;
     }
 
     .switch-slider {
       position: absolute;
       inset: 0;
-      background: var(--border-color);
-      border-radius: var(--radius-pill);
-      transition: background 0.2s ease;
+      border-radius: 99px;
+      background: var(--border-strong);
+      transition: background-color 0.2s ease;
+      cursor: pointer;
     }
 
     .switch-slider::before {
       content: '';
       position: absolute;
-      width: 18px;
-      height: 18px;
       left: 3px;
       top: 3px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
       background: #ffffff;
-      transition: transform 0.2s ease;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+      transition: transform 0.22s var(--ease-spring);
     }
 
     .switch-toggle input:checked + .switch-slider {
-      background: var(--accent-green);
+      background: var(--accent-primary);
     }
 
     .switch-toggle input:checked + .switch-slider::before {
@@ -1422,339 +2208,109 @@
     }
 
     .voice-rate-block {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-color);
     }
 
     .voice-rate-pills {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
-      margin-top: 8px;
     }
 
     .voice-rate-btn {
-      background: var(--bg-secondary);
+      min-height: 36px;
+      border-radius: 10px;
       border: 1px solid var(--border-color);
+      background: var(--bg-card);
       color: var(--text-secondary);
-      padding: 7px 6px;
-      border-radius: var(--radius-sm);
-      font-size: 0.78rem;
-      font-weight: 800;
+      font-size: 0.74rem;
+      font-weight: 700;
       cursor: pointer;
     }
 
     .voice-rate-btn.active {
-      background: var(--accent-primary);
       border-color: var(--accent-primary);
-      color: #000000;
-    }
-
-    /* Finish Screen Coach Analysis Card */
-    .coach-card {
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-
-    .coach-verdict-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: var(--radius-pill);
-      background: var(--accent-glow);
+      background: var(--accent-soft);
       color: var(--accent-primary);
     }
 
-    .coach-verdict-badge.good {
-      background: var(--accent-green-glow);
-      color: var(--accent-green);
-    }
-
-    .coach-metrics-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin: 8px 0 10px;
-    }
-
-    .coach-metric-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 7px 6px;
-      text-align: center;
-    }
-
-    .coach-metric-val {
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      font-weight: 900;
-      color: var(--text-primary);
-    }
-
-    .coach-metric-lbl {
-      font-size: 0.64rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .coach-tips-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .coach-tip-item {
-      background: var(--bg-card);
-      border-left: 3px solid var(--accent-primary);
-      border-radius: 0 var(--radius-md) var(--radius-md) 0;
-      padding: 8px 10px;
-      font-size: 0.81rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      line-height: 1.38;
-    }
-
-    .coach-tip-item strong {
-      color: var(--text-primary);
-    }
-
-    .coach-tip-item.positive {
-      border-left-color: var(--accent-green);
-    }
-
-    /* History Progress Chart & Backup Panel */
-    .history-progress-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 10px 12px;
-      margin-bottom: 10px;
-    }
-
-    .history-progress-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-      flex-wrap: wrap;
-    }
-
-    .history-filter-scroll {
-      display: flex;
-      gap: 5px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      margin-bottom: 8px;
-      scrollbar-width: none;
-    }
-    .history-filter-scroll::-webkit-scrollbar { display: none; }
-
-    .history-filter-chip {
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-color);
-      color: var(--text-secondary);
-      font-size: 0.73rem;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: var(--radius-pill);
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .history-filter-chip.active {
-      background: var(--accent-primary);
-      border-color: var(--accent-primary);
-      color: #000;
-      font-weight: 800;
-    }
-
-    .history-metric-tabs {
-      display: inline-flex;
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-sm);
-      padding: 2px;
-      gap: 2px;
-    }
-
-    .history-metric-tab {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      font-size: 0.7rem;
-      font-weight: 800;
-      padding: 4px 8px;
-      border-radius: 3px;
-      cursor: pointer;
-    }
-
-    .history-metric-tab.active {
-      background: var(--accent-primary);
-      color: #000;
-    }
-
-    .history-kpi-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-bottom: 8px;
-    }
-
-    .history-kpi-cell {
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-sm);
-      padding: 6px 5px;
-      text-align: center;
-    }
-
-    .history-kpi-val {
-      font-family: var(--font-mono);
-      font-size: 0.88rem;
-      font-weight: 900;
-      color: var(--text-primary);
-    }
-
-    .history-kpi-lbl {
-      font-size: 0.62rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-top: 1px;
-    }
-
-    .history-chart-wrap {
-      width: 100%;
-      height: 132px;
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-sm);
-      padding: 6px;
-    }
-
-    .history-backup-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 10px 12px;
-      margin-bottom: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .history-backup-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      cursor: pointer;
-    }
-
-    .history-backup-actions {
+    .theme-swatch-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px;
+      gap: 8px;
     }
 
-    .btn-backup-action {
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-color);
-      color: var(--text-primary);
-      padding: 7px 8px;
-      border-radius: var(--radius-sm);
-      font-size: 0.76rem;
-      font-weight: 800;
-      cursor: pointer;
+    .theme-swatch-btn {
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 5px;
-    }
-
-    .btn-backup-action:active {
-      transform: scale(0.97);
-    }
-
-    .history-splits-toggle {
-      background: transparent;
-      border: none;
-      color: var(--accent-blue);
-      font-size: 0.73rem;
-      font-weight: 800;
-      padding: 4px 0 0;
+      gap: 10px;
+      min-height: 52px;
+      padding: 8px 11px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-primary);
       cursor: pointer;
+      text-align: left;
+      transition: border-color 0.18s ease, transform 0.14s var(--ease-spring);
     }
 
-    .history-splits-drawer {
-      display: none;
-      flex-wrap: wrap;
-      gap: 4px;
-      margin-top: 6px;
-      padding-top: 6px;
-      border-top: 1px solid var(--border-color);
+    .theme-swatch-btn:active { transform: scale(0.97); }
+
+    .theme-swatch-btn.active {
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 2px var(--accent-soft);
     }
 
-    .history-splits-drawer.open {
-      display: flex;
-    }
-
-    .history-split-chip {
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-sm);
-      padding: 2px 6px;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: var(--text-secondary);
-    }
-
-    .history-split-chip.best {
-      border-color: var(--accent-green);
-      color: var(--accent-green);
-    }
-
-    /* Cloud Sync UI */
-    .btn-icon.cloud-signed-in {
-      border-color: var(--accent-green);
-      box-shadow: 0 0 0 1px var(--accent-green-glow);
+    .theme-dot-preview {
+      width: 26px;
+      height: 26px;
+      border-radius: 9px;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.2);
       position: relative;
+      overflow: hidden;
     }
 
-    .btn-icon.cloud-signed-in::after {
+    .theme-dot-preview::after {
       content: '';
       position: absolute;
-      top: 4px;
-      right: 4px;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent-green);
+      right: 0;
+      bottom: 0;
+      width: 12px;
+      height: 12px;
+      border-top-left-radius: 8px;
     }
 
-    .cloud-sync-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 10px 12px;
-      margin-bottom: 10px;
+    .theme-dot-dark  { background: #090d16; }
+    .theme-dot-dark::after  { background: #f59e0b; }
+    .theme-dot-oled  { background: #000000; }
+    .theme-dot-oled::after  { background: #fbbf24; }
+    .theme-dot-cyber { background: #030a07; }
+    .theme-dot-cyber::after { background: #10b981; }
+    .theme-dot-light { background: #f2f5fa; border-color: rgba(15, 23, 42, 0.18); }
+    .theme-dot-light::after { background: #d97706; }
+
+    .theme-swatch-meta {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      min-width: 0;
+    }
+
+    .theme-swatch-name {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .theme-swatch-sub {
+      font-size: 0.67rem;
+      font-weight: 600;
+      color: var(--text-muted);
     }
 
     .cloud-sync-row {
@@ -1767,23 +2323,25 @@
     .cloud-user-info {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
       min-width: 0;
+      flex: 1;
     }
 
     .cloud-avatar {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: rgba(59, 130, 246, 0.16);
-      color: var(--accent-blue);
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--accent-primary);
+      font-weight: 800;
+      font-size: 1rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 900;
-      font-size: 0.85rem;
-      flex-shrink: 0;
       overflow: hidden;
+      flex-shrink: 0;
     }
 
     .cloud-avatar img {
@@ -1796,306 +2354,383 @@
       display: flex;
       flex-direction: column;
       min-width: 0;
+      gap: 1px;
     }
 
     .cloud-user-name {
-      font-size: 0.82rem;
+      font-size: 0.86rem;
       font-weight: 800;
       color: var(--text-primary);
-      white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .cloud-user-sub {
-      font-size: 0.7rem;
+      font-size: 0.71rem;
       font-weight: 600;
       color: var(--text-muted);
-      white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .btn-google-signin {
       width: 100%;
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-color);
+      min-height: 44px;
+      border-radius: 13px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
       color: var(--text-primary);
-      border-radius: var(--radius-sm);
-      padding: 9px 12px;
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       font-weight: 800;
       cursor: pointer;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
     }
 
-    .btn-google-signin:hover {
-      border-color: var(--accent-blue);
-    }
+    .btn-google-signin:active { transform: scale(0.97); }
+    .btn-google-signin:disabled { opacity: 0.5; cursor: not-allowed; }
 
-    .btn-google-signin:active {
-      transform: scale(0.98);
-    }
-
-    /* Pace Mode Selector */
-    .pace-mode-selector {
+    .history-backup-actions {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-
-    .pace-target-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 10px;
-      padding-top: 8px;
-      border-top: 1px solid var(--border-color);
-    }
-
-    .pace-target-row label {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--text-secondary);
-    }
-
-    .pace-hint-text {
-      margin-top: 8px;
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      line-height: 1.35;
-    }
-
-    .pace-hint-text strong {
-      color: var(--text-primary);
-      font-family: var(--font-mono);
-    }
-
-    /* Formula & Early Finish Badges */
-    .formula-badge {
-      display: inline-flex;
-      align-items: center;
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-color);
-      color: var(--accent-primary);
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      font-weight: 800;
-      padding: 1px 6px;
-      border-radius: var(--radius-sm);
-      margin-left: 5px;
-      vertical-align: middle;
-    }
-
-    .early-finish-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      margin-top: 6px;
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
-      background: rgba(59, 130, 246, 0.14);
-      border: 1px solid rgba(59, 130, 246, 0.35);
-      color: var(--accent-blue);
-      font-size: 0.74rem;
-      font-weight: 800;
-    }
-
-    .history-early-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      padding: 1px 6px;
-      border-radius: var(--radius-sm);
-      background: rgba(59, 130, 246, 0.14);
-      color: var(--accent-blue);
-      font-size: 0.68rem;
-      font-weight: 800;
-      margin-left: 4px;
-    }
-
-    .finish-partial-sub {
-      font-family: var(--font-mono);
-      font-size: 0.95rem;
-      font-weight: 800;
-      color: var(--accent-green);
-      margin-top: 2px;
-    }
-
-    /* Partial Round Input Card on Finish Screen */
-    .partial-round-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .partial-ex-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-sm);
-      padding: 6px 8px;
     }
 
-    .partial-ex-name {
-      font-size: 0.82rem;
-      font-weight: 700;
+    .btn-backup-action {
+      min-height: 40px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
       color: var(--text-primary);
-      flex: 1;
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
     }
 
-    .partial-ex-cap {
-      font-size: 0.68rem;
+    .btn-backup-action:active { transform: scale(0.96); }
+    .btn-backup-action:disabled { opacity: 0.5; }
+
+    .pwa-ios-guide {
+      font-size: 0.77rem;
       font-weight: 600;
-      color: var(--text-muted);
-      margin-left: 4px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .pwa-ios-guide strong { color: var(--text-primary); }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--tabbar-h) + var(--safe-bottom) + 14px);
+      transform: translate(-50%, 16px);
+      background: var(--text-primary);
+      color: var(--bg-primary);
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      transition: opacity 0.22s ease, transform 0.24s var(--ease-spring);
+    }
+
+    body.focus-mode .toast {
+      bottom: calc(var(--safe-bottom) + 74px);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* ==================== RESPONSIVE: SHORT SCREENS & DESKTOP ==================== */
+    @media (max-height: 700px) {
+      .setup-hero-card { padding: 11px 13px; gap: 5px; }
+      .hero-title { font-size: 1.24rem; }
+      .stat-box { padding: 8px 6px; }
+      .stat-box-val { font-size: 1.12rem; }
+      .card { padding: 10px 12px; }
+      .btn-cta { min-height: 48px; padding: 12px 16px; }
+      .round-timer-display { font-size: 2.6rem; }
+      .btn-round-finish { min-height: 76px; }
+    }
+
+    @media (min-width: 768px) {
+      #app-container { max-width: 820px; }
+
+      .bottom-tab-bar {
+        max-width: 820px;
+        border-radius: 20px 20px 0 0;
+        border-left: 1px solid var(--border-color);
+        border-right: 1px solid var(--border-color);
+      }
+
+      .sheet-backdrop {
+        align-items: center;
+        padding: 20px;
+      }
+
+      .settings-sheet {
+        max-width: 540px;
+        border-radius: 26px;
+        border: 1px solid var(--border-strong);
+      }
+
+      #screen-setup .setup-grid-desktop {
+        display: grid;
+        grid-template-columns: 1.08fr 0.92fr;
+        gap: 14px;
+        align-items: start;
+      }
+
+      #screen-builder .builder-grid-desktop {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        align-items: start;
+      }
+
+      #screen-history .history-desktop-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        align-items: start;
+      }
+
+      #screen-workout.active {
+        max-width: 560px;
+        width: 100%;
+        margin: 0 auto;
+      }
     }
   </style>
 </head>
 <body>
 
 <div id="app-container">
-  <div id="app-update-banner" role="status" style="display:none; margin:0 0 10px; padding:10px 12px; border:1px solid var(--accent-primary); border-radius:var(--radius-md); background:var(--bg-secondary); color:var(--text-primary); font-size:.85rem; font-weight:700;">
+
+  <!-- CLEAN TOP HEADER (Logo + Title + Single Settings Button) -->
+  <header class="top-bar">
+    <div class="brand-lockup">
+      <div class="brand-logo-mark" aria-hidden="true">
+        <svg class="brand-logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="amrapLogoArc" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FDE047"/>
+              <stop offset="50%" stop-color="#F59E0B"/>
+              <stop offset="100%" stop-color="#EA580C"/>
+            </linearGradient>
+          </defs>
+          <circle cx="32" cy="34" r="21" stroke="rgba(148,163,184,0.22)" stroke-width="5"/>
+          <path class="brand-logo-arc" d="M 32 13 A 21 21 0 1 1 13.8 44.5" stroke="url(#amrapLogoArc)" stroke-width="5.5" stroke-linecap="round"/>
+          <rect x="27" y="4" width="10" height="4.5" rx="2.25" fill="#F59E0B"/>
+          <path d="M 22.5 43 L 32 21.5 L 41.5 43 M 26.2 35.8 L 37.8 35.8" stroke="#F8FAFC" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="brand-text-col">
+        <span class="brand-wordmark">AMRAP</span>
+        <span class="brand-subtitle" id="header-workout-name">20 MIN AMRAP</span>
+      </div>
+    </div>
+
+    <button type="button" class="btn-settings-gear" id="btn-open-settings" title="Настройки" aria-label="Открыть настройки">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </svg>
+      <span class="cloud-dot" aria-hidden="true"></span>
+    </button>
+  </header>
+
+  <div id="app-update-banner" role="status">
     Доступно обновление. Оно установится автоматически после тренировки.
   </div>
 
-  <!-- TOP BAR -->
-  <header class="top-bar">
-    <div class="brand-title">
-      <span class="brand-tag">AMRAP</span>
-      <span id="header-workout-name">20 MIN AMRAP</span>
-    </div>
-    <div class="icon-actions">
-      <button class="btn-icon" id="btn-voice-toggle" title="Голосовой помощник (озвучка кругов и времени)" aria-label="Голосовой помощник">
-        🗣️
-      </button>
-      <button class="btn-icon" id="btn-sound-toggle" title="Звуковые сигналы" aria-label="Звуковые сигналы">
-        🔊
-      </button>
-      <button class="btn-icon" id="btn-theme-toggle" title="Смена темы (Dark, OLED, Cyber, Light)" aria-label="Тема">
-        🌓
-      </button>
-      <button class="btn-icon" id="btn-cloud-sync" title="Google Облако и синхронизация" aria-label="Google Облако">
-        ☁️
-      </button>
-      <button class="btn-icon" id="btn-open-history" title="История тренировок" aria-label="История">
-        📋
-      </button>
-    </div>
-  </header>
-
-  <!-- SCREEN 1: PRE-WORKOUT SETUP -->
+  <!-- TAB 1: START SCREEN (Fits 100% inside a single modern iPhone viewport) -->
   <main id="screen-setup" class="screen active">
+    <div class="setup-main-stack">
+      <div class="setup-grid-desktop">
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <!-- Active WOD Hero Card -->
+          <div class="setup-hero-card">
+            <div class="setup-hero-top">
+              <div style="min-width:0; flex:1;">
+                <div class="setup-hero-eyebrow">Активная программа</div>
+                <h1 class="hero-title" id="setup-title">20 MIN AMRAP</h1>
+              </div>
+              <button type="button" class="btn-edit-wod-jump" id="btn-go-builder">
+                <span>Изменить</span>
+                <span aria-hidden="true">›</span>
+              </button>
+            </div>
+            <div class="setup-wod-meta" id="setup-wod-meta">20 мин · 17 повт/круг</div>
+            <div class="setup-wod-exercises-preview" id="setup-wod-exercises-preview">2 подтягивания · 5 отжимания · 10 приседания</div>
+          </div>
 
-    <div class="hero-banner">
-      <h1 class="hero-title" id="setup-title">20 MIN AMRAP</h1>
-      <p class="hero-subtitle">As Many Rounds As Possible • Максимум кругов</p>
-    </div>
+          <!-- Compact 3-KPI Strip -->
+          <div class="stats-strip">
+            <div class="stat-box">
+              <div class="stat-box-val" id="stat-today-rounds">0</div>
+              <div class="stat-box-lbl">Сегодня</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-box-val" id="stat-record-rounds">0</div>
+              <div class="stat-box-lbl">Рекорд</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-box-val" id="stat-total-workouts">0</div>
+              <div class="stat-box-lbl">Тренировок</div>
+            </div>
+          </div>
+        </div>
 
-    <!-- Quick Stats -->
-    <div class="stats-strip">
-      <div class="stat-box">
-        <div class="stat-box-val" id="stat-today-rounds">0</div>
-        <div class="stat-box-lbl">Сегодня</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-box-val" id="stat-record-rounds">0</div>
-        <div class="stat-box-lbl">Рекорд</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-box-val" id="stat-total-workouts">0</div>
-        <div class="stat-box-lbl">Тренировок</div>
-      </div>
-    </div>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <!-- Quick WOD Switcher -->
+          <section class="card" style="padding:11px 13px;">
+            <div class="card-header" style="margin-bottom:7px;">
+              <span class="card-title">Быстрый выбор WOD</span>
+              <button type="button" class="btn-inline-link" id="btn-quick-manage-wods">Все WOD ›</button>
+            </div>
+            <div class="presets-scroll" id="presets-container">
+              <!-- Rendered dynamically -->
+            </div>
+          </section>
 
-    <!-- WOD Presets Strip -->
-    <section class="card" style="padding-bottom: 10px;">
-      <div class="card-header" style="margin-bottom: 8px;">
-        <span class="card-title">Готовые WOD и программы</span>
-        <button type="button" id="btn-save-as-preset" style="background:transparent; border:none; color:var(--accent-primary); font-size:0.75rem; font-weight:800; cursor:pointer;">
-          + Сохранить текущий
-        </button>
-      </div>
-      <div class="presets-scroll" id="presets-container">
-        <!-- Rendered dynamically -->
-      </div>
-    </section>
-
-    <!-- Duration Setup -->
-    <section class="card">
-      <div class="card-header">
-        <span class="card-title">Продолжительность</span>
-        <span class="stat-box-val" style="font-size: 0.95rem;" id="duration-display">20:00</span>
-      </div>
-      <div class="duration-selector">
-        <button type="button" class="btn-pill" data-minutes="10">10 мин</button>
-        <button type="button" class="btn-pill" data-minutes="15">15 мин</button>
-        <button type="button" class="btn-pill active" data-minutes="20">20 мин</button>
-        <button type="button" class="btn-pill" data-minutes="30">30 мин</button>
-      </div>
-      <div class="custom-time-input-group">
-        <label for="input-custom-minutes">Свое время (мин):</label>
-        <input type="number" id="input-custom-minutes" class="input-number" min="1" max="180" value="20" />
-      </div>
-    </section>
-
-    <!-- Pace Reference Mode Setup -->
-    <section class="card">
-      <div class="card-header">
-        <span class="card-title">Ориентир темпа</span>
-        <span class="stat-box-val" style="font-size: 0.85rem; color: var(--accent-blue);" id="pace-target-split-badge">по рекорду</span>
-      </div>
-      <div class="pace-mode-selector" id="pace-mode-selector">
-        <button type="button" class="btn-pill active" data-pace-mode="record">Рекорд</button>
-        <button type="button" class="btn-pill" data-pace-mode="target">Цель</button>
-        <button type="button" class="btn-pill" data-pace-mode="session">Текущий ср.</button>
-      </div>
-      <div class="pace-target-row" id="pace-target-row" style="display:none;">
-        <label for="input-target-rounds">Цель на тренировку (кругов):</label>
-        <div class="stepper">
-          <button type="button" class="btn-step" id="btn-target-minus">−</button>
-          <input type="number" id="input-target-rounds" class="reps-input" min="1" max="300" value="18" />
-          <button type="button" class="btn-step" id="btn-target-plus">+</button>
+          <!-- Compact Pace Reference Module -->
+          <section class="card" style="padding:12px 13px;">
+            <div class="card-header" style="margin-bottom:8px;">
+              <span class="card-title">Ориентир темпа</span>
+              <span class="pace-badge-inline" id="pace-target-split-badge">по рекорду</span>
+            </div>
+            <div class="pace-mode-selector" id="pace-mode-selector">
+              <button type="button" class="btn-pill active" data-pace-mode="record">Рекорд</button>
+              <button type="button" class="btn-pill" data-pace-mode="target">Цель</button>
+              <button type="button" class="btn-pill" data-pace-mode="session">Текущий ср.</button>
+            </div>
+            <div class="pace-target-row" id="pace-target-row" style="display:none;">
+              <label for="input-target-rounds">Цель (кругов):</label>
+              <div class="stepper">
+                <button type="button" class="btn-step" id="btn-target-minus">−</button>
+                <input type="number" id="input-target-rounds" class="reps-input" min="1" max="300" value="18" />
+                <button type="button" class="btn-step" id="btn-target-plus">+</button>
+              </div>
+            </div>
+            <div class="pace-hint-text" id="pace-mode-hint">Сравнивает круг со средним темпом лучшего результата этой программы</div>
+          </section>
         </div>
       </div>
-      <div class="pace-hint-text" id="pace-mode-hint">Сравнивает круг со средним темпом лучшего результата этой программы</div>
-    </section>
+    </div>
 
-    <!-- Exercises Setup -->
-    <section class="card">
-      <div class="card-header">
-        <span class="card-title">Упражнения в одном круге</span>
-        <span id="total-round-reps-count" style="font-size: 0.8rem; font-weight:800; color: var(--accent-primary);">17 повт/круг</span>
-      </div>
-      <div class="exercise-list" id="exercise-list-container">
-        <!-- Dynamic exercises list -->
-      </div>
-      <div class="exercise-actions-row">
-        <button type="button" class="btn-sub-action" id="btn-add-exercise">+ Добавить упражнение</button>
-        <button type="button" class="btn-sub-action" id="btn-reset-exercises">↺ Сбросить</button>
-      </div>
-    </section>
-
-    <!-- Start Button -->
+    <!-- Primary Launch CTA anchored in Thumb Zone -->
     <button type="button" class="btn-cta" id="btn-start-workout">
-      <span>▶</span> НАЧАТЬ ТРЕНИРОВКУ
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l15 8-15 8V4z"/></svg>
+      <span>НАЧАТЬ ТРЕНИРОВКУ</span>
     </button>
-
   </main>
 
-  <!-- SCREEN 2: ACTIVE WORKOUT -->
+  <!-- TAB 2: PROGRAM / WOD BUILDER SCREEN -->
+  <section id="screen-builder" class="screen">
+    <div class="screen-section-head">
+      <h2 class="screen-heading">Программа WOD</h2>
+      <button type="button" class="btn-inline-link" id="btn-save-as-preset">+ Сохранить текущий</button>
+    </div>
+
+    <div class="builder-grid-desktop">
+      <div style="display:flex; flex-direction:column; gap:11px;">
+        <!-- Duration Setup -->
+        <section class="card">
+          <div class="card-header">
+            <span class="card-title">Продолжительность</span>
+            <span class="pace-badge-inline" style="color:var(--accent-primary);" id="duration-display">20:00</span>
+          </div>
+          <div class="duration-selector">
+            <button type="button" class="btn-pill" data-minutes="10">10 мин</button>
+            <button type="button" class="btn-pill" data-minutes="15">15 мин</button>
+            <button type="button" class="btn-pill active" data-minutes="20">20 мин</button>
+            <button type="button" class="btn-pill" data-minutes="30">30 мин</button>
+          </div>
+          <div class="custom-time-input-group">
+            <label for="input-custom-minutes">Свое время (мин):</label>
+            <input type="number" id="input-custom-minutes" class="input-number" min="1" max="180" value="20" />
+          </div>
+        </section>
+
+        <!-- Saved WODs Management -->
+        <section class="card">
+          <div class="card-header">
+            <span class="card-title">Библиотека WOD</span>
+            <span style="font-size:0.72rem; font-weight:700; color:var(--text-muted);">Нажми ✏️ для правки</span>
+          </div>
+          <div class="builder-presets-grid" id="builder-presets-container">
+            <!-- Rendered dynamically -->
+          </div>
+        </section>
+      </div>
+
+      <!-- Exercises Setup -->
+      <section class="card">
+        <div class="card-header">
+          <span class="card-title">Упражнения в круге</span>
+          <span id="total-round-reps-count" class="pace-badge-inline" style="color:var(--accent-primary);">17 повт/круг</span>
+        </div>
+        <div class="exercise-list" id="exercise-list-container">
+          <!-- Dynamic exercises list -->
+        </div>
+        <div class="exercise-actions-row">
+          <button type="button" class="btn-sub-action" id="btn-add-exercise">+ Добавить упражнение</button>
+          <button type="button" class="btn-sub-action" id="btn-reset-exercises">↺ Сбросить</button>
+        </div>
+      </section>
+    </div>
+
+    <button type="button" class="btn-cta" id="btn-builder-start" style="margin-top:2px;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l15 8-15 8V4z"/></svg>
+      <span>ЗАПУСТИТЬ ЭТОТ WOD</span>
+    </button>
+  </section>
+
+  <!-- TAB 3: HISTORY & PROGRESS ANALYTICS SCREEN -->
+  <section id="screen-history" class="screen">
+    <div class="screen-section-head">
+      <h2 class="screen-heading">История и прогресс</h2>
+      <button type="button" class="btn-inline-link" id="btn-clear-history" style="color:var(--accent-red);">Очистить всё</button>
+    </div>
+
+    <div class="history-desktop-grid">
+      <!-- Progress Chart Module -->
+      <div class="history-progress-box" id="history-progress-box" style="display:none;">
+        <div class="history-progress-head">
+          <span class="card-title">Динамика прогресса</span>
+          <div class="history-metric-tabs" id="history-metric-tabs">
+            <button type="button" class="history-metric-tab active" data-metric="rounds">Круги</button>
+            <button type="button" class="history-metric-tab" data-metric="pace">Ср. круг</button>
+          </div>
+        </div>
+        <div class="history-filter-scroll" id="history-filter-bar"></div>
+        <div class="history-kpi-row" id="history-kpi-row"></div>
+        <div class="history-chart-wrap" id="history-progress-chart"></div>
+      </div>
+
+      <!-- History List -->
+      <div class="history-list-stack" id="history-items-container"></div>
+    </div>
+  </section>
+
+  <!-- SCREEN 4: ACTIVE WORKOUT (FOCUS MODE — TAB BAR AUTO-HIDES) -->
   <section id="screen-workout" class="screen">
 
     <!-- Tier 1: Compact Overall Timer & Progress -->
@@ -2126,7 +2761,6 @@
 
       <div class="round-task-preview" id="live-task-preview"></div>
 
-      <!-- Giant button -->
       <button type="button" class="btn-round-finish" id="btn-round-done" aria-label="Завершить круг">
         <span id="btn-round-label">КРУГ ЗАВЕРШЁН</span>
         <span class="btn-round-sub" id="btn-round-sub">НАЖМИ ИЛИ ПРОБЕЛ</span>
@@ -2156,18 +2790,18 @@
     <div class="workout-controls-bottom">
       <button type="button" class="btn-workout-ctrl warning" id="btn-undo-round">↺ Отмена</button>
       <button type="button" class="btn-workout-ctrl" id="btn-pause-toggle">⏸ Пауза</button>
-      <button type="button" class="btn-workout-ctrl danger" id="btn-finish-early">⏹ Завершить</button>
+      <button type="button" class="btn-workout-ctrl danger" id="btn-finish-early">⏹ Финиш</button>
     </div>
 
     <!-- 3-2-1 Countdown Overlay -->
     <div class="countdown-overlay" id="countdown-overlay">
       <div class="countdown-num" id="countdown-digit">3</div>
-      <div style="font-size:1.1rem; font-weight:800; color:var(--text-secondary); margin-top:8px;">ПРИГОТОВЬТЕСЬ!</div>
+      <div style="font-size:1.05rem; font-weight:800; letter-spacing:0.12em; color:var(--text-secondary);">ПРИГОТОВЬТЕСЬ!</div>
     </div>
 
   </section>
 
-  <!-- SCREEN 3: RESULTS / FINISH -->
+  <!-- SCREEN 5: RESULTS / FINISH -->
   <section id="screen-finish" class="screen">
 
     <div class="finish-hero">
@@ -2223,9 +2857,7 @@
         <span class="card-title">График темпа и сплитов</span>
         <span id="chart-legend" style="font-size:0.7rem; color:var(--text-muted);">длительность кругов (сек)</span>
       </div>
-      <div class="chart-container" id="finish-chart-container">
-        <!-- SVG generated dynamically -->
-      </div>
+      <div class="chart-container" id="finish-chart-container"></div>
     </div>
 
     <!-- Smart Coach Breakdown Card -->
@@ -2239,7 +2871,7 @@
 
     <!-- Round Splits Details -->
     <div class="card" style="padding-bottom: 10px;">
-      <div class="card-header" style="margin-bottom: 4px;">
+      <div class="card-header" style="margin-bottom: 6px;">
         <span class="card-title">Таблица сплитов</span>
         <span id="finish-splits-count" style="font-size: 0.75rem; color: var(--text-muted);">0 кругов</span>
       </div>
@@ -2247,13 +2879,13 @@
     </div>
 
     <!-- Action Buttons -->
-    <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 6px; margin-bottom: 18px;">
-      <button type="button" class="btn-cta" id="btn-finish-to-home" style="margin-bottom: 0;">
+    <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 4px;">
+      <button type="button" class="btn-cta" id="btn-finish-to-home">
         В ГЛАВНОЕ МЕНЮ
       </button>
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-        <button type="button" class="btn-secondary" id="btn-finish-view-history">📋 История</button>
-        <button type="button" class="btn-secondary" id="btn-finish-share">📤 Поделиться</button>
+        <button type="button" class="btn-secondary" id="btn-finish-view-history">История</button>
+        <button type="button" class="btn-secondary" id="btn-finish-share">Поделиться</button>
       </div>
     </div>
 
@@ -2261,58 +2893,219 @@
 
 </div>
 
-<!-- MODAL: HISTORY -->
-<div class="modal-backdrop" id="modal-history">
-  <div class="modal-dialog" style="max-width: 500px; max-height: 88vh;">
-    <div class="modal-header">
-      <div class="modal-title">История и прогресс</div>
-      <button type="button" class="btn-icon" id="btn-close-history" style="width: 32px; height: 32px;">✕</button>
+<!-- BOTTOM TAB BAR (Auto-hides in Workout / Finish focus mode) -->
+<nav class="bottom-tab-bar" id="bottom-tab-bar" aria-label="Основная навигация">
+  <button type="button" class="tab-btn active" data-tab="setup" aria-current="page">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="13" r="8"/>
+      <path d="M12 9v4l2.5 1.5"/>
+      <path d="M9 2h6"/>
+    </svg>
+    <span>Старт</span>
+  </button>
+  <button type="button" class="tab-btn" data-tab="builder">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="4" y1="7" x2="20" y2="7"/>
+      <circle cx="9" cy="7" r="2" fill="currentColor"/>
+      <line x1="4" y1="17" x2="20" y2="17"/>
+      <circle cx="15" cy="17" r="2" fill="currentColor"/>
+    </svg>
+    <span>Программа</span>
+  </button>
+  <button type="button" class="tab-btn" data-tab="history">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 3v18h18"/>
+      <path d="M7 15l4-4 3 3 5-6"/>
+    </svg>
+    <span>История</span>
+  </button>
+</nav>
+
+<!-- UNIFIED MOBILE SETTINGS BOTTOM SHEET -->
+<div class="sheet-backdrop" id="modal-settings" role="dialog" aria-modal="true" aria-labelledby="settings-sheet-title">
+  <div class="settings-sheet">
+    <div class="sheet-handle-bar" aria-hidden="true"></div>
+    <div class="sheet-header">
+      <div class="sheet-title" id="settings-sheet-title">Настройки</div>
+      <button type="button" class="btn-close-circle" id="btn-close-settings" aria-label="Закрыть настройки">✕</button>
     </div>
-    <div class="modal-body">
-      <!-- Progress Chart Section -->
-      <div class="history-progress-box" id="history-progress-box" style="display:none;">
-        <div class="history-progress-head">
-          <span class="card-title" style="font-size:0.78rem;">Динамика прогресса</span>
-          <div class="history-metric-tabs" id="history-metric-tabs">
-            <button type="button" class="history-metric-tab active" data-metric="rounds">Круги</button>
-            <button type="button" class="history-metric-tab" data-metric="pace">Ср. круг</button>
-          </div>
+
+    <div class="sheet-body">
+      <!-- 1. Google Cloud Sync -->
+      <div class="settings-group">
+        <div class="settings-group-label">Облачная синхронизация</div>
+        <div class="settings-panel" id="settings-cloud-box">
+          <!-- Rendered dynamically by renderCloudUI() -->
         </div>
-        <div class="history-filter-scroll" id="history-filter-bar"></div>
-        <div class="history-kpi-row" id="history-kpi-row"></div>
-        <div class="history-chart-wrap" id="history-progress-chart"></div>
       </div>
 
-      <!-- Google Cloud Sync Section -->
-      <div class="cloud-sync-box" id="history-cloud-box"></div>
+      <!-- 2. Sound & Voice Coach -->
+      <div class="settings-group">
+        <div class="settings-group-label">Звук и голосовой тренер</div>
+        <div class="settings-panel">
+          <label class="voice-setting-row">
+            <div class="voice-setting-info">
+              <span class="voice-setting-title">Звуковые сигналы</span>
+              <span class="voice-setting-desc">Бипы старта, завершения круга и финиша</span>
+            </div>
+            <span class="switch-toggle">
+              <input type="checkbox" id="toggle-sound-master" checked />
+              <span class="switch-slider"></span>
+            </span>
+          </label>
 
-      <!-- Backup & Restore Section -->
-      <div class="history-backup-box">
-        <label class="history-backup-top">
-          <div class="voice-setting-info">
-            <span class="voice-setting-title" style="font-size:0.8rem;">Авто-экспорт копии после тренировки</span>
-            <span class="voice-setting-desc" id="backup-status-text">Сохраняет JSON-файл истории и WOD</span>
+          <label class="voice-setting-row">
+            <div class="voice-setting-info">
+              <span class="voice-setting-title">Голосовой помощник</span>
+              <span class="voice-setting-desc">Озвучка кругов, темпа и мотивации</span>
+            </div>
+            <span class="switch-toggle">
+              <input type="checkbox" id="toggle-voice-master" checked />
+              <span class="switch-slider"></span>
+            </span>
+          </label>
+
+          <div class="voice-sub-group" id="voice-sub-group">
+            <label class="voice-setting-row">
+              <div class="voice-setting-info">
+                <span class="voice-setting-title">Итог каждого круга</span>
+                <span class="voice-setting-desc">Номер круга, время, опережение и остаток</span>
+              </div>
+              <span class="switch-toggle">
+                <input type="checkbox" id="toggle-voice-round-summary" checked />
+                <span class="switch-slider"></span>
+              </span>
+            </label>
+
+            <label class="voice-setting-row">
+              <div class="voice-setting-info">
+                <span class="voice-setting-title">Текущее время круга</span>
+                <span class="voice-setting-desc">15 сек, 30 сек и далее каждые 10 сек</span>
+              </div>
+              <span class="switch-toggle">
+                <input type="checkbox" id="toggle-voice-round-intervals" checked />
+                <span class="switch-slider"></span>
+              </span>
+            </label>
+
+            <label class="voice-setting-row">
+              <div class="voice-setting-info">
+                <span class="voice-setting-title">Сигнал задержки</span>
+                <span class="voice-setting-desc">Предупреждать, если круг идёт медленнее темпа</span>
+              </div>
+              <span class="switch-toggle">
+                <input type="checkbox" id="toggle-voice-delay-warnings" checked />
+                <span class="switch-slider"></span>
+              </span>
+            </label>
+
+            <label class="voice-setting-row">
+              <div class="voice-setting-info">
+                <span class="voice-setting-title">Умный тренер и мотивация</span>
+                <span class="voice-setting-desc">Персональные советы по кругам и прогнозу</span>
+              </div>
+              <span class="switch-toggle">
+                <input type="checkbox" id="toggle-voice-motivation" checked />
+                <span class="switch-slider"></span>
+              </span>
+            </label>
+
+            <label class="voice-setting-row">
+              <div class="voice-setting-info">
+                <span class="voice-setting-title">Отсчёт и финиш</span>
+                <span class="voice-setting-desc">3-2-1, 1 минута, 30 сек, 10 сек и финиш</span>
+              </div>
+              <span class="switch-toggle">
+                <input type="checkbox" id="toggle-voice-countdown" checked />
+                <span class="switch-slider"></span>
+              </span>
+            </label>
+
+            <div class="voice-rate-block">
+              <div class="voice-setting-title">Скорость речи</div>
+              <div class="voice-rate-pills" id="voice-rate-pills">
+                <button type="button" class="voice-rate-btn" data-rate="0.95">0.95× Спокойно</button>
+                <button type="button" class="voice-rate-btn active" data-rate="1.1">1.1× Норма</button>
+                <button type="button" class="voice-rate-btn" data-rate="1.25">1.25× Быстро</button>
+              </div>
+            </div>
+
+            <button type="button" class="btn-secondary" id="btn-test-voice" style="width:100%; margin-top:4px;">
+              Проверить голос
+            </button>
           </div>
-          <span class="switch-toggle">
-            <input type="checkbox" id="toggle-auto-backup" checked />
-            <span class="switch-slider"></span>
-          </span>
-        </label>
-        <div class="history-backup-actions">
-          <button type="button" class="btn-backup-action" id="btn-export-backup">⬇️ Экспорт JSON</button>
-          <button type="button" class="btn-backup-action" id="btn-import-backup">⬆️ Импорт JSON</button>
         </div>
-        <input type="file" id="input-import-backup" accept="application/json,.json" style="display:none;" />
       </div>
 
-      <!-- History List -->
-      <div id="history-items-container"></div>
-    </div>
-    <div class="modal-footer">
-      <button type="button" class="btn-workout-ctrl danger" id="btn-clear-history" style="padding: 6px 12px; font-size:0.75rem;">
-        Очистить всё
-      </button>
-      <button type="button" class="btn-secondary" id="btn-close-history-footer">Закрыть</button>
+      <!-- 3. Theme Picker -->
+      <div class="settings-group">
+        <div class="settings-group-label">Тема оформления</div>
+        <div class="theme-swatch-grid" id="settings-theme-grid">
+          <button type="button" class="theme-swatch-btn" data-theme-val="dark">
+            <span class="theme-dot-preview theme-dot-dark" aria-hidden="true"></span>
+            <span class="theme-swatch-meta">
+              <span class="theme-swatch-name">Obsidian</span>
+              <span class="theme-swatch-sub">Тёмная</span>
+            </span>
+          </button>
+          <button type="button" class="theme-swatch-btn" data-theme-val="oled">
+            <span class="theme-dot-preview theme-dot-oled" aria-hidden="true"></span>
+            <span class="theme-swatch-meta">
+              <span class="theme-swatch-name">OLED</span>
+              <span class="theme-swatch-sub">Чистый чёрный</span>
+            </span>
+          </button>
+          <button type="button" class="theme-swatch-btn" data-theme-val="cyber">
+            <span class="theme-dot-preview theme-dot-cyber" aria-hidden="true"></span>
+            <span class="theme-swatch-meta">
+              <span class="theme-swatch-name">Cyber</span>
+              <span class="theme-swatch-sub">Неон изумруд</span>
+            </span>
+          </button>
+          <button type="button" class="theme-swatch-btn" data-theme-val="light">
+            <span class="theme-dot-preview theme-dot-light" aria-hidden="true"></span>
+            <span class="theme-swatch-meta">
+              <span class="theme-swatch-name">Light</span>
+              <span class="theme-swatch-sub">Светлая спорт</span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4. Local JSON Backup & Restore -->
+      <div class="settings-group">
+        <div class="settings-group-label">Резервная копия JSON</div>
+        <div class="settings-panel">
+          <label class="voice-setting-row">
+            <div class="voice-setting-info">
+              <span class="voice-setting-title">Авто-экспорт после тренировки</span>
+              <span class="voice-setting-desc" id="backup-status-text">Сохраняет JSON-файл истории и WOD</span>
+            </div>
+            <span class="switch-toggle">
+              <input type="checkbox" id="toggle-auto-backup" checked />
+              <span class="switch-slider"></span>
+            </span>
+          </label>
+          <div class="history-backup-actions">
+            <button type="button" class="btn-backup-action" id="btn-export-backup">⬇️ Экспорт JSON</button>
+            <button type="button" class="btn-backup-action" id="btn-import-backup">⬆️ Импорт JSON</button>
+          </div>
+          <input type="file" id="input-import-backup" accept="application/json,.json" style="display:none;" />
+        </div>
+      </div>
+
+      <!-- 5. Install App (PWA) -->
+      <div class="settings-group" id="pwa-install-section" style="display:none;">
+        <div class="settings-group-label">Приложение на телефон</div>
+        <div class="settings-panel">
+          <button type="button" class="btn-cta" id="btn-pwa-install" style="display:none; min-height:46px; font-size:0.9rem;">
+            Установить AMRAP на экран
+          </button>
+          <div class="pwa-ios-guide" id="pwa-ios-guide" style="display:none;">
+            На iPhone нажмите кнопку <strong>«Поделиться»</strong> внизу Safari и выберите <strong>«На экран «Домой»»</strong> — таймер будет открываться на весь экран без рамок и работать офлайн.
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -2322,17 +3115,17 @@
   <div class="modal-dialog" style="max-width: 380px;">
     <div class="modal-header">
       <div class="modal-title">Сохранить программу</div>
-      <button type="button" class="btn-icon" id="btn-close-save-preset" style="width: 32px; height: 32px;">✕</button>
+      <button type="button" class="btn-close-circle" id="btn-close-save-preset" aria-label="Закрыть">✕</button>
     </div>
     <div class="modal-body">
-      <label style="font-size:0.85rem; font-weight:700; color:var(--text-secondary); display:block; margin-bottom:6px;">
+      <label style="font-size:0.84rem; font-weight:700; color:var(--text-secondary); display:block; margin-bottom:6px;">
         Название шаблона:
       </label>
-      <input type="text" id="input-preset-name" class="input-number" style="width:100%; text-align:left; font-family:inherit; font-size:1rem; padding:8px 10px;" placeholder="Например: Воркаут на турниках" />
+      <input type="text" id="input-preset-name" class="input-number" style="width:100%; text-align:left; font-family:inherit; font-size:0.95rem; padding:10px 12px;" placeholder="Например: Воркаут на турниках" />
     </div>
     <div class="modal-footer">
       <button type="button" class="btn-secondary" id="btn-cancel-save-preset">Отмена</button>
-      <button type="button" class="btn-cta" id="btn-confirm-save-preset" style="padding:8px 16px; font-size:0.9rem; margin:0;">
+      <button type="button" class="btn-cta" id="btn-confirm-save-preset" style="width:auto; min-height:42px; padding:8px 18px; font-size:0.88rem;">
         Сохранить
       </button>
     </div>
@@ -2344,146 +3137,28 @@
   <div class="modal-dialog" style="max-width: 380px;">
     <div class="modal-header">
       <div class="modal-title">Редактировать WOD</div>
-      <button type="button" class="btn-icon" id="btn-close-manage-preset" style="width: 32px; height: 32px;">✕</button>
+      <button type="button" class="btn-close-circle" id="btn-close-manage-preset" aria-label="Закрыть">✕</button>
     </div>
     <div class="modal-body">
-      <label style="font-size:0.85rem; font-weight:700; color:var(--text-secondary); display:block; margin-bottom:6px;">
+      <label style="font-size:0.84rem; font-weight:700; color:var(--text-secondary); display:block; margin-bottom:6px;">
         Новое название шаблона:
       </label>
-      <input type="text" id="input-edit-preset-name" class="input-number" style="width:100%; text-align:left; font-family:inherit; font-size:1rem; padding:8px 10px;" placeholder="Название WOD" />
+      <input type="text" id="input-edit-preset-name" class="input-number" style="width:100%; text-align:left; font-family:inherit; font-size:0.95rem; padding:10px 12px;" placeholder="Название WOD" />
       <label style="display:flex; align-items:center; gap:8px; margin-top:12px; font-size:0.8rem; font-weight:600; color:var(--text-secondary); cursor:pointer;">
         <input type="checkbox" id="check-update-preset-exercises" style="width:16px; height:16px; accent-color:var(--accent-primary);" />
         <span>Также обновить упражнения и время из текущего экрана</span>
       </label>
     </div>
     <div class="modal-footer" style="justify-content: space-between;">
-      <button type="button" class="btn-workout-ctrl danger" id="btn-delete-preset" style="padding: 8px 12px; font-size:0.8rem;">
+      <button type="button" class="btn-workout-ctrl danger" id="btn-delete-preset" style="min-height:40px; padding:8px 12px; font-size:0.8rem;">
         🗑️ Удалить
       </button>
       <div style="display:flex; gap:8px;">
         <button type="button" class="btn-secondary" id="btn-cancel-manage-preset">Отмена</button>
-        <button type="button" class="btn-cta" id="btn-save-manage-preset" style="width:auto; padding:8px 16px; font-size:0.88rem; margin:0;">
+        <button type="button" class="btn-cta" id="btn-save-manage-preset" style="width:auto; min-height:42px; padding:8px 16px; font-size:0.86rem;">
           Сохранить
         </button>
       </div>
-    </div>
-  </div>
-</div>
-
-<!-- MODAL: THEME PICKER -->
-<div class="modal-backdrop" id="modal-theme-picker">
-  <div class="modal-dialog" style="max-width: 360px;">
-    <div class="modal-header">
-      <div class="modal-title">Тема оформления</div>
-      <button type="button" class="btn-icon" id="btn-close-theme" style="width: 32px; height: 32px;">✕</button>
-    </div>
-    <div class="modal-body" style="display:flex; flex-direction:column; gap:8px;">
-      <button type="button" class="btn-pill" data-theme-val="dark" style="text-align:left; padding:10px 14px; font-family:inherit;">
-        🌌 Тёмная (Dark Slate)
-      </button>
-      <button type="button" class="btn-pill" data-theme-val="oled" style="text-align:left; padding:10px 14px; font-family:inherit;">
-        ⬛ OLED Black (Чистый чёрный / Экономия батареи)
-      </button>
-      <button type="button" class="btn-pill" data-theme-val="cyber" style="text-align:left; padding:10px 14px; font-family:inherit;">
-        💚 Cyber Neon (Неоновый изумруд)
-      </button>
-      <button type="button" class="btn-pill" data-theme-val="light" style="text-align:left; padding:10px 14px; font-family:inherit;">
-        ☀️ Светлая (Light Sport)
-      </button>
-    </div>
-  </div>
-</div>
-
-<!-- MODAL: VOICE SETTINGS -->
-<div class="modal-backdrop" id="modal-voice-settings">
-  <div class="modal-dialog" style="max-width: 420px;">
-    <div class="modal-header">
-      <div class="modal-title">Голосовые оповещения</div>
-      <button type="button" class="btn-icon" id="btn-close-voice-settings" style="width: 32px; height: 32px;">✕</button>
-    </div>
-    <div class="modal-body">
-      <div class="voice-settings-list">
-        <label class="voice-setting-row master">
-          <div class="voice-setting-info">
-            <span class="voice-setting-title">Голосовой помощник</span>
-            <span class="voice-setting-desc">Включить или полностью отключить озвучку</span>
-          </div>
-          <span class="switch-toggle">
-            <input type="checkbox" id="toggle-voice-master" checked />
-            <span class="switch-slider"></span>
-          </span>
-        </label>
-
-        <div class="voice-sub-group" id="voice-sub-group">
-          <label class="voice-setting-row">
-            <div class="voice-setting-info">
-              <span class="voice-setting-title">Итог каждого круга</span>
-              <span class="voice-setting-desc">Номер круга, время, опережение и остаток</span>
-            </div>
-            <span class="switch-toggle">
-              <input type="checkbox" id="toggle-voice-round-summary" checked />
-              <span class="switch-slider"></span>
-            </span>
-          </label>
-
-          <label class="voice-setting-row">
-            <div class="voice-setting-info">
-              <span class="voice-setting-title">Текущее время круга</span>
-              <span class="voice-setting-desc">15 сек, 30 сек и далее каждые 10 сек</span>
-            </div>
-            <span class="switch-toggle">
-              <input type="checkbox" id="toggle-voice-round-intervals" checked />
-              <span class="switch-slider"></span>
-            </span>
-          </label>
-
-          <label class="voice-setting-row">
-            <div class="voice-setting-info">
-              <span class="voice-setting-title">Сигнал задержки</span>
-              <span class="voice-setting-desc">Предупреждать, если круг идёт медленнее темпа</span>
-            </div>
-            <span class="switch-toggle">
-              <input type="checkbox" id="toggle-voice-delay-warnings" checked />
-              <span class="switch-slider"></span>
-            </span>
-          </label>
-
-          <label class="voice-setting-row">
-            <div class="voice-setting-info">
-              <span class="voice-setting-title">Умный тренер и мотивация</span>
-              <span class="voice-setting-desc">Персональные советы по кругам, прогнозу и этапам</span>
-            </div>
-            <span class="switch-toggle">
-              <input type="checkbox" id="toggle-voice-motivation" checked />
-              <span class="switch-slider"></span>
-            </span>
-          </label>
-
-          <label class="voice-setting-row">
-            <div class="voice-setting-info">
-              <span class="voice-setting-title">Отсчёт и финиш</span>
-              <span class="voice-setting-desc">3-2-1, 1 минута, 30 сек, 10 сек и конец времени</span>
-            </div>
-            <span class="switch-toggle">
-              <input type="checkbox" id="toggle-voice-countdown" checked />
-              <span class="switch-slider"></span>
-            </span>
-          </label>
-
-          <div class="voice-rate-block">
-            <div class="voice-setting-title">Скорость речи</div>
-            <div class="voice-rate-pills" id="voice-rate-pills">
-              <button type="button" class="voice-rate-btn" data-rate="0.95">0.95× Спокойно</button>
-              <button type="button" class="voice-rate-btn active" data-rate="1.1">1.1× Норма</button>
-              <button type="button" class="voice-rate-btn" data-rate="1.25">1.25× Быстро</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="modal-footer" style="justify-content: space-between;">
-      <button type="button" class="btn-secondary" id="btn-test-voice">🔊 Проверить</button>
-      <button type="button" class="btn-cta" id="btn-save-voice-settings" style="width:auto; padding:8px 18px; font-size:0.88rem; margin:0;">Готово</button>
     </div>
   </div>
 </div>
@@ -2495,13 +3170,13 @@
       <div class="modal-title">Очистить историю?</div>
     </div>
     <div class="modal-body">
-      <p style="color: var(--text-secondary); line-height: 1.4; font-size: 0.9rem;">
+      <p style="color: var(--text-secondary); line-height: 1.45; font-size: 0.88rem;">
         Все сохранённые тренировки и статистика рекордов будут удалены безвозвратно.
       </p>
     </div>
     <div class="modal-footer">
       <button type="button" class="btn-secondary" id="btn-cancel-clear-history">Отмена</button>
-      <button type="button" class="btn-workout-ctrl danger" id="btn-confirm-clear-history" style="padding: 8px 16px;">
+      <button type="button" class="btn-workout-ctrl danger" id="btn-confirm-clear-history" style="min-height:42px; padding:8px 16px;">
         Удалить всё
       </button>
     </div>
@@ -2515,13 +3190,13 @@
       <div class="modal-title" id="finish-modal-title">Завершить тренировку?</div>
     </div>
     <div class="modal-body">
-      <p style="color: var(--text-secondary); line-height: 1.4; font-size: 0.9rem;" id="finish-modal-desc">
+      <p style="color: var(--text-secondary); line-height: 1.45; font-size: 0.88rem;" id="finish-modal-desc">
         Зафиксировать текущее время и количество выполненных кругов и перейти к итоговому экрану?
       </p>
     </div>
     <div class="modal-footer">
       <button type="button" class="btn-secondary" id="btn-cancel-finish-workout">Продолжить</button>
-      <button type="button" class="btn-workout-ctrl danger" id="btn-confirm-finish-workout" style="padding: 8px 16px;">
+      <button type="button" class="btn-workout-ctrl danger" id="btn-confirm-finish-workout" style="min-height:42px; padding:8px 16px;">
         Завершить
       </button>
     </div>
@@ -2546,10 +3221,10 @@
         </div>
       </div>
       <div class="center-popup-actions">
-        <button type="button" class="btn-cta" style="margin:0; padding:13px;" id="btn-resume-workout">
+        <button type="button" class="btn-cta" id="btn-resume-workout">
           ▶ ПРОДОЛЖИТЬ
         </button>
-        <button type="button" class="btn-workout-ctrl danger" style="padding:11px; width:100%;" id="btn-pause-exit">
+        <button type="button" class="btn-workout-ctrl danger" style="width:100%;" id="btn-pause-exit">
           ⏹ Завершить тренировку
         </button>
       </div>
@@ -2561,7 +3236,7 @@
 <div class="modal-backdrop" id="modal-restore-draft" role="dialog" aria-modal="true" aria-labelledby="restore-draft-title">
   <div class="modal-dialog" style="max-width: 370px;">
     <div class="center-popup-body">
-      <div class="center-popup-icon" style="background: rgba(59, 130, 246, 0.16); color: var(--accent-blue);">⏱️</div>
+      <div class="center-popup-icon" style="background: rgba(56, 189, 248, 0.16); color: var(--accent-blue);">⏱️</div>
       <div class="center-popup-title" id="restore-draft-title">Черновик тренировки</div>
       <p class="center-popup-subtitle" id="restore-draft-name">Найдена незавершённая тренировка</p>
       <div class="popup-summary-strip">
@@ -2575,26 +3250,13 @@
         </div>
       </div>
       <div class="center-popup-actions">
-        <button type="button" class="btn-cta" style="margin:0; padding:13px;" id="btn-restore-draft-continue">
+        <button type="button" class="btn-cta" id="btn-restore-draft-continue">
           ▶ ПРОДОЛЖИТЬ
         </button>
-        <button type="button" class="btn-workout-ctrl danger" style="padding:11px; width:100%;" id="btn-restore-draft-discard">
+        <button type="button" class="btn-workout-ctrl danger" style="width:100%;" id="btn-restore-draft-discard">
           🗑️ Удалить черновик
         </button>
       </div>
-    </div>
-  </div>
-</div>
-
-<!-- MODAL: GOOGLE CLOUD SYNC -->
-<div class="modal-backdrop" id="modal-cloud-sync" role="dialog" aria-modal="true" aria-labelledby="cloud-modal-title">
-  <div class="modal-dialog" style="max-width: 390px;">
-    <div class="modal-header">
-      <div class="modal-title" id="cloud-modal-title">☁️ Google Облако</div>
-      <button type="button" class="btn-icon" id="btn-close-cloud-modal" style="width: 32px; height: 32px;">✕</button>
-    </div>
-    <div class="modal-body" id="cloud-modal-body">
-      <!-- Rendered dynamically -->
     </div>
   </div>
 </div>
@@ -3331,15 +3993,32 @@
     }
   }
 
+  const THEME_STATUS_BAR_COLORS = {
+    dark: '#090d16',
+    oled: '#000000',
+    cyber: '#030a07',
+    light: '#f2f5fa'
+  };
+
   function applyTheme() {
     document.documentElement.setAttribute('data-theme', state.theme);
+    const themeMeta = document.getElementById('meta-theme-color');
+    if (themeMeta) {
+      themeMeta.setAttribute('content', THEME_STATUS_BAR_COLORS[state.theme] || '#090d16');
+    }
+    const themeGrid = document.getElementById('settings-theme-grid');
+    if (themeGrid) {
+      themeGrid.querySelectorAll('.theme-swatch-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.themeVal === state.theme);
+      });
+    }
   }
 
   function updateTogglesUI() {
-    btnSoundToggle.textContent = state.soundEnabled ? '🔊' : '🔇';
-    btnSoundToggle.classList.toggle('active-mode', state.soundEnabled);
-    btnVoiceToggle.textContent = state.voiceEnabled ? '🗣️' : '🤫';
-    btnVoiceToggle.classList.toggle('active-mode', state.voiceEnabled);
+    const soundEl = document.getElementById('toggle-sound-master');
+    if (soundEl) soundEl.checked = !!state.soundEnabled;
+    const voiceEl = document.getElementById('toggle-voice-master');
+    if (voiceEl) voiceEl.checked = !!state.voiceEnabled;
   }
 
   function syncVoiceSettingsModalUI() {
@@ -3578,23 +4257,28 @@
 
   // DOM ELEMENTS
   const screenSetup = document.getElementById('screen-setup');
+  const screenBuilder = document.getElementById('screen-builder');
+  const screenHistory = document.getElementById('screen-history');
   const screenWorkout = document.getElementById('screen-workout');
   const screenFinish = document.getElementById('screen-finish');
+  const bottomTabBar = document.getElementById('bottom-tab-bar');
 
   const headerWorkoutName = document.getElementById('header-workout-name');
   const setupTitle = document.getElementById('setup-title');
-  const btnVoiceToggle = document.getElementById('btn-voice-toggle');
-  const btnSoundToggle = document.getElementById('btn-sound-toggle');
-  const btnThemeToggle = document.getElementById('btn-theme-toggle');
-  const btnCloudSync = document.getElementById('btn-cloud-sync');
-  const btnOpenHistory = document.getElementById('btn-open-history');
+  const setupWodMeta = document.getElementById('setup-wod-meta');
+  const setupWodExercisesPreview = document.getElementById('setup-wod-exercises-preview');
+  const btnOpenSettings = document.getElementById('btn-open-settings');
+  const btnGoBuilder = document.getElementById('btn-go-builder');
+  const btnQuickManageWods = document.getElementById('btn-quick-manage-wods');
 
   const statTodayRounds = document.getElementById('stat-today-rounds');
   const statRecordRounds = document.getElementById('stat-record-rounds');
   const statTotalWorkouts = document.getElementById('stat-total-workouts');
 
   const presetsContainer = document.getElementById('presets-container');
+  const builderPresetsContainer = document.getElementById('builder-presets-container');
   const btnSaveAsPreset = document.getElementById('btn-save-as-preset');
+  const btnBuilderStart = document.getElementById('btn-builder-start');
 
   const durationDisplay = document.getElementById('duration-display');
   const inputCustomMinutes = document.getElementById('input-custom-minutes');
@@ -3663,26 +4347,39 @@
   const btnFinishViewHistory = document.getElementById('btn-finish-view-history');
   const btnFinishShare = document.getElementById('btn-finish-share');
 
-  // Modals
-  const modalHistory = document.getElementById('modal-history');
-  const btnCloseHistory = document.getElementById('btn-close-history');
-  const btnCloseHistoryFooter = document.getElementById('btn-close-history-footer');
+  // History Screen & Unified Mobile Settings Sheet
   const historyItemsContainer = document.getElementById('history-items-container');
-  const historyCloudBox = document.getElementById('history-cloud-box');
-  const modalCloudSync = document.getElementById('modal-cloud-sync');
-  const btnCloseCloudModal = document.getElementById('btn-close-cloud-modal');
-  const cloudModalBody = document.getElementById('cloud-modal-body');
   const historyProgressBox = document.getElementById('history-progress-box');
   const historyMetricTabs = document.getElementById('history-metric-tabs');
   const historyFilterBar = document.getElementById('history-filter-bar');
   const historyKpiRow = document.getElementById('history-kpi-row');
   const historyProgressChart = document.getElementById('history-progress-chart');
+  const btnClearHistory = document.getElementById('btn-clear-history');
+
+  const modalSettings = document.getElementById('modal-settings');
+  const btnCloseSettings = document.getElementById('btn-close-settings');
+  const settingsCloudBox = document.getElementById('settings-cloud-box');
+  const settingsThemeGrid = document.getElementById('settings-theme-grid');
+  const toggleSoundMaster = document.getElementById('toggle-sound-master');
+  const toggleVoiceMaster = document.getElementById('toggle-voice-master');
+  const voiceSubGroup = document.getElementById('voice-sub-group');
+  const toggleVoiceRoundSummary = document.getElementById('toggle-voice-round-summary');
+  const toggleVoiceRoundIntervals = document.getElementById('toggle-voice-round-intervals');
+  const toggleVoiceDelayWarnings = document.getElementById('toggle-voice-delay-warnings');
+  const toggleVoiceMotivation = document.getElementById('toggle-voice-motivation');
+  const toggleVoiceCountdown = document.getElementById('toggle-voice-countdown');
+  const voiceRatePills = document.getElementById('voice-rate-pills');
+  const btnTestVoice = document.getElementById('btn-test-voice');
+
   const toggleAutoBackup = document.getElementById('toggle-auto-backup');
   const backupStatusText = document.getElementById('backup-status-text');
   const btnExportBackup = document.getElementById('btn-export-backup');
   const btnImportBackup = document.getElementById('btn-import-backup');
   const inputImportBackup = document.getElementById('input-import-backup');
-  const btnClearHistory = document.getElementById('btn-clear-history');
+
+  const pwaInstallSection = document.getElementById('pwa-install-section');
+  const btnPwaInstall = document.getElementById('btn-pwa-install');
+  const pwaIosGuide = document.getElementById('pwa-ios-guide');
 
   const modalSavePreset = document.getElementById('modal-save-preset');
   const inputPresetName = document.getElementById('input-preset-name');
@@ -3697,22 +4394,6 @@
   const btnCancelManagePreset = document.getElementById('btn-cancel-manage-preset');
   const btnSaveManagePreset = document.getElementById('btn-save-manage-preset');
   const btnDeletePreset = document.getElementById('btn-delete-preset');
-
-  const modalThemePicker = document.getElementById('modal-theme-picker');
-  const btnCloseTheme = document.getElementById('btn-close-theme');
-
-  const modalVoiceSettings = document.getElementById('modal-voice-settings');
-  const btnCloseVoiceSettings = document.getElementById('btn-close-voice-settings');
-  const btnSaveVoiceSettings = document.getElementById('btn-save-voice-settings');
-  const btnTestVoice = document.getElementById('btn-test-voice');
-  const toggleVoiceMaster = document.getElementById('toggle-voice-master');
-  const voiceSubGroup = document.getElementById('voice-sub-group');
-  const toggleVoiceRoundSummary = document.getElementById('toggle-voice-round-summary');
-  const toggleVoiceRoundIntervals = document.getElementById('toggle-voice-round-intervals');
-  const toggleVoiceDelayWarnings = document.getElementById('toggle-voice-delay-warnings');
-  const toggleVoiceMotivation = document.getElementById('toggle-voice-motivation');
-  const toggleVoiceCountdown = document.getElementById('toggle-voice-countdown');
-  const voiceRatePills = document.getElementById('voice-rate-pills');
 
   const modalConfirmClearHistory = document.getElementById('modal-confirm-clear-history');
   const btnCancelClearHistory = document.getElementById('btn-cancel-clear-history');
@@ -3742,6 +4423,70 @@
     setTimeout(() => toastMessage.classList.remove('show'), 2200);
   }
 
+  // MODULAR NAVIGATION ROUTER (3 Tabs + Focus Mode for Workout / Results)
+  const ALL_SCREENS = [screenSetup, screenBuilder, screenHistory, screenWorkout, screenFinish];
+  let activeTabName = 'setup';
+
+  function switchTab(tabName) {
+    if (workout && workout.active) return;
+    activeTabName = tabName;
+    document.body.classList.remove('focus-mode');
+    ALL_SCREENS.forEach(s => s && s.classList.remove('active'));
+
+    const targetMap = {
+      setup: screenSetup,
+      builder: screenBuilder,
+      history: screenHistory
+    };
+    const targetScreen = targetMap[tabName] || screenSetup;
+    targetScreen.classList.add('active');
+
+    if (bottomTabBar) {
+      bottomTabBar.querySelectorAll('.tab-btn[data-tab]').forEach(btn => {
+        const isCurrent = btn.dataset.tab === tabName;
+        btn.classList.toggle('active', isCurrent);
+        if (isCurrent) btn.setAttribute('aria-current', 'page');
+        else btn.removeAttribute('aria-current');
+      });
+    }
+
+    if (tabName === 'history') {
+      prepareHistoryTab();
+    } else if (tabName === 'setup') {
+      updateSetupUI();
+    }
+
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  function enterFocusScreen(targetScreen) {
+    document.body.classList.add('focus-mode');
+    ALL_SCREENS.forEach(s => s && s.classList.remove('active'));
+    if (targetScreen) targetScreen.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  if (bottomTabBar) {
+    bottomTabBar.addEventListener('click', (e) => {
+      const btn = e.target.closest('.tab-btn[data-tab]');
+      if (!btn) return;
+      switchTab(btn.dataset.tab);
+    });
+  }
+
+  if (btnGoBuilder) {
+    btnGoBuilder.addEventListener('click', () => switchTab('builder'));
+  }
+  if (btnQuickManageWods) {
+    btnQuickManageWods.addEventListener('click', () => switchTab('builder'));
+  }
+  if (btnBuilderStart) {
+    btnBuilderStart.addEventListener('click', () => {
+      initAudio();
+      startCountdown();
+    });
+  }
+
   // PRESETS LOGIC (with rename & delete for saved custom WODs)
   function renderPresets() {
     const standardHtml = standardPresets.map(p => `
@@ -3750,7 +4495,13 @@
       </button>
     `).join('');
 
-    const customHtml = state.customPresets.map(p => {
+    const customQuickHtml = state.customPresets.map(p => `
+      <button type="button" class="preset-chip ${p.name === state.workoutName ? 'active' : ''}" data-id="${escapeHtml(p.id)}">
+        ${escapeHtml(p.name)} (${p.durationMinutes}м)
+      </button>
+    `).join('');
+
+    const customEditableHtml = state.customPresets.map(p => {
       const isActive = p.name === state.workoutName;
       return `
         <div class="preset-chip-group ${isActive ? 'active' : ''}">
@@ -3762,7 +4513,12 @@
       `;
     }).join('');
 
-    presetsContainer.innerHTML = standardHtml + customHtml;
+    if (presetsContainer) {
+      presetsContainer.innerHTML = standardHtml + customQuickHtml;
+    }
+    if (builderPresetsContainer) {
+      builderPresetsContainer.innerHTML = standardHtml + customEditableHtml;
+    }
   }
 
   function openManagePresetModal(presetId) {
@@ -3780,7 +4536,7 @@
     modalManagePreset.classList.remove('active');
   }
 
-  presetsContainer.addEventListener('click', (e) => {
+  function handlePresetContainerClick(e) {
     const editBtn = e.target.closest('.btn-edit-preset');
     if (editBtn) {
       e.stopPropagation();
@@ -3801,7 +4557,10 @@
     updateSetupUI();
     saveSettings();
     showToast(`Загружен WOD: ${target.name}`);
-  });
+  }
+
+  if (presetsContainer) presetsContainer.addEventListener('click', handlePresetContainerClick);
+  if (builderPresetsContainer) builderPresetsContainer.addEventListener('click', handlePresetContainerClick);
 
   btnSaveAsPreset.addEventListener('click', () => {
     inputPresetName.value = state.workoutName || `${state.durationMinutes} MIN AMRAP`;
@@ -3918,10 +4677,20 @@
   }
 
   function updateSetupUI() {
-    setupTitle.textContent = state.workoutName || `${state.durationMinutes} MIN AMRAP`;
-    headerWorkoutName.textContent = state.workoutName || `${state.durationMinutes} MIN AMRAP`;
+    const titleStr = state.workoutName || `${state.durationMinutes} MIN AMRAP`;
+    setupTitle.textContent = titleStr;
+    headerWorkoutName.textContent = titleStr;
     durationDisplay.textContent = formatTime(state.durationMinutes * 60);
     inputCustomMinutes.value = state.durationMinutes;
+
+    const totalReps = state.exercises.reduce((sum, ex) => sum + (parseInt(ex.reps) || 0), 0);
+    const formula = getFormulaKey(state.exercises);
+    if (setupWodMeta) {
+      setupWodMeta.textContent = `${state.durationMinutes} мин · ${formula ? formula + ' · ' : ''}${totalReps} повт/круг`;
+    }
+    if (setupWodExercisesPreview) {
+      setupWodExercisesPreview.textContent = state.exercises.map(ex => `${ex.reps} ${ex.name}`).join(' · ');
+    }
 
     durationPills.forEach(pill => {
       pill.classList.toggle('active', parseInt(pill.dataset.minutes) === state.durationMinutes);
@@ -4104,8 +4873,7 @@
   });
 
   function startCountdown() {
-    screenSetup.classList.remove('active');
-    screenWorkout.classList.add('active');
+    enterFocusScreen(screenWorkout);
     countdownOverlay.classList.add('active');
 
     let count = 3;
@@ -4590,6 +5358,9 @@
     }
     startRoundCooldown(workout.completedRounds);
     liveCurrentRoundNum.textContent = workout.completedRounds + 1;
+    liveCurrentRoundNum.classList.remove('pop');
+    void liveCurrentRoundNum.offsetWidth;
+    liveCurrentRoundNum.classList.add('pop');
     liveCurrentRoundTimer.textContent = '00:00';
     updateLiveStats();
     calculateLivePace(0);
@@ -4597,10 +5368,14 @@
 
   btnRoundDone.addEventListener('click', handleRoundFinish);
 
-  // Keyboard shortcut (Space) — ignore key repeat and open modals
+  // Keyboard shortcuts (Space for round, Escape to close Settings sheet)
   window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modalSettings && modalSettings.classList.contains('active')) {
+      closeSettingsSheet();
+      return;
+    }
     if (e.code === 'Space' && !e.repeat && workout.active && !workout.paused) {
-      const anyModalOpen = document.querySelector('.modal-backdrop.active');
+      const anyModalOpen = document.querySelector('.modal-backdrop.active, .sheet-backdrop.active');
       if (anyModalOpen) return;
       e.preventDefault();
       handleRoundFinish();
@@ -4749,8 +5524,7 @@
     const actualDurationMs = Math.max(1000, (now - workout.startTime) - workout.totalPausedMs);
 
     renderResultsScreen(actualDurationMs);
-    screenWorkout.classList.remove('active');
-    screenFinish.classList.add('active');
+    enterFocusScreen(screenFinish);
   }
 
   function renderFinishCoachAnalysis(priorHistory, actualDurationMs, avgSplitMs, bestSplitMs, isNewRecord) {
@@ -5170,12 +5944,12 @@
 
   // FINISH SCREEN BUTTONS
   btnFinishToHome.addEventListener('click', () => {
-    screenFinish.classList.remove('active');
-    screenSetup.classList.add('active');
-    updateSetupUI();
+    switchTab('setup');
   });
 
-  btnFinishViewHistory.addEventListener('click', openHistoryModal);
+  btnFinishViewHistory.addEventListener('click', () => {
+    switchTab('history');
+  });
 
   btnFinishShare.addEventListener('click', () => {
     const history = getHistory();
@@ -5248,7 +6022,7 @@
     return multi;
   }
 
-  function openHistoryModal() {
+  function prepareHistoryTab() {
     const history = getHistory();
     const multiFormulas = getMultiFormulaWodSet(history);
     const currentWodName = (state.workoutName || 'AMRAP').trim();
@@ -5264,15 +6038,7 @@
     } else {
       historyViewState.filterWod = '__ALL__';
     }
-    syncBackupUI();
-    renderCloudUI();
     renderHistoryModalContent();
-    modalHistory.classList.add('active');
-  }
-
-  function closeHistoryModal() {
-    modalHistory.classList.remove('active');
-    modalConfirmClearHistory.classList.remove('active');
   }
 
   function formatShortDate(isoString) {
@@ -5593,33 +6359,42 @@
     showToast('Вся история очищена');
   });
 
-  btnOpenHistory.addEventListener('click', openHistoryModal);
-  btnCloseHistory.addEventListener('click', closeHistoryModal);
-  btnCloseHistoryFooter.addEventListener('click', closeHistoryModal);
-  modalHistory.addEventListener('click', (e) => {
-    if (e.target === modalHistory) closeHistoryModal();
-  });
-
-  // TOP BAR TOGGLES & VOICE SETTINGS MODAL
-  function openVoiceSettingsModal() {
+  // UNIFIED MOBILE SETTINGS BOTTOM SHEET
+  function openSettingsSheet() {
     syncVoiceSettingsModalUI();
-    modalVoiceSettings.classList.add('active');
+    updateTogglesUI();
+    syncBackupUI();
+    renderCloudUI();
+    applyTheme();
+    modalSettings.classList.add('active');
+    if (btnOpenSettings) btnOpenSettings.classList.add('open');
   }
 
-  function closeVoiceSettingsModal() {
-    modalVoiceSettings.classList.remove('active');
+  function closeSettingsSheet() {
+    modalSettings.classList.remove('active');
+    if (btnOpenSettings) btnOpenSettings.classList.remove('open');
   }
 
-  btnVoiceToggle.addEventListener('click', openVoiceSettingsModal);
-  btnCloseVoiceSettings.addEventListener('click', closeVoiceSettingsModal);
-  btnSaveVoiceSettings.addEventListener('click', () => {
-    closeVoiceSettingsModal();
-    showToast(state.voiceEnabled ? 'Настройки голоса сохранены' : 'Голосовой помощник выключен');
-  });
+  if (btnOpenSettings) {
+    btnOpenSettings.addEventListener('click', openSettingsSheet);
+  }
+  if (btnCloseSettings) {
+    btnCloseSettings.addEventListener('click', closeSettingsSheet);
+  }
+  if (modalSettings) {
+    modalSettings.addEventListener('click', (e) => {
+      if (e.target === modalSettings) closeSettingsSheet();
+    });
+  }
 
-  modalVoiceSettings.addEventListener('click', (e) => {
-    if (e.target === modalVoiceSettings) closeVoiceSettingsModal();
-  });
+  if (toggleSoundMaster) {
+    toggleSoundMaster.addEventListener('change', () => {
+      state.soundEnabled = toggleSoundMaster.checked;
+      saveSettings();
+      updateTogglesUI();
+      showToast(state.soundEnabled ? 'Звуковые сигналы включены' : 'Звук выключен');
+    });
+  }
 
   toggleVoiceMaster.addEventListener('change', () => {
     state.voiceEnabled = toggleVoiceMaster.checked;
@@ -5658,32 +6433,17 @@
     speak(sample, state.voicePrefs.rate || 1.1, true);
   });
 
-  btnSoundToggle.addEventListener('click', () => {
-    state.soundEnabled = !state.soundEnabled;
-    saveSettings();
-    updateTogglesUI();
-    showToast(state.soundEnabled ? 'Звуковые сигналы включены' : 'Звук выключен');
-  });
-
-  btnThemeToggle.addEventListener('click', () => {
-    modalThemePicker.classList.add('active');
-  });
-
-  btnCloseTheme.addEventListener('click', () => modalThemePicker.classList.remove('active'));
-
-  modalThemePicker.addEventListener('click', (e) => {
-    if (e.target === modalThemePicker) {
-      modalThemePicker.classList.remove('active');
-      return;
-    }
-    const btn = e.target.closest('button[data-theme-val]');
-    if (!btn) return;
-    state.theme = btn.dataset.themeVal;
-    applyTheme();
-    saveSettings();
-    modalThemePicker.classList.remove('active');
-    showToast(`Тема изменена: ${btn.textContent.trim()}`);
-  });
+  if (settingsThemeGrid) {
+    settingsThemeGrid.addEventListener('click', (e) => {
+      const btn = e.target.closest('.theme-swatch-btn[data-theme-val]');
+      if (!btn) return;
+      state.theme = btn.dataset.themeVal;
+      applyTheme();
+      saveSettings();
+      const nameEl = btn.querySelector('.theme-swatch-name');
+      showToast(`Тема: ${nameEl ? nameEl.textContent.trim() : state.theme}`);
+    });
+  }
 
   // Crash/reload recovery. Save timestamps and counters only; normal settings/history remain untouched.
   let lastWorkoutPersistAt = 0;
@@ -5789,8 +6549,7 @@
       workout.lastSpokenRoundSec = restoredRoundSecs >= 30
         ? Math.floor(restoredRoundSecs / 10) * 10
         : (restoredRoundSecs >= 15 ? 15 : 0);
-      screenSetup.classList.remove('active');
-      screenWorkout.classList.add('active');
+      enterFocusScreen(screenWorkout);
       liveCurrentRoundNum.textContent = String(workout.completedRounds + 1);
       liveCurrentRoundTimer.textContent = formatTime(restoredRoundSecs);
       renderLiveExerciseTaskPreview();
@@ -5841,6 +6600,68 @@
   }
 
   // ==================== GOOGLE CLOUD SYNC BRIDGE ====================
+  function getCloudErrorHelpHtml(cs) {
+    const err = cs && cs.lastError;
+    if (!err || !err.code) return '';
+    const host = window.location.hostname || window.location.origin;
+    const proj = cs.projectId || 'thin-orb-wg33w';
+
+    if (err.code === 'auth/unauthorized-domain') {
+      return `
+        <div style="margin-top:8px; padding:10px 11px; border-radius:12px; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.28); font-size:0.76rem; line-height:1.45; color:var(--text-primary);">
+          <div style="font-weight:800; color:var(--accent-red); margin-bottom:4px;">Домен не добавлен в Firebase</div>
+          <div>Добавьте домен <code style="font-family:var(--font-mono); font-weight:700;">${escapeHtml(host)}</code> в Firebase Console → <strong>Authentication → Settings → Authorized domains</strong> (проект <strong>${escapeHtml(proj)}</strong>).</div>
+          <div style="margin-top:7px; display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn-backup-action" data-cloud-action="copy-host" style="flex:0 0 auto; padding:6px 10px;">📋 Скопировать домен</button>
+          </div>
+        </div>
+      `;
+    }
+
+    if (err.code === 'auth/popup-blocked') {
+      return `
+        <div style="margin-top:8px; padding:10px 11px; border-radius:12px; background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.32); font-size:0.76rem; line-height:1.45; color:var(--text-primary);">
+          <div style="font-weight:800; color:var(--accent-primary); margin-bottom:4px;">Браузер заблокировал окно входа</div>
+          <div>Разрешите всплывающие окна для этого сайта (на iPhone: <strong>Настройки → Safari → Блокировка всплывающих окон → выкл.</strong>) и нажмите «Войти» снова.</div>
+        </div>
+      `;
+    }
+
+    if (err.code === 'auth/operation-not-supported-in-this-environment') {
+      return `
+        <div style="margin-top:8px; padding:10px 11px; border-radius:12px; background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.32); font-size:0.76rem; line-height:1.45; color:var(--text-primary);">
+          <div style="font-weight:800; color:var(--accent-primary); margin-bottom:4px;">Вход недоступен в этом режиме</div>
+          <div>Откройте приложение по HTTPS в обычном браузере Safari или Chrome (не из локального файла и не во встроенном окне мессенджера).</div>
+        </div>
+      `;
+    }
+
+    if (err.code === 'auth/network-request-failed' || err.code === 'cloud/sdk-timeout') {
+      return `
+        <div style="margin-top:8px; padding:10px 11px; border-radius:12px; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.28); font-size:0.76rem; line-height:1.45; color:var(--text-primary);">
+          <div style="font-weight:800; color:var(--accent-red); margin-bottom:4px;">Нет связи с серверами Google</div>
+          <div>Проверьте интернет, отключите блокировщик рекламы/трекеров для <strong>gstatic.com</strong> и <strong>googleapis.com</strong> (или попробуйте другую сеть/VPN).</div>
+        </div>
+      `;
+    }
+
+    if (err.code === 'auth/operation-not-allowed') {
+      return `
+        <div style="margin-top:8px; padding:10px 11px; border-radius:12px; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.28); font-size:0.76rem; line-height:1.45; color:var(--text-primary);">
+          <div style="font-weight:800; color:var(--accent-red); margin-bottom:4px;">Вход через Google выключен</div>
+          <div>Включите провайдер Google в Firebase Console → <strong>Authentication → Sign-in method</strong> (проект <strong>${escapeHtml(proj)}</strong>).</div>
+        </div>
+      `;
+    }
+
+    return `
+      <div style="margin-top:8px; padding:9px 11px; border-radius:12px; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.28); font-size:0.75rem; line-height:1.4; color:var(--text-primary);">
+        <div style="font-weight:800; color:var(--accent-red); margin-bottom:2px;">Ошибка подключения (${escapeHtml(err.code)})</div>
+        <div style="color:var(--text-secondary); word-break:break-word;">${escapeHtml(err.message || '')}</div>
+      </div>
+    `;
+  }
+
   function buildCloudPanelMarkup(compact = false) {
     const cs = cloudStateCache;
     if (!cs.authReady) {
@@ -5885,8 +6706,12 @@
     }
 
     const hintText = cs.initError
-      ? 'Офлайн-режим: облако станет доступно при подключении к сети'
+      ? 'Не удалось подключиться к Google Облаку'
       : 'Сохраняет историю, рекорды и WOD в ваш аккаунт Google';
+
+    const actionButtonHtml = !cs.initialized
+      ? `<button type="button" class="btn-backup-action" data-cloud-action="retry">🔄 Повторить подключение</button>`
+      : `<button type="button" class="btn-google-signin" data-cloud-action="signin"><span>🔐</span> Войти через Google</button>`;
 
     return `
       <div class="cloud-sync-row">
@@ -5898,25 +6723,21 @@
           </div>
         </div>
       </div>
-      <button type="button" class="btn-google-signin" data-cloud-action="signin" ${!cs.initialized ? 'disabled' : ''}>
-        <span>🔐</span> Войти через Google
-      </button>
+      ${actionButtonHtml}
+      ${getCloudErrorHelpHtml(cs)}
     `;
   }
 
   function renderCloudUI() {
     const signedIn = !!(cloudStateCache && cloudStateCache.user);
-    if (btnCloudSync) {
-      btnCloudSync.classList.toggle('cloud-signed-in', signedIn);
-      btnCloudSync.title = signedIn
-        ? `Google Облако: ${cloudStateCache.user.email || 'подключено'}`
-        : 'Войти в Google Облако';
+    if (btnOpenSettings) {
+      btnOpenSettings.classList.toggle('cloud-signed-in', signedIn);
+      btnOpenSettings.title = signedIn
+        ? `Настройки · Облако: ${cloudStateCache.user.email || 'подключено'}`
+        : 'Настройки';
     }
-    if (historyCloudBox) {
-      historyCloudBox.innerHTML = buildCloudPanelMarkup(true);
-    }
-    if (cloudModalBody) {
-      cloudModalBody.innerHTML = buildCloudPanelMarkup(false);
+    if (settingsCloudBox) {
+      settingsCloudBox.innerHTML = buildCloudPanelMarkup(false);
     }
   }
 
@@ -5956,15 +6777,33 @@
 
   async function handleCloudActionClick(e) {
     const btn = e.target.closest('[data-cloud-action]');
-    if (!btn || !window.AMRAPCloud) return;
+    if (!btn) return;
     const action = btn.dataset.cloudAction;
+    if (action === 'copy-host') {
+      copyTextFallback(window.location.hostname || window.location.origin);
+      showToast('Домен скопирован');
+      return;
+    }
+    if (action === 'retry') {
+      if (window.AMRAPCloud && window.AMRAPCloud.retryInit) {
+        await window.AMRAPCloud.retryInit();
+      } else {
+        location.reload();
+      }
+      return;
+    }
+    if (!window.AMRAPCloud) return;
     if (action === 'signin') {
       try {
         await window.AMRAPCloud.signIn();
       } catch (err) {
         const code = err && err.code ? err.code : '';
-        if (code !== 'auth/popup-closed-by-user' && code !== 'auth/cancelled-popup-request') {
-          showToast('Не удалось войти через Google');
+        if (code === 'auth/popup-blocked') {
+          showToast('Браузер заблокировал всплывающее окно');
+        } else if (code === 'auth/unauthorized-domain') {
+          showToast('Добавьте этот домен в Firebase Authorized domains');
+        } else if (code !== 'auth/popup-closed-by-user' && code !== 'auth/cancelled-popup-request') {
+          showToast(code ? `Ошибка Google: ${code}` : 'Не удалось войти через Google');
         }
       }
     } else if (action === 'signout') {
@@ -5980,23 +6819,7 @@
     }
   }
 
-  if (historyCloudBox) historyCloudBox.addEventListener('click', handleCloudActionClick);
-  if (cloudModalBody) cloudModalBody.addEventListener('click', handleCloudActionClick);
-
-  if (btnCloudSync) {
-    btnCloudSync.addEventListener('click', () => {
-      renderCloudUI();
-      modalCloudSync.classList.add('active');
-    });
-  }
-  if (btnCloseCloudModal) {
-    btnCloseCloudModal.addEventListener('click', () => modalCloudSync.classList.remove('active'));
-  }
-  if (modalCloudSync) {
-    modalCloudSync.addEventListener('click', (e) => {
-      if (e.target === modalCloudSync) modalCloudSync.classList.remove('active');
-    });
-  }
+  if (settingsCloudBox) settingsCloudBox.addEventListener('click', handleCloudActionClick);
 
   let cloudBridgeSubscribed = false;
   function attachCloudBridge() {
@@ -6015,15 +6838,74 @@
   }
 
   window.addEventListener('amrap-cloud-ready', attachCloudBridge);
+  setTimeout(() => {
+    if (!cloudBridgeSubscribed && !cloudStateCache.authReady) {
+      cloudStateCache = {
+        ...cloudStateCache,
+        authReady: true,
+        initialized: false,
+        initError: 'Не удалось загрузить модуль Google Firebase',
+        lastError: { code: 'cloud/sdk-timeout', message: 'Не удалось загрузить Firebase SDK (gstatic.com)' }
+      };
+      renderCloudUI();
+    }
+  }, 7000);
+
+  // PWA INSTALL PROMPT (Android/Desktop beforeinstallprompt + iOS Safari guide)
+  let deferredInstallPrompt = null;
+  function setupPwaInstallPrompt() {
+    if (!pwaInstallSection) return;
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    if (isStandalone) {
+      pwaInstallSection.style.display = 'none';
+      return;
+    }
+
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+    if (isIOS && pwaIosGuide) {
+      pwaInstallSection.style.display = 'flex';
+      pwaIosGuide.style.display = 'block';
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      pwaInstallSection.style.display = 'flex';
+      if (btnPwaInstall) btnPwaInstall.style.display = 'flex';
+      if (pwaIosGuide) pwaIosGuide.style.display = 'none';
+    });
+
+    if (btnPwaInstall) {
+      btnPwaInstall.addEventListener('click', async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        try {
+          const choice = await deferredInstallPrompt.userChoice;
+          if (choice && choice.outcome === 'accepted') {
+            pwaInstallSection.style.display = 'none';
+          }
+        } catch (err) {}
+        deferredInstallPrompt = null;
+      });
+    }
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      pwaInstallSection.style.display = 'none';
+      showToast('Приложение AMRAP установлено!');
+    });
+  }
 
   // INITIALIZE APP
   loadSettings();
+  applyTheme();
   updateSetupUI();
   renderCloudUI();
   attachCloudBridge();
   initDurableStorage();
   restoreInterruptedWorkout();
   setupOfflineUpdates();
+  setupPwaInstallPrompt();
 
 })();
 </script>
