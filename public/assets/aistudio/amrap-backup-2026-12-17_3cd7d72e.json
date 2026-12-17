@@ -1,0 +1,1090 @@
+{
+  "app": "AMRAP-Timer",
+  "version": 1,
+  "exportedAt": "2026-12-17T05:01:26.855Z",
+  "history": [
+    {
+      "id": "wod_1797483686839",
+      "date": "2026-12-17T05:01:26.839Z",
+      "workoutName": "Almost Cindy",
+      "presetMinutes": 20,
+      "totalDurationMs": 1073676,
+      "completedRounds": 16,
+      "partialRepsTotal": 0,
+      "totalRepsSum": 160,
+      "avgSplitMs": 63856.375,
+      "bestSplitMs": 50823,
+      "lastSplitMs": 67212,
+      "splits": [
+        {
+          "round": 1,
+          "durationMs": 50823,
+          "timestamp": 1797482663962,
+          "pausedMsBefore": 0,
+          "deltaSecs": 12
+        },
+        {
+          "round": 2,
+          "durationMs": 54829,
+          "timestamp": 1797482718791,
+          "pausedMsBefore": 0,
+          "deltaSecs": -4
+        },
+        {
+          "round": 3,
+          "durationMs": 57594,
+          "timestamp": 1797482776385,
+          "pausedMsBefore": 0,
+          "deltaSecs": -5
+        },
+        {
+          "round": 4,
+          "durationMs": 68421,
+          "timestamp": 1797482844806,
+          "pausedMsBefore": 0,
+          "deltaSecs": -14
+        },
+        {
+          "round": 5,
+          "durationMs": 64584,
+          "timestamp": 1797482909390,
+          "pausedMsBefore": 0,
+          "deltaSecs": -7
+        },
+        {
+          "round": 6,
+          "durationMs": 68902,
+          "timestamp": 1797482978292,
+          "pausedMsBefore": 0,
+          "deltaSecs": -10
+        },
+        {
+          "round": 7,
+          "durationMs": 63143,
+          "timestamp": 1797483041435,
+          "pausedMsBefore": 0,
+          "deltaSecs": -2
+        },
+        {
+          "round": 8,
+          "durationMs": 65969,
+          "timestamp": 1797483107404,
+          "pausedMsBefore": 0,
+          "deltaSecs": -5
+        },
+        {
+          "round": 9,
+          "durationMs": 73271,
+          "timestamp": 1797483180675,
+          "pausedMsBefore": 0,
+          "deltaSecs": -11
+        },
+        {
+          "round": 10,
+          "durationMs": 67322,
+          "timestamp": 1797483247997,
+          "pausedMsBefore": 0,
+          "deltaSecs": -4
+        },
+        {
+          "round": 11,
+          "durationMs": 60743,
+          "timestamp": 1797483308740,
+          "pausedMsBefore": 0,
+          "deltaSecs": 3
+        },
+        {
+          "round": 12,
+          "durationMs": 61390,
+          "timestamp": 1797483370130,
+          "pausedMsBefore": 0,
+          "deltaSecs": 2
+        },
+        {
+          "round": 13,
+          "durationMs": 60067,
+          "timestamp": 1797483430197,
+          "pausedMsBefore": 0,
+          "deltaSecs": 3
+        },
+        {
+          "round": 14,
+          "durationMs": 74025,
+          "timestamp": 1797483504222,
+          "pausedMsBefore": 0,
+          "deltaSecs": -11
+        },
+        {
+          "round": 15,
+          "durationMs": 63407,
+          "timestamp": 1797483567629,
+          "pausedMsBefore": 0,
+          "deltaSecs": 0
+        },
+        {
+          "round": 16,
+          "durationMs": 67212,
+          "timestamp": 1797483634841,
+          "pausedMsBefore": 0,
+          "deltaSecs": -4
+        }
+      ],
+      "exercises": [
+        {
+          "name": "подтягивания",
+          "repsPerRound": 2,
+          "totalReps": 32
+        },
+        {
+          "name": "отжимания",
+          "repsPerRound": 4,
+          "totalReps": 64
+        },
+        {
+          "name": "приседания",
+          "repsPerRound": 4,
+          "totalReps": 64
+        }
+      ]
+    },
+    {
+      "id": "wod_1797388635679",
+      "date": "2026-12-16T02:37:15.679Z",
+      "workoutName": "Almost Cindy",
+      "presetMinutes": 20,
+      "totalDurationMs": 1147283,
+      "completedRounds": 18,
+      "partialRepsTotal": 0,
+      "totalRepsSum": 234,
+      "avgSplitMs": 62853.166666666664,
+      "bestSplitMs": 45998,
+      "lastSplitMs": 65388,
+      "splits": [
+        {
+          "round": 1,
+          "durationMs": 46148,
+          "timestamp": 1797387534536,
+          "pausedMsBefore": 0,
+          "deltaSecs": 21
+        },
+        {
+          "round": 2,
+          "durationMs": 45998,
+          "timestamp": 1797387580534,
+          "pausedMsBefore": 0,
+          "deltaSecs": 0
+        },
+        {
+          "round": 3,
+          "durationMs": 58087,
+          "timestamp": 1797387638621,
+          "pausedMsBefore": 0,
+          "deltaSecs": -12
+        },
+        {
+          "round": 4,
+          "durationMs": 53230,
+          "timestamp": 1797387691851,
+          "pausedMsBefore": 0,
+          "deltaSecs": -3
+        },
+        {
+          "round": 5,
+          "durationMs": 64602,
+          "timestamp": 1797387756453,
+          "pausedMsBefore": 0,
+          "deltaSecs": -14
+        },
+        {
+          "round": 6,
+          "durationMs": 61147,
+          "timestamp": 1797387817600,
+          "pausedMsBefore": 0,
+          "deltaSecs": -8
+        },
+        {
+          "round": 7,
+          "durationMs": 68573,
+          "timestamp": 1797387886173,
+          "pausedMsBefore": 0,
+          "deltaSecs": -14
+        },
+        {
+          "round": 8,
+          "durationMs": 66363,
+          "timestamp": 1797387952536,
+          "pausedMsBefore": 0,
+          "deltaSecs": -10
+        },
+        {
+          "round": 9,
+          "durationMs": 70452,
+          "timestamp": 1797388022988,
+          "pausedMsBefore": 0,
+          "deltaSecs": -12
+        },
+        {
+          "round": 10,
+          "durationMs": 67464,
+          "timestamp": 1797388090452,
+          "pausedMsBefore": 0,
+          "deltaSecs": -8
+        },
+        {
+          "round": 11,
+          "durationMs": 65980,
+          "timestamp": 1797388156432,
+          "pausedMsBefore": 0,
+          "deltaSecs": -6
+        },
+        {
+          "round": 12,
+          "durationMs": 74007,
+          "timestamp": 1797388230439,
+          "pausedMsBefore": 0,
+          "deltaSecs": -13
+        },
+        {
+          "round": 13,
+          "durationMs": 66906,
+          "timestamp": 1797388297345,
+          "pausedMsBefore": 0,
+          "deltaSecs": -5
+        },
+        {
+          "round": 14,
+          "durationMs": 59372,
+          "timestamp": 1797388356717,
+          "pausedMsBefore": 0,
+          "deltaSecs": 3
+        },
+        {
+          "round": 15,
+          "durationMs": 67460,
+          "timestamp": 1797388424177,
+          "pausedMsBefore": 0,
+          "deltaSecs": -5
+        },
+        {
+          "round": 16,
+          "durationMs": 66064,
+          "timestamp": 1797388490241,
+          "pausedMsBefore": 0,
+          "deltaSecs": -4
+        },
+        {
+          "round": 17,
+          "durationMs": 64116,
+          "timestamp": 1797388554357,
+          "pausedMsBefore": 0,
+          "deltaSecs": -2
+        },
+        {
+          "round": 18,
+          "durationMs": 65388,
+          "timestamp": 1797388619745,
+          "pausedMsBefore": 0,
+          "deltaSecs": -3
+        }
+      ],
+      "exercises": [
+        {
+          "name": "подтягивания",
+          "repsPerRound": 5,
+          "totalReps": 90
+        },
+        {
+          "name": "отжимания",
+          "repsPerRound": 4,
+          "totalReps": 72
+        },
+        {
+          "name": "приседания",
+          "repsPerRound": 4,
+          "totalReps": 72
+        }
+      ]
+    },
+    {
+      "id": "wod_1797046244575",
+      "date": "2026-12-12T03:30:44.575Z",
+      "workoutName": "Almost Cindy",
+      "presetMinutes": 20,
+      "totalDurationMs": 1167479,
+      "completedRounds": 17,
+      "partialRepsTotal": 0,
+      "totalRepsSum": 170,
+      "avgSplitMs": 66817.70588235294,
+      "bestSplitMs": 31341,
+      "lastSplitMs": 83019,
+      "splits": [
+        {
+          "round": 1,
+          "durationMs": 31341,
+          "timestamp": 1797045108433,
+          "pausedMsBefore": 0,
+          "deltaSecs": 39
+        },
+        {
+          "round": 2,
+          "durationMs": 52712,
+          "timestamp": 1797045161145,
+          "pausedMsBefore": 0,
+          "deltaSecs": -21
+        },
+        {
+          "round": 3,
+          "durationMs": 54034,
+          "timestamp": 1797045215179,
+          "pausedMsBefore": 0,
+          "deltaSecs": -12
+        },
+        {
+          "round": 4,
+          "durationMs": 63536,
+          "timestamp": 1797045278715,
+          "pausedMsBefore": 0,
+          "deltaSecs": -18
+        },
+        {
+          "round": 5,
+          "durationMs": 66532,
+          "timestamp": 1797045345247,
+          "pausedMsBefore": 0,
+          "deltaSecs": -16
+        },
+        {
+          "round": 6,
+          "durationMs": 71515,
+          "timestamp": 1797045416762,
+          "pausedMsBefore": 0,
+          "deltaSecs": -18
+        },
+        {
+          "round": 7,
+          "durationMs": 58741,
+          "timestamp": 1797045475503,
+          "pausedMsBefore": 0,
+          "deltaSecs": -2
+        },
+        {
+          "round": 8,
+          "durationMs": 66055,
+          "timestamp": 1797045541558,
+          "pausedMsBefore": 0,
+          "deltaSecs": -9
+        },
+        {
+          "round": 9,
+          "durationMs": 71791,
+          "timestamp": 1797045613349,
+          "pausedMsBefore": 0,
+          "deltaSecs": -14
+        },
+        {
+          "round": 10,
+          "durationMs": 87211,
+          "timestamp": 1797045700560,
+          "pausedMsBefore": 0,
+          "deltaSecs": -28
+        },
+        {
+          "round": 11,
+          "durationMs": 57432,
+          "timestamp": 1797045757992,
+          "pausedMsBefore": 0,
+          "deltaSecs": 5
+        },
+        {
+          "round": 12,
+          "durationMs": 66343,
+          "timestamp": 1797045824335,
+          "pausedMsBefore": 0,
+          "deltaSecs": -4
+        },
+        {
+          "round": 13,
+          "durationMs": 69097,
+          "timestamp": 1797045893432,
+          "pausedMsBefore": 0,
+          "deltaSecs": -7
+        },
+        {
+          "round": 14,
+          "durationMs": 74064,
+          "timestamp": 1797045967496,
+          "pausedMsBefore": 0,
+          "deltaSecs": -11
+        },
+        {
+          "round": 15,
+          "durationMs": 67502,
+          "timestamp": 1797046034998,
+          "pausedMsBefore": 0,
+          "deltaSecs": -4
+        },
+        {
+          "round": 16,
+          "durationMs": 94976,
+          "timestamp": 1797046129974,
+          "pausedMsBefore": 0,
+          "deltaSecs": -31
+        },
+        {
+          "round": 17,
+          "durationMs": 83019,
+          "timestamp": 1797046212993,
+          "pausedMsBefore": 0,
+          "deltaSecs": -17
+        }
+      ],
+      "exercises": [
+        {
+          "name": "подтягивания",
+          "repsPerRound": 2,
+          "totalReps": 34
+        },
+        {
+          "name": "отжимания",
+          "repsPerRound": 4,
+          "totalReps": 68
+        },
+        {
+          "name": "приседания",
+          "repsPerRound": 4,
+          "totalReps": 68
+        }
+      ]
+    },
+    {
+      "id": "wod_1796876187116",
+      "date": "2026-12-10T04:16:27.116Z",
+      "workoutName": "Almost Cindy",
+      "presetMinutes": 20,
+      "totalDurationMs": 1202382,
+      "completedRounds": 17,
+      "partialRepsTotal": 0,
+      "totalRepsSum": 170,
+      "avgSplitMs": 70455.4705882353,
+      "bestSplitMs": 39900,
+      "lastSplitMs": 57271,
+      "splits": [
+        {
+          "round": 1,
+          "durationMs": 39900,
+          "timestamp": 1796875024618,
+          "pausedMsBefore": 0,
+          "deltaSecs": 31
+        },
+        {
+          "round": 2,
+          "durationMs": 60024,
+          "timestamp": 1796875084642,
+          "pausedMsBefore": 0,
+          "deltaSecs": -20
+        },
+        {
+          "round": 3,
+          "durationMs": 69368,
+          "timestamp": 1796875154010,
+          "pausedMsBefore": 0,
+          "deltaSecs": -19
+        },
+        {
+          "round": 4,
+          "durationMs": 73751,
+          "timestamp": 1796875227761,
+          "pausedMsBefore": 0,
+          "deltaSecs": -17
+        },
+        {
+          "round": 5,
+          "durationMs": 69746,
+          "timestamp": 1796875297507,
+          "pausedMsBefore": 0,
+          "deltaSecs": -9
+        },
+        {
+          "round": 6,
+          "durationMs": 76825,
+          "timestamp": 1796875374332,
+          "pausedMsBefore": 0,
+          "deltaSecs": -14
+        },
+        {
+          "round": 7,
+          "durationMs": 77651,
+          "timestamp": 1796875451983,
+          "pausedMsBefore": 0,
+          "deltaSecs": -13
+        },
+        {
+          "round": 8,
+          "durationMs": 77154,
+          "timestamp": 1796875529137,
+          "pausedMsBefore": 0,
+          "deltaSecs": -10
+        },
+        {
+          "round": 9,
+          "durationMs": 61003,
+          "timestamp": 1796875590140,
+          "pausedMsBefore": 0,
+          "deltaSecs": 7
+        },
+        {
+          "round": 10,
+          "durationMs": 67484,
+          "timestamp": 1796875657624,
+          "pausedMsBefore": 0,
+          "deltaSecs": 0
+        },
+        {
+          "round": 11,
+          "durationMs": 79383,
+          "timestamp": 1796875737007,
+          "pausedMsBefore": 0,
+          "deltaSecs": -12
+        },
+        {
+          "round": 12,
+          "durationMs": 91988,
+          "timestamp": 1796875828995,
+          "pausedMsBefore": 0,
+          "deltaSecs": -24
+        },
+        {
+          "round": 13,
+          "durationMs": 83669,
+          "timestamp": 1796875912664,
+          "pausedMsBefore": 0,
+          "deltaSecs": -13
+        },
+        {
+          "round": 14,
+          "durationMs": 83015,
+          "timestamp": 1796875995679,
+          "pausedMsBefore": 0,
+          "deltaSecs": -12
+        },
+        {
+          "round": 15,
+          "durationMs": 64633,
+          "timestamp": 1796876060312,
+          "pausedMsBefore": 0,
+          "deltaSecs": 8
+        },
+        {
+          "round": 16,
+          "durationMs": 64878,
+          "timestamp": 1796876125190,
+          "pausedMsBefore": 0,
+          "deltaSecs": 7
+        },
+        {
+          "round": 17,
+          "durationMs": 57271,
+          "timestamp": 1796876182461,
+          "pausedMsBefore": 0,
+          "deltaSecs": 14
+        }
+      ],
+      "exercises": [
+        {
+          "name": "подтягивания",
+          "repsPerRound": 2,
+          "totalReps": 34
+        },
+        {
+          "name": "отжимания",
+          "repsPerRound": 4,
+          "totalReps": 68
+        },
+        {
+          "name": "приседания",
+          "repsPerRound": 4,
+          "totalReps": 68
+        }
+      ]
+    },
+    {
+      "id": "wod_1796792397809",
+      "date": "2026-12-09T04:59:57.810Z",
+      "workoutName": "Almost Cindy",
+      "presetMinutes": 20,
+      "totalDurationMs": 1179318,
+      "completedRounds": 16,
+      "partialRepsTotal": 0,
+      "totalRepsSum": 160,
+      "avgSplitMs": 71231.25,
+      "bestSplitMs": 33003,
+      "lastSplitMs": 82895,
+      "splits": [
+        {
+          "round": 1,
+          "durationMs": 33003,
+          "timestamp": 1796791251485
+        },
+        {
+          "round": 2,
+          "durationMs": 55306,
+          "timestamp": 1796791306791
+        },
+        {
+          "round": 3,
+          "durationMs": 57385,
+          "timestamp": 1796791364176
+        },
+        {
+          "round": 4,
+          "durationMs": 61336,
+          "timestamp": 1796791425512
+        },
+        {
+          "round": 5,
+          "durationMs": 74317,
+          "timestamp": 1796791499829
+        },
+        {
+          "round": 6,
+          "durationMs": 63297,
+          "timestamp": 1796791563126
+        },
+        {
+          "round": 7,
+          "durationMs": 57562,
+          "timestamp": 1796791620688
+        },
+        {
+          "round": 8,
+          "durationMs": 70806,
+          "timestamp": 1796791691494
+        },
+        {
+          "round": 9,
+          "durationMs": 68934,
+          "timestamp": 1796791760428
+        },
+        {
+          "round": 10,
+          "durationMs": 90587,
+          "timestamp": 1796791851015
+        },
+        {
+          "round": 11,
+          "durationMs": 87289,
+          "timestamp": 1796791938304
+        },
+        {
+          "round": 12,
+          "durationMs": 79800,
+          "timestamp": 1796792018104
+        },
+        {
+          "round": 13,
+          "durationMs": 81355,
+          "timestamp": 1796792099459
+        },
+        {
+          "round": 14,
+          "durationMs": 89522,
+          "timestamp": 1796792188981
+        },
+        {
+          "round": 15,
+          "durationMs": 86306,
+          "timestamp": 1796792275287
+        },
+        {
+          "round": 16,
+          "durationMs": 82895,
+          "timestamp": 1796792358182
+        }
+      ],
+      "exercises": [
+        {
+          "name": "подтягивания",
+          "repsPerRound": 2,
+          "totalReps": 32
+        },
+        {
+          "name": "отжимания",
+          "repsPerRound": 4,
+          "totalReps": 64
+        },
+        {
+          "name": "приседания",
+          "repsPerRound": 4,
+          "totalReps": 64
+        }
+      ]
+    },
+    {
+      "id": "wod_1796704435987",
+      "date": "2026-12-08T04:33:55.988Z",
+      "workoutName": "Almost Cindy",
+      "presetMinutes": 20,
+      "totalDurationMs": 1216190,
+      "completedRounds": 15,
+      "partialRepsTotal": 0,
+      "totalRepsSum": 150,
+      "avgSplitMs": 81078.86666666667,
+      "bestSplitMs": 33993,
+      "lastSplitMs": 45661,
+      "splits": [
+        {
+          "round": 1,
+          "durationMs": 33993,
+          "timestamp": 1796703253781
+        },
+        {
+          "round": 2,
+          "durationMs": 40898,
+          "timestamp": 1796703294679
+        },
+        {
+          "round": 3,
+          "durationMs": 74586,
+          "timestamp": 1796703369265
+        },
+        {
+          "round": 4,
+          "durationMs": 89333,
+          "timestamp": 1796703458598
+        },
+        {
+          "round": 5,
+          "durationMs": 96254,
+          "timestamp": 1796703554852
+        },
+        {
+          "round": 6,
+          "durationMs": 99627,
+          "timestamp": 1796703654479
+        },
+        {
+          "round": 7,
+          "durationMs": 89364,
+          "timestamp": 1796703743843
+        },
+        {
+          "round": 8,
+          "durationMs": 107645,
+          "timestamp": 1796703851488
+        },
+        {
+          "round": 9,
+          "durationMs": 95764,
+          "timestamp": 1796703947252
+        },
+        {
+          "round": 10,
+          "durationMs": 78566,
+          "timestamp": 1796704025818
+        },
+        {
+          "round": 11,
+          "durationMs": 91152,
+          "timestamp": 1796704116970
+        },
+        {
+          "round": 12,
+          "durationMs": 96332,
+          "timestamp": 1796704213302
+        },
+        {
+          "round": 13,
+          "durationMs": 89493,
+          "timestamp": 1796704302795
+        },
+        {
+          "round": 14,
+          "durationMs": 87515,
+          "timestamp": 1796704390310
+        },
+        {
+          "round": 15,
+          "durationMs": 45661,
+          "timestamp": 1796704435971
+        }
+      ],
+      "exercises": [
+        {
+          "name": "подтягивания",
+          "repsPerRound": 2,
+          "totalReps": 30
+        },
+        {
+          "name": "отжимания",
+          "repsPerRound": 4,
+          "totalReps": 60
+        },
+        {
+          "name": "приседания",
+          "repsPerRound": 4,
+          "totalReps": 60
+        }
+      ]
+    },
+    {
+      "id": "wod_1796099041393",
+      "date": "2026-12-01T04:24:01.393Z",
+      "workoutName": "Almost Cindy",
+      "presetMinutes": 20,
+      "totalDurationMs": 1201123,
+      "completedRounds": 14,
+      "partialRepsTotal": 0,
+      "totalRepsSum": 140,
+      "avgSplitMs": 85328.5,
+      "bestSplitMs": 38456,
+      "lastSplitMs": 71214,
+      "splits": [
+        {
+          "round": 1,
+          "durationMs": 38456,
+          "timestamp": 1796097878724
+        },
+        {
+          "round": 2,
+          "durationMs": 76920,
+          "timestamp": 1796097955644
+        },
+        {
+          "round": 3,
+          "durationMs": 67501,
+          "timestamp": 1796098023145
+        },
+        {
+          "round": 4,
+          "durationMs": 87090,
+          "timestamp": 1796098110235
+        },
+        {
+          "round": 5,
+          "durationMs": 78391,
+          "timestamp": 1796098188626
+        },
+        {
+          "round": 6,
+          "durationMs": 80796,
+          "timestamp": 1796098269422
+        },
+        {
+          "round": 7,
+          "durationMs": 90601,
+          "timestamp": 1796098360023
+        },
+        {
+          "round": 8,
+          "durationMs": 90536,
+          "timestamp": 1796098450559
+        },
+        {
+          "round": 9,
+          "durationMs": 97206,
+          "timestamp": 1796098547765
+        },
+        {
+          "round": 10,
+          "durationMs": 101448,
+          "timestamp": 1796098649213
+        },
+        {
+          "round": 11,
+          "durationMs": 99754,
+          "timestamp": 1796098748967
+        },
+        {
+          "round": 12,
+          "durationMs": 101643,
+          "timestamp": 1796098850610
+        },
+        {
+          "round": 13,
+          "durationMs": 113043,
+          "timestamp": 1796098963653
+        },
+        {
+          "round": 14,
+          "durationMs": 71214,
+          "timestamp": 1796099034867
+        }
+      ],
+      "exercises": [
+        {
+          "name": "подтягивания",
+          "repsPerRound": 2,
+          "totalReps": 28
+        },
+        {
+          "name": "отжимания",
+          "repsPerRound": 4,
+          "totalReps": 56
+        },
+        {
+          "name": "приседания",
+          "repsPerRound": 4,
+          "totalReps": 56
+        }
+      ]
+    },
+    {
+      "id": "wod_1796012127791",
+      "date": "2026-11-30T04:15:27.791Z",
+      "workoutName": "Almost Cindy",
+      "presetMinutes": 20,
+      "totalDurationMs": 1202996,
+      "completedRounds": 14,
+      "partialRepsTotal": 0,
+      "totalRepsSum": 140,
+      "avgSplitMs": 85207.14285714286,
+      "bestSplitMs": 37675,
+      "lastSplitMs": 65147,
+      "splits": [
+        {
+          "round": 1,
+          "durationMs": 37675,
+          "timestamp": 1796010962461
+        },
+        {
+          "round": 2,
+          "durationMs": 59425,
+          "timestamp": 1796011021886
+        },
+        {
+          "round": 3,
+          "durationMs": 55322,
+          "timestamp": 1796011077208
+        },
+        {
+          "round": 4,
+          "durationMs": 85831,
+          "timestamp": 1796011163039
+        },
+        {
+          "round": 5,
+          "durationMs": 79917,
+          "timestamp": 1796011242956
+        },
+        {
+          "round": 6,
+          "durationMs": 114606,
+          "timestamp": 1796011357562
+        },
+        {
+          "round": 7,
+          "durationMs": 95290,
+          "timestamp": 1796011452852
+        },
+        {
+          "round": 8,
+          "durationMs": 94894,
+          "timestamp": 1796011547746
+        },
+        {
+          "round": 9,
+          "durationMs": 105893,
+          "timestamp": 1796011653639
+        },
+        {
+          "round": 10,
+          "durationMs": 111801,
+          "timestamp": 1796011765440
+        },
+        {
+          "round": 11,
+          "durationMs": 89309,
+          "timestamp": 1796011854749
+        },
+        {
+          "round": 12,
+          "durationMs": 89971,
+          "timestamp": 1796011944720
+        },
+        {
+          "round": 13,
+          "durationMs": 107819,
+          "timestamp": 1796012052539
+        },
+        {
+          "round": 14,
+          "durationMs": 65147,
+          "timestamp": 1796012117686
+        }
+      ],
+      "exercises": [
+        {
+          "name": "подтягивания",
+          "repsPerRound": 2,
+          "totalReps": 28
+        },
+        {
+          "name": "отжимания",
+          "repsPerRound": 4,
+          "totalReps": 56
+        },
+        {
+          "name": "приседания",
+          "repsPerRound": 4,
+          "totalReps": 56
+        }
+      ]
+    }
+  ],
+  "customPresets": [
+    {
+      "id": "custom_1797387198210",
+      "name": "Almost Cindy",
+      "durationMinutes": 20,
+      "exercises": [
+        {
+          "id": "ex_1",
+          "name": "подтягивания",
+          "reps": 2
+        },
+        {
+          "id": "ex_2",
+          "name": "отжимания",
+          "reps": 4
+        },
+        {
+          "id": "ex_3",
+          "name": "приседания",
+          "reps": 4
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "workoutName": "Almost Cindy",
+    "durationMinutes": 20,
+    "exercises": [
+      {
+        "id": "ex_1",
+        "name": "подтягивания",
+        "reps": 2
+      },
+      {
+        "id": "ex_2",
+        "name": "отжимания",
+        "reps": 4
+      },
+      {
+        "id": "ex_3",
+        "name": "приседания",
+        "reps": 4
+      }
+    ],
+    "theme": "light",
+    "soundEnabled": true,
+    "voiceEnabled": true,
+    "voicePrefs": {
+      "roundSummary": true,
+      "roundIntervals": true,
+      "delayWarnings": true,
+      "motivation": true,
+      "countdown": true,
+      "rate": 1.25
+    }
+  }
+}

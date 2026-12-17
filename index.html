@@ -2827,47 +2827,133 @@
     }
   }
 
-  // LOCAL STORAGE
-  function loadSettings() {
+  // DURABLE STORAGE (localStorage + IndexedDB mirror + navigator.storage.persist)
+  const IDB_NAME = 'amrap_durable_db';
+  const IDB_STORE = 'kv';
+  const IDB_SNAPSHOT_KEY = 'snapshot_v1';
+
+  function openDurableDB() {
+    return new Promise((resolve, reject) => {
+      if (!('indexedDB' in window)) return reject(new Error('No IDB'));
+      const req = indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(IDB_STORE)) {
+          db.createObjectStore(IDB_STORE);
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function saveDurableSnapshot() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY_SETTINGS);
-      if (raw) {
-        const saved = JSON.parse(raw);
-        if (saved.workoutName) state.workoutName = saved.workoutName;
-        if (saved.durationMinutes) state.durationMinutes = saved.durationMinutes;
-        if (Array.isArray(saved.exercises) && saved.exercises.length > 0) state.exercises = saved.exercises;
-      }
-      const savedPresets = localStorage.getItem(STORAGE_KEY_PRESETS);
-      if (savedPresets) state.customPresets = JSON.parse(savedPresets);
-
-      const savedTheme = localStorage.getItem(STORAGE_KEY_THEME);
-      if (savedTheme) state.theme = savedTheme;
-
-      const savedSound = localStorage.getItem(STORAGE_KEY_SOUND);
-      if (savedSound !== null) state.soundEnabled = savedSound === 'true';
-
-      const savedVoice = localStorage.getItem(STORAGE_KEY_VOICE);
-      if (savedVoice !== null) state.voiceEnabled = savedVoice === 'true';
-
-      const savedVoicePrefs = localStorage.getItem(STORAGE_KEY_VOICE_PREFS);
-      if (savedVoicePrefs) {
-        const parsed = JSON.parse(savedVoicePrefs);
-        state.voicePrefs = { ...DEFAULT_VOICE_PREFS, ...parsed };
-      }
-
-      const savedAutoBackup = localStorage.getItem(STORAGE_KEY_AUTO_BACKUP);
-      if (savedAutoBackup !== null) state.autoBackupEnabled = savedAutoBackup === 'true';
-
-      const savedLastBackup = localStorage.getItem(STORAGE_KEY_LAST_BACKUP);
-      if (savedLastBackup) state.lastBackupAt = savedLastBackup;
+      const db = await openDurableDB();
+      const payload = buildBackupPayload();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).put(payload, IDB_SNAPSHOT_KEY);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
     } catch (e) {}
+  }
+
+  async function readDurableSnapshot() {
+    try {
+      const db = await openDurableDB();
+      return await new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, 'readonly');
+        const req = tx.objectStore(IDB_STORE).get(IDB_SNAPSHOT_KEY);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error);
+      });
+    } catch (e) {
+      return null;
+    }
+  }
+
+  async function initDurableStorage() {
+    try {
+      if (navigator.storage && navigator.storage.persist) {
+        await navigator.storage.persist();
+      }
+    } catch (e) {}
+
+    const snapshot = await readDurableSnapshot();
+    const localHistory = getHistory();
+    const hasLocalSettings = !!readLocalStr(STORAGE_KEY_SETTINGS);
+
+    if (snapshot && typeof snapshot === 'object') {
+      const snapHistory = Array.isArray(snapshot.history) ? snapshot.history : [];
+      const snapPresets = Array.isArray(snapshot.customPresets) ? snapshot.customPresets : [];
+      const localLooksWiped =
+        (localHistory.length === 0 && snapHistory.length > 0) ||
+        (!hasLocalSettings && (snapHistory.length > 0 || snapPresets.length > 0));
+
+      if (localLooksWiped) {
+        importBackupPayload(snapshot, { silent: true, restoreAllSettings: true });
+        showToast('Сохранения восстановлены из резервного хранилища');
+        return;
+      }
+    }
+
+    // Keep IndexedDB mirror fresh with current localStorage data
+    if (localHistory.length > 0 || state.customPresets.length > 0 || hasLocalSettings) {
+      saveDurableSnapshot();
+    }
+  }
+
+  function readLocalStr(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+
+  function readLocalJson(key) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) { return null; }
+  }
+
+  function loadSettings() {
+    const saved = readLocalJson(STORAGE_KEY_SETTINGS);
+    if (saved && typeof saved === 'object') {
+      if (saved.workoutName) state.workoutName = saved.workoutName;
+      if (saved.durationMinutes) state.durationMinutes = saved.durationMinutes;
+      if (Array.isArray(saved.exercises) && saved.exercises.length > 0) state.exercises = saved.exercises;
+    }
+
+    const savedPresets = readLocalJson(STORAGE_KEY_PRESETS);
+    if (Array.isArray(savedPresets)) state.customPresets = savedPresets;
+
+    const savedTheme = readLocalStr(STORAGE_KEY_THEME);
+    if (savedTheme) state.theme = savedTheme;
+
+    const savedSound = readLocalStr(STORAGE_KEY_SOUND);
+    if (savedSound !== null) state.soundEnabled = savedSound === 'true';
+
+    const savedVoice = readLocalStr(STORAGE_KEY_VOICE);
+    if (savedVoice !== null) state.voiceEnabled = savedVoice === 'true';
+
+    const savedVoicePrefs = readLocalJson(STORAGE_KEY_VOICE_PREFS);
+    if (savedVoicePrefs && typeof savedVoicePrefs === 'object') {
+      state.voicePrefs = { ...DEFAULT_VOICE_PREFS, ...savedVoicePrefs };
+    }
+
+    const savedAutoBackup = readLocalStr(STORAGE_KEY_AUTO_BACKUP);
+    if (savedAutoBackup !== null) state.autoBackupEnabled = savedAutoBackup === 'true';
+
+    const savedLastBackup = readLocalStr(STORAGE_KEY_LAST_BACKUP);
+    if (savedLastBackup) state.lastBackupAt = savedLastBackup;
+
     applyTheme();
     updateTogglesUI();
     syncVoiceSettingsModalUI();
     syncBackupUI();
   }
 
-  function saveSettings() {
+  function saveSettings(skipMirror = false) {
     try {
       localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify({
         workoutName: state.workoutName,
@@ -2882,6 +2968,7 @@
       localStorage.setItem(STORAGE_KEY_AUTO_BACKUP, state.autoBackupEnabled.toString());
       if (state.lastBackupAt) localStorage.setItem(STORAGE_KEY_LAST_BACKUP, state.lastBackupAt);
     } catch (e) {}
+    if (!skipMirror) saveDurableSnapshot();
   }
 
   function applyTheme() {
@@ -2979,7 +3066,8 @@
     }
   }
 
-  function importBackupPayload(rawData) {
+  function importBackupPayload(rawData, options = {}) {
+    const silent = !!options.silent;
     let incomingHistory = [];
     let incomingPresets = [];
     let incomingSettings = null;
@@ -2996,6 +3084,7 @@
 
     // Merge history with deduplication
     const currentHistory = getHistory();
+    const hadEmptyHistory = currentHistory.length === 0;
     const seenHistory = new Set(currentHistory.map(h => h.id || `${h.date}|${h.workoutName}|${h.completedRounds}`));
     let addedHistoryCount = 0;
 
@@ -3030,22 +3119,40 @@
       }
     });
 
-    if (incomingSettings && incomingSettings.voicePrefs && typeof incomingSettings.voicePrefs === 'object') {
-      state.voicePrefs = { ...DEFAULT_VOICE_PREFS, ...incomingSettings.voicePrefs };
+    // Restore full settings (theme, voice, sound, active workout) on recovery or explicit import
+    if (incomingSettings) {
+      if (incomingSettings.voicePrefs && typeof incomingSettings.voicePrefs === 'object') {
+        state.voicePrefs = { ...DEFAULT_VOICE_PREFS, ...incomingSettings.voicePrefs };
+      }
+      if (incomingSettings.theme) state.theme = incomingSettings.theme;
+      if (typeof incomingSettings.soundEnabled === 'boolean') state.soundEnabled = incomingSettings.soundEnabled;
+      if (typeof incomingSettings.voiceEnabled === 'boolean') state.voiceEnabled = incomingSettings.voiceEnabled;
+      if (options.restoreAllSettings || hadEmptyHistory) {
+        if (incomingSettings.workoutName) state.workoutName = incomingSettings.workoutName;
+        if (incomingSettings.durationMinutes) state.durationMinutes = incomingSettings.durationMinutes;
+        if (Array.isArray(incomingSettings.exercises) && incomingSettings.exercises.length > 0) {
+          state.exercises = JSON.parse(JSON.stringify(incomingSettings.exercises));
+        }
+      }
     }
 
+    applyTheme();
+    updateTogglesUI();
     saveSettings();
     syncVoiceSettingsModalUI();
+    syncBackupUI();
     updateSetupUI();
     renderHistoryModalContent();
 
-    if (addedHistoryCount > 0 || addedPresetsCount > 0) {
-      const parts = [];
-      if (addedHistoryCount > 0) parts.push(`+${addedHistoryCount} трен.`);
-      if (addedPresetsCount > 0) parts.push(`+${addedPresetsCount} WOD`);
-      showToast(`Импортировано: ${parts.join(', ')}`);
-    } else {
-      showToast('Новых записей в файле не найдено');
+    if (!silent) {
+      if (addedHistoryCount > 0 || addedPresetsCount > 0) {
+        const parts = [];
+        if (addedHistoryCount > 0) parts.push(`+${addedHistoryCount} трен.`);
+        if (addedPresetsCount > 0) parts.push(`+${addedPresetsCount} WOD`);
+        showToast(`Импортировано: ${parts.join(', ')}`);
+      } else {
+        showToast('Настройки обновлены, новых тренировок нет');
+      }
     }
   }
 
@@ -3053,6 +3160,7 @@
     const history = getHistory();
     history.unshift(record);
     try { localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(history)); } catch (e) {}
+    saveDurableSnapshot();
     updateOverviewStats();
     if (state.autoBackupEnabled && record.completedRounds > 0) {
       exportBackupFile(true);
@@ -4741,6 +4849,7 @@
     let history = getHistory();
     history = history.filter((item, idx) => (item.id || ('wod_' + idx)) !== id);
     localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(history));
+    saveDurableSnapshot();
     renderHistoryModalContent();
     updateOverviewStats();
     showToast('Тренировка удалена');
@@ -4759,6 +4868,7 @@
 
   btnConfirmClearHistory.addEventListener('click', () => {
     localStorage.removeItem(STORAGE_KEY_HISTORY);
+    saveDurableSnapshot();
     modalConfirmClearHistory.classList.remove('active');
     renderHistoryModalContent();
     updateOverviewStats();
@@ -5008,6 +5118,7 @@
   // INITIALIZE APP
   loadSettings();
   updateSetupUI();
+  initDurableStorage();
   restoreInterruptedWorkout();
   setupOfflineUpdates();
 
