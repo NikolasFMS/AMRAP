@@ -2934,8 +2934,42 @@
       <!-- 1. Google Cloud Sync -->
       <div class="settings-group">
         <div class="settings-group-label">Облачная синхронизация</div>
-        <div class="settings-panel" id="settings-cloud-box">
-          <!-- Rendered dynamically by renderCloudUI() -->
+        <div class="settings-panel">
+          <label class="voice-setting-row">
+            <div class="voice-setting-info">
+              <span class="voice-setting-title">Синхронизировать с облаком</span>
+              <span class="voice-setting-desc" id="cloud-sync-desc">Автоматически сохранять историю и WOD в Google</span>
+            </div>
+            <span class="switch-toggle">
+              <input type="checkbox" id="toggle-cloud-sync" checked />
+              <span class="switch-slider"></span>
+            </span>
+          </label>
+          <div id="settings-cloud-box" style="display:flex; flex-direction:column; gap:10px; padding-top:8px; border-top:1px solid var(--border-color);">
+            <!-- Rendered dynamically by renderCloudUI() -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Local File Backup & Restore -->
+      <div class="settings-group">
+        <div class="settings-group-label">Сохранение на устройство</div>
+        <div class="settings-panel">
+          <label class="voice-setting-row">
+            <div class="voice-setting-info">
+              <span class="voice-setting-title">Сохранять отдельным файлом</span>
+              <span class="voice-setting-desc" id="backup-status-text">Автоматически скачивать JSON-файл после тренировки</span>
+            </div>
+            <span class="switch-toggle">
+              <input type="checkbox" id="toggle-auto-backup" checked />
+              <span class="switch-slider"></span>
+            </span>
+          </label>
+          <div class="history-backup-actions">
+            <button type="button" class="btn-backup-action" id="btn-export-backup">⬇️ Экспорт JSON</button>
+            <button type="button" class="btn-backup-action" id="btn-import-backup">⬆️ Импорт JSON</button>
+          </div>
+          <input type="file" id="input-import-backup" accept="application/json,.json" style="display:none;" />
         </div>
       </div>
 
@@ -3069,28 +3103,6 @@
               <span class="theme-swatch-sub">Светлая спорт</span>
             </span>
           </button>
-        </div>
-      </div>
-
-      <!-- 4. Local JSON Backup & Restore -->
-      <div class="settings-group">
-        <div class="settings-group-label">Резервная копия JSON</div>
-        <div class="settings-panel">
-          <label class="voice-setting-row">
-            <div class="voice-setting-info">
-              <span class="voice-setting-title">Авто-экспорт после тренировки</span>
-              <span class="voice-setting-desc" id="backup-status-text">Сохраняет JSON-файл истории и WOD</span>
-            </div>
-            <span class="switch-toggle">
-              <input type="checkbox" id="toggle-auto-backup" checked />
-              <span class="switch-slider"></span>
-            </span>
-          </label>
-          <div class="history-backup-actions">
-            <button type="button" class="btn-backup-action" id="btn-export-backup">⬇️ Экспорт JSON</button>
-            <button type="button" class="btn-backup-action" id="btn-import-backup">⬆️ Импорт JSON</button>
-          </div>
-          <input type="file" id="input-import-backup" accept="application/json,.json" style="display:none;" />
         </div>
       </div>
 
@@ -3278,6 +3290,7 @@
   const STORAGE_KEY_VOICE_PREFS = 'amrap_voice_prefs_v1';
   const STORAGE_KEY_PRESETS = 'amrap_custom_presets_v2';
   const STORAGE_KEY_AUTO_BACKUP = 'amrap_auto_backup_v1';
+  const STORAGE_KEY_CLOUD_SYNC = 'amrap_cloud_sync_v1';
   const STORAGE_KEY_LAST_BACKUP = 'amrap_last_backup_at_v1';
   const STORAGE_KEY_PACE_MODE = 'amrap_pace_mode_v1';
   const STORAGE_KEY_TARGET_ROUNDS = 'amrap_target_rounds_v1';
@@ -3353,6 +3366,7 @@
     voiceEnabled: true,
     voicePrefs: { ...DEFAULT_VOICE_PREFS },
     autoBackupEnabled: true,
+    cloudSyncEnabled: true,
     lastBackupAt: '',
     paceMode: 'record', // 'record' | 'target' | 'session'
     targetRounds: 0,
@@ -3399,6 +3413,10 @@
       return record.completedRounds * (plannedMs / record.totalDurationMs);
     }
     return null;
+  }
+
+  function isCloudSyncActive() {
+    return !!(state.cloudSyncEnabled && window.AMRAPCloud && cloudStateCache && cloudStateCache.user);
   }
 
   function getCurrentSettingsForCloud() {
@@ -3948,6 +3966,9 @@
     const savedAutoBackup = readLocalStr(STORAGE_KEY_AUTO_BACKUP);
     if (savedAutoBackup !== null) state.autoBackupEnabled = savedAutoBackup === 'true';
 
+    const savedCloudSync = readLocalStr(STORAGE_KEY_CLOUD_SYNC);
+    if (savedCloudSync !== null) state.cloudSyncEnabled = savedCloudSync === 'true';
+
     const savedLastBackup = readLocalStr(STORAGE_KEY_LAST_BACKUP);
     if (savedLastBackup) state.lastBackupAt = savedLastBackup;
 
@@ -3983,12 +4004,13 @@
       localStorage.setItem(STORAGE_KEY_VOICE, state.voiceEnabled.toString());
       localStorage.setItem(STORAGE_KEY_VOICE_PREFS, JSON.stringify(state.voicePrefs));
       localStorage.setItem(STORAGE_KEY_AUTO_BACKUP, state.autoBackupEnabled.toString());
+      localStorage.setItem(STORAGE_KEY_CLOUD_SYNC, state.cloudSyncEnabled.toString());
       localStorage.setItem(STORAGE_KEY_PACE_MODE, state.paceMode);
       localStorage.setItem(STORAGE_KEY_TARGET_ROUNDS, String(state.targetRounds || 0));
       if (state.lastBackupAt) localStorage.setItem(STORAGE_KEY_LAST_BACKUP, state.lastBackupAt);
     } catch (e) {}
     if (!skipMirror) saveDurableSnapshot();
-    if (!skipCloud && window.AMRAPCloud) {
+    if (!skipCloud && isCloudSyncActive()) {
       window.AMRAPCloud.scheduleSettingsSync(getCurrentSettingsForCloud());
     }
   }
@@ -4040,9 +4062,13 @@
     if (!toggleAutoBackup) return;
     toggleAutoBackup.checked = !!state.autoBackupEnabled;
     if (backupStatusText) {
-      backupStatusText.textContent = state.lastBackupAt
-        ? `Последняя копия: ${formatDateRussian(state.lastBackupAt)}`
-        : 'Сохраняет JSON-файл истории и WOD';
+      if (!state.autoBackupEnabled) {
+        backupStatusText.textContent = 'Выключено — данные сохраняются только в приложении';
+      } else {
+        backupStatusText.textContent = state.lastBackupAt
+          ? `Включено · Последний файл: ${formatDateRussian(state.lastBackupAt)}`
+          : 'Автоматически скачивать JSON-файл после тренировки';
+      }
     }
   }
 
@@ -4194,7 +4220,7 @@
     updateSetupUI();
     renderHistoryModalContent();
 
-    if (!options.fromCloud && window.AMRAPCloud && cloudStateCache.user && (addedHistoryCount > 0 || addedPresetsCount > 0)) {
+    if (!options.fromCloud && isCloudSyncActive() && (addedHistoryCount > 0 || addedPresetsCount > 0)) {
       triggerCloudSync(true);
     }
 
@@ -4216,7 +4242,7 @@
     try { localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(history)); } catch (e) {}
     saveDurableSnapshot();
     updateOverviewStats();
-    if (window.AMRAPCloud && cloudStateCache.user) {
+    if (isCloudSyncActive()) {
       window.AMRAPCloud.saveWorkoutToCloud(record, getCurrentSettingsForCloud()).catch(() => {});
     }
     if (state.autoBackupEnabled && record.completedRounds > 0) {
@@ -4358,6 +4384,8 @@
 
   const modalSettings = document.getElementById('modal-settings');
   const btnCloseSettings = document.getElementById('btn-close-settings');
+  const toggleCloudSync = document.getElementById('toggle-cloud-sync');
+  const cloudSyncDesc = document.getElementById('cloud-sync-desc');
   const settingsCloudBox = document.getElementById('settings-cloud-box');
   const settingsThemeGrid = document.getElementById('settings-theme-grid');
   const toggleSoundMaster = document.getElementById('toggle-sound-master');
@@ -4585,7 +4613,7 @@
     state.customPresets.push(newPreset);
     state.workoutName = name;
     saveSettings();
-    if (window.AMRAPCloud && cloudStateCache.user) {
+    if (isCloudSyncActive()) {
       window.AMRAPCloud.savePresetToCloud(newPreset, getCurrentSettingsForCloud()).catch(() => {});
     }
     updateSetupUI();
@@ -4619,7 +4647,7 @@
     }
     const updatedPreset = state.customPresets[idx];
     saveSettings();
-    if (window.AMRAPCloud && cloudStateCache.user) {
+    if (isCloudSyncActive()) {
       window.AMRAPCloud.savePresetToCloud(updatedPreset, getCurrentSettingsForCloud()).catch(() => {});
     }
     updateSetupUI();
@@ -4633,7 +4661,7 @@
     const target = state.customPresets.find(p => p.id === deletedId);
     state.customPresets = state.customPresets.filter(p => p.id !== deletedId);
     saveSettings();
-    if (window.AMRAPCloud && cloudStateCache.user) {
+    if (isCloudSyncActive()) {
       window.AMRAPCloud.deletePresetFromCloud(deletedId).catch(() => {});
     }
     updateSetupUI();
@@ -5818,7 +5846,7 @@
     }
     try { localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(history)); } catch (e) {}
     saveDurableSnapshot();
-    if (window.AMRAPCloud && cloudStateCache.user) {
+    if (isCloudSyncActive()) {
       window.AMRAPCloud.updateWorkoutPartialInCloud(currentFinishRecordId, partialTotal, partialBreakdown).catch(() => {});
     }
   }
@@ -6277,8 +6305,26 @@
     state.autoBackupEnabled = toggleAutoBackup.checked;
     saveSettings();
     syncBackupUI();
-    showToast(state.autoBackupEnabled ? 'Авто-экспорт после тренировки включён' : 'Авто-экспорт выключен');
+    showToast(state.autoBackupEnabled
+      ? 'Автосохранение файлом на устройство включено'
+      : 'Автосохранение файлом выключено');
   });
+
+  if (toggleCloudSync) {
+    toggleCloudSync.addEventListener('change', () => {
+      state.cloudSyncEnabled = toggleCloudSync.checked;
+      saveSettings(false, !state.cloudSyncEnabled);
+      renderCloudUI();
+      if (state.cloudSyncEnabled && cloudStateCache && cloudStateCache.user && cloudStateCache.user.emailVerified) {
+        cloudSyncedUid = cloudStateCache.user.uid;
+        triggerCloudSync(false);
+      } else {
+        showToast(state.cloudSyncEnabled
+          ? 'Синхронизация с облаком включена'
+          : 'Синхронизация с облаком выключена');
+      }
+    });
+  }
 
   btnExportBackup.addEventListener('click', () => {
     exportBackupFile(false);
@@ -6326,7 +6372,7 @@
     history = history.filter((item, idx) => (item.id || ('wod_' + idx)) !== id);
     localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(history));
     saveDurableSnapshot();
-    if (window.AMRAPCloud && cloudStateCache.user) {
+    if (isCloudSyncActive()) {
       window.AMRAPCloud.deleteWorkoutFromCloud(id).catch(() => {});
     }
     renderHistoryModalContent();
@@ -6349,7 +6395,7 @@
   btnConfirmClearHistory.addEventListener('click', () => {
     localStorage.removeItem(STORAGE_KEY_HISTORY);
     saveDurableSnapshot();
-    if (window.AMRAPCloud && cloudStateCache.user) {
+    if (isCloudSyncActive()) {
       window.AMRAPCloud.clearAllWorkoutsFromCloud().catch(() => {});
     }
     modalConfirmClearHistory.classList.remove('active');
@@ -6729,20 +6775,32 @@
   }
 
   function renderCloudUI() {
+    const enabled = !!state.cloudSyncEnabled;
     const signedIn = !!(cloudStateCache && cloudStateCache.user);
+    if (toggleCloudSync) {
+      toggleCloudSync.checked = enabled;
+    }
+    if (cloudSyncDesc) {
+      cloudSyncDesc.textContent = enabled
+        ? 'Автоматически сохранять историю и WOD в Google'
+        : 'Выключено — данные хранятся только на этом устройстве';
+    }
     if (btnOpenSettings) {
-      btnOpenSettings.classList.toggle('cloud-signed-in', signedIn);
-      btnOpenSettings.title = signedIn
+      btnOpenSettings.classList.toggle('cloud-signed-in', enabled && signedIn);
+      btnOpenSettings.title = (enabled && signedIn)
         ? `Настройки · Облако: ${cloudStateCache.user.email || 'подключено'}`
         : 'Настройки';
     }
     if (settingsCloudBox) {
-      settingsCloudBox.innerHTML = buildCloudPanelMarkup(false);
+      settingsCloudBox.style.display = enabled ? 'flex' : 'none';
+      if (enabled) {
+        settingsCloudBox.innerHTML = buildCloudPanelMarkup(false);
+      }
     }
   }
 
   async function triggerCloudSync(silent = false) {
-    if (!window.AMRAPCloud || !cloudStateCache.user) return;
+    if (!isCloudSyncActive()) return;
     try {
       const localData = {
         history: getHistory(),
@@ -6828,7 +6886,7 @@
     window.AMRAPCloud.subscribe((cs) => {
       cloudStateCache = cs;
       renderCloudUI();
-      if (cs.authReady && cs.user && cs.user.emailVerified && cloudSyncedUid !== cs.user.uid) {
+      if (state.cloudSyncEnabled && cs.authReady && cs.user && cs.user.emailVerified && cloudSyncedUid !== cs.user.uid) {
         cloudSyncedUid = cs.user.uid;
         triggerCloudSync(true);
       } else if (!cs.user) {
