@@ -1204,6 +1204,102 @@
       justify-content: center;
     }
 
+    .history-progress-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+      flex-shrink: 0;
+    }
+
+    .history-coach-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .history-coach-pill {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 11px;
+      padding: 7px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .history-coach-pill-lbl {
+      font-size: 0.6rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .history-coach-pill-val {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.25;
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+
+    .history-anomaly-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.12);
+      color: var(--text-primary);
+      font-size: 0.77rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .history-anomaly-banner.visible {
+      display: flex;
+    }
+
+    .btn-anomaly-fix {
+      flex-shrink: 0;
+      min-height: 32px;
+      padding: 0 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(245, 158, 11, 0.6);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 0.73rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .coach-levelup-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 7px;
+      min-height: 32px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--accent-primary);
+      background: var(--accent-soft);
+      color: var(--accent-primary);
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .coach-levelup-btn:active {
+      transform: scale(0.97);
+    }
+
     .history-list-stack {
       display: flex;
       flex-direction: column;
@@ -3316,11 +3412,21 @@
     <div class="history-desktop-grid">
       <!-- Progress Chart Module -->
       <div class="history-progress-box" id="history-progress-box" style="display:none;">
-        <div class="history-progress-head">
+        <div class="history-progress-head" style="gap: 8px; flex-wrap: wrap;">
           <span class="card-title">Динамика прогресса</span>
-          <div class="history-metric-tabs" id="history-metric-tabs">
-            <button type="button" class="history-metric-tab active" data-metric="rounds">Круги</button>
-            <button type="button" class="history-metric-tab" data-metric="pace">Ср. круг</button>
+          <div class="history-progress-head-actions">
+            <button type="button" class="btn-speak-coach" id="btn-speak-history-brief" aria-pressed="false" aria-label="Озвучить сводку прогресса">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+                <path d="M19 5a9 9 0 0 1 0 14"/>
+              </svg>
+              <span>Сводка</span>
+            </button>
+            <div class="history-metric-tabs" id="history-metric-tabs">
+              <button type="button" class="history-metric-tab active" data-metric="rounds">Круги</button>
+              <button type="button" class="history-metric-tab" data-metric="pace">Ср. круг</button>
+            </div>
           </div>
         </div>
         <div class="history-filter-scroll" id="history-filter-bar"></div>
@@ -3330,10 +3436,17 @@
           <span>* досрочно</span>
           <span><span class="legend-dash-swatch"></span>прогноз темпа на полное время</span>
         </div>
+        <div class="history-coach-strip" id="history-coach-strip"></div>
       </div>
 
       <!-- History List -->
-      <div class="history-list-stack" id="history-items-container"></div>
+      <div style="display:flex; flex-direction:column; gap:9px; min-width:0;">
+        <div class="history-anomaly-banner" id="history-anomaly-banner">
+          <span id="history-anomaly-text"></span>
+          <button type="button" class="btn-anomaly-fix" id="btn-history-anomaly-fix">Исправить</button>
+        </div>
+        <div class="history-list-stack" id="history-items-container"></div>
+      </div>
     </div>
   </section>
 
@@ -4321,12 +4434,15 @@
     stage50Spoken: false,
     stage75Spoken: false,
     alerted2Min: false,
+    alerted3MinMath: false,
     recordTiedSpoken: false,
     recordBeatenSpoken: false,
     hotStartWarned: false,
     projectionSpoken: false,
     overallProgressSpoken: false,
     allTimeStats: null,
+    historicalDipZones: [],
+    dipWarnedRounds: {},
     lastCoachRound: 0,
     lastCoachCategory: '',
     roundLockUntil: 0,
@@ -4398,20 +4514,38 @@
   }
 
   let lastFinishCoachSpeech = '';
+  let lastHistoryBriefSpeech = '';
+  let pendingLevelUpExercises = null;
+  let pendingAnomalyHistoryId = null;
   let coachSpeechPlaying = false;
+  let activeCoachSpeechTarget = null; // 'finish' | 'history' | null
   let activeSpeechToken = 0;
+  const lastPickedPhrases = {};
 
-  function updateSpeakCoachBtnUI(playing) {
-    coachSpeechPlaying = !!playing;
-    if (!btnSpeakFinishCoach) return;
-    btnSpeakFinishCoach.classList.toggle('playing', coachSpeechPlaying);
-    btnSpeakFinishCoach.setAttribute('aria-pressed', coachSpeechPlaying ? 'true' : 'false');
-    btnSpeakFinishCoach.setAttribute('aria-label', coachSpeechPlaying ? 'Остановить озвучку разбора' : 'Озвучить разбор тренера');
-    if (coachSpeechPlaying) {
-      btnSpeakFinishCoach.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg><span>Стоп</span>`;
+  function setSpeakerBtnVisual(btn, playing, idleLabel, ariaIdle, ariaStop) {
+    if (!btn) return;
+    btn.classList.toggle('playing', !!playing);
+    btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    btn.setAttribute('aria-label', playing ? ariaStop : ariaIdle);
+    if (playing) {
+      btn.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg><span>Стоп</span>`;
     } else {
-      btnSpeakFinishCoach.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></svg><span>Озвучить</span>`;
+      btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></svg><span>${idleLabel}</span>`;
     }
+  }
+
+  function updateSpeakCoachBtnUI(playing, target = 'finish') {
+    if (!playing) {
+      coachSpeechPlaying = false;
+      activeCoachSpeechTarget = null;
+      setSpeakerBtnVisual(btnSpeakFinishCoach, false, 'Озвучить', 'Озвучить разбор тренера', 'Остановить озвучку разбора');
+      setSpeakerBtnVisual(btnSpeakHistoryBrief, false, 'Сводка', 'Озвучить сводку прогресса', 'Остановить озвучку сводки');
+      return;
+    }
+    coachSpeechPlaying = true;
+    activeCoachSpeechTarget = target;
+    setSpeakerBtnVisual(btnSpeakFinishCoach, target === 'finish', 'Озвучить', 'Озвучить разбор тренера', 'Остановить озвучку разбора');
+    setSpeakerBtnVisual(btnSpeakHistoryBrief, target === 'history', 'Сводка', 'Озвучить сводку прогресса', 'Остановить озвучку сводки');
   }
 
   function stopSpeech() {
@@ -4428,6 +4562,7 @@
     try {
       const token = ++activeSpeechToken;
       const isCoach = !!(options && options.isCoach);
+      const coachTarget = (options && options.coachTarget) || 'finish';
       workout.lastVoiceSpeakAt = Date.now();
       window.speechSynthesis.cancel();
       if (!isCoach && coachSpeechPlaying) {
@@ -4444,7 +4579,7 @@
       };
       utterance.onend = handleDone;
       utterance.onerror = handleDone;
-      if (isCoach) updateSpeakCoachBtnUI(true);
+      if (isCoach) updateSpeakCoachBtnUI(true, coachTarget);
       window.speechSynthesis.speak(utterance);
       return true;
     } catch (e) {
@@ -4460,7 +4595,20 @@
   }
 
   function pickRandom(items) {
+    if (!Array.isArray(items) || items.length === 0) return '';
     return items[Math.floor(Math.random() * items.length)];
+  }
+
+  function pickFresh(key, items) {
+    if (!Array.isArray(items) || items.length === 0) return '';
+    if (items.length === 1) return items[0];
+    const prevIdx = lastPickedPhrases[key];
+    let idx = Math.floor(Math.random() * items.length);
+    if (idx === prevIdx) {
+      idx = (idx + 1 + Math.floor(Math.random() * (items.length - 1))) % items.length;
+    }
+    lastPickedPhrases[key] = idx;
+    return items[idx];
   }
 
   const VOICE_MOTIVATION = {
@@ -4579,6 +4727,124 @@
     return `${verb} ${formatSpeechDuration(s)}`;
   }
 
+  function computeHistoricalDipZones(historyList, workoutName, durationMinutes, formulaKey) {
+    const valid = (Array.isArray(historyList) ? historyList : []).filter(item =>
+      item &&
+      Array.isArray(item.splits) &&
+      item.splits.length >= 6 &&
+      (!durationMinutes || item.presetMinutes === durationMinutes) &&
+      (!workoutName || (item.workoutName || '').trim().toLowerCase() === workoutName.trim().toLowerCase()) &&
+      (!formulaKey || getRecordFormulaKey(item) === formulaKey)
+    );
+    if (valid.length < 2) return [];
+
+    const dipCounts = new Map();
+    valid.forEach(item => {
+      const paced = item.splits.slice(1).map(s => Number(s && s.durationMs) || 0).filter(d => d > 0);
+      if (paced.length < 4) return;
+      const sorted = paced.slice().sort((a, b) => a - b);
+      const mid = Math.floor(sorted.length / 2);
+      const medianMs = sorted.length % 2 === 0 ? (sorted[mid - 1] + sorted[mid]) / 2 : sorted[mid];
+      for (let i = 2; i < item.splits.length; i++) {
+        const cur = item.splits[i];
+        const prev = item.splits[i - 1];
+        const dur = Number(cur && cur.durationMs) || 0;
+        const prevDur = Number(prev && prev.durationMs) || 0;
+        const rNum = Number(cur && cur.round) || (i + 1);
+        if (rNum < 4 || dur <= 0) continue;
+        const isDip = (dur >= medianMs * 1.12 && dur - medianMs >= 6000) || (prevDur > 0 && dur - prevDur >= 10000);
+        if (isDip) {
+          dipCounts.set(rNum, (dipCounts.get(rNum) || 0) + 1);
+        }
+      }
+    });
+
+    const minHits = valid.length >= 4 ? 2 : 1;
+    const ranked = Array.from(dipCounts.entries())
+      .filter(([, count]) => count >= minHits)
+      .sort((a, b) => b[1] - a[1] || a[0] - b[0]);
+
+    const picked = [];
+    for (const [roundNum] of ranked) {
+      if (picked.every(existing => Math.abs(existing - roundNum) >= 2)) {
+        picked.push(roundNum);
+      }
+      if (picked.length >= 3) break;
+    }
+    return picked.sort((a, b) => a - b);
+  }
+
+  function findWorkoutFormulaAnomalies(historyList) {
+    const anomalies = [];
+    (Array.isArray(historyList) ? historyList : []).forEach((item, idx) => {
+      if (!item || !Array.isArray(item.exercises) || item.exercises.length === 0) return;
+      const rounds = Math.max(0, Math.round(Number(item.completedRounds) || 0));
+      const partialMap = new Map();
+      if (Array.isArray(item.partialBreakdown)) {
+        item.partialBreakdown.forEach(p => {
+          if (p && p.name) partialMap.set(String(p.name).trim().toLowerCase(), Math.max(0, Math.round(Number(p.reps) || 0)));
+        });
+      }
+      const diffs = [];
+      item.exercises.forEach(ex => {
+        const name = String((ex && ex.name) || 'упражнение').trim();
+        const rpr = Math.max(0, Math.round(Number(ex && (ex.repsPerRound ?? ex.reps)) || 0));
+        if (rpr <= 0) return;
+        const part = partialMap.get(name.toLowerCase()) || 0;
+        const expected = (rpr * rounds) + part;
+        const actual = Math.max(0, Math.round(Number(ex && ex.totalReps) || 0));
+        if (actual !== expected) {
+          diffs.push(`${name}: ${actual} вместо ${expected}`);
+        }
+      });
+      if (diffs.length > 0) {
+        anomalies.push({
+          id: item.id || ('wod_' + idx),
+          date: item.date || '',
+          workoutName: item.workoutName || 'AMRAP',
+          diffs
+        });
+      }
+    });
+    return anomalies;
+  }
+
+  function computeLevelUpSuggestion(exercises, completedRounds, halfDiffSecs, stdSecs, avgSplitMs, isNewRecord) {
+    if (!Array.isArray(exercises) || exercises.length === 0) return null;
+    const readyByVolume = completedRounds >= 20;
+    const readyByControl = completedRounds >= 18 && halfDiffSecs <= 2 && stdSecs <= 10;
+    const readyByPace = isNewRecord && completedRounds >= 16 && avgSplitMs > 0 && avgSplitMs <= 65000 && halfDiffSecs <= 2;
+    if (!readyByVolume && !readyByControl && !readyByPace) return null;
+
+    const currentFormula = getFormulaKey(exercises);
+    const nextExercises = exercises.map(ex => ({
+      id: ex.id || ('ex_' + Math.random().toString(36).slice(2, 7)),
+      name: String((ex && ex.name) || 'упражнение').trim(),
+      reps: Math.max(1, Math.round(Number(ex && (ex.reps ?? ex.repsPerRound)) || 1))
+    }));
+
+    // Increment the lowest-rep movement (e.g. 2/4/4 -> 3/4/4); if tied, bump the first movement
+    let minIdx = 0;
+    for (let i = 1; i < nextExercises.length; i++) {
+      if (nextExercises[i].reps < nextExercises[minIdx].reps) minIdx = i;
+    }
+    nextExercises[minIdx].reps += 1;
+    const nextFormula = getFormulaKey(nextExercises);
+    const altNote = (completedRounds >= 20 && halfDiffSecs <= 1 && nextExercises.length >= 3)
+      ? (() => {
+          const alt = nextExercises.map((e, i) => (i === 1 || i === 2) ? e.reps + 1 : e.reps).join('/');
+          return alt !== nextFormula ? ` (или смелый шаг ${alt})` : '';
+        })()
+      : '';
+    return {
+      currentFormula,
+      nextFormula,
+      bumpedName: nextExercises[minIdx].name,
+      nextExercises,
+      altNote
+    };
+  }
+
   function computeAllTimeProgressStats(historyList, workoutName, durationMinutes, formulaKey) {
     const validAll = (Array.isArray(historyList) ? historyList : []).filter(item => item && item.completedRounds > 0);
     if (validAll.length === 0) return null;
@@ -4595,10 +4861,46 @@
     const group = sameWodFormula.length >= 2 ? sameWodFormula : (sameWod.length >= 2 ? sameWod : validAll);
     const ordered = group.slice().sort((a, b) => new Date(a.date || 0).getTime() - new Date(b.date || 0).getTime());
     const first = ordered[0];
+    const latest = ordered[ordered.length - 1];
     const bestRounds = group.reduce((max, item) => Math.max(max, item.completedRounds || 0), 0);
     const avgVals = group.map(item => Number(item.avgSplitMs) || 0).filter(ms => ms > 0);
     const bestAvgMs = avgVals.length > 0 ? Math.min(...avgVals) : 0;
     const totalRoundsAll = validAll.reduce((sum, item) => sum + (Number(item.completedRounds) || 0), 0);
+
+    // Weekly window (last 7 days vs previous 7 days)
+    const nowMs = Date.now();
+    const weekMs = 7 * 24 * 60 * 60 * 1000;
+    let weekWorkouts = 0;
+    let weekRounds = 0;
+    let prevWeekWorkouts = 0;
+    let prevWeekRounds = 0;
+    validAll.forEach(item => {
+      const ts = new Date(item.date || 0).getTime();
+      if (!Number.isFinite(ts) || ts <= 0) return;
+      const age = nowMs - ts;
+      if (age >= -86400000 && age <= weekMs) {
+        weekWorkouts += 1;
+        weekRounds += Number(item.completedRounds) || 0;
+      } else if (age > weekMs && age <= weekMs * 2) {
+        prevWeekWorkouts += 1;
+        prevWeekRounds += Number(item.completedRounds) || 0;
+      }
+    });
+
+    // Sustainable R2+ pace & consistency of latest session in group
+    let latestR2AvgMs = 0;
+    let latestStdSecs = 0;
+    if (latest && Array.isArray(latest.splits) && latest.splits.length >= 4) {
+      const paced = latest.splits.slice(1).map(s => Number(s.durationMs) || 0).filter(d => d > 0);
+      if (paced.length >= 3) {
+        latestR2AvgMs = paced.reduce((a, b) => a + b, 0) / paced.length;
+        const variance = paced.reduce((acc, d) => acc + Math.pow((d - latestR2AvgMs) / 1000, 2), 0) / paced.length;
+        latestStdSecs = Math.round(Math.sqrt(variance));
+      }
+    }
+
+    const dipZones = computeHistoricalDipZones(validAll, workoutName, durationMinutes, formulaKey);
+
     return {
       totalWorkouts: validAll.length,
       groupWorkouts: group.length,
@@ -4608,8 +4910,24 @@
       bestRounds,
       bestAvgMs,
       firstDate: first.date || '',
-      isSameWod: group !== validAll
+      isSameWod: group !== validAll,
+      weekWorkouts,
+      weekRounds,
+      prevWeekWorkouts,
+      prevWeekRounds,
+      latestR2AvgMs,
+      latestStdSecs,
+      dipZones
     };
+  }
+
+  function buildAdaptiveRestCue(splitDurationMs, refAvgMs) {
+    const firstEx = Array.isArray(state.exercises) && state.exercises[0] && state.exercises[0].name
+      ? state.exercises[0].name
+      : 'первое упражнение';
+    const overSec = refAvgMs > 0 ? Math.max(0, Math.round((splitDurationMs - refAvgMs) / 1000)) : 8;
+    const restSec = Math.max(6, Math.min(10, 6 + Math.floor(overSec / 6)));
+    return `Возьми ${restSec} секунд спокойного дыхания и сразу в ${firstEx}`;
   }
 
   // Adaptive split-pattern coach: evaluates round-by-round trajectory and gives personalized cues
@@ -4649,9 +4967,33 @@
       }
     }
 
-    // 3. Sudden wall / pace spike (+15s slower than immediately prior round)
-    if (roundNum >= 4 && prevSplit && (splitDurationMs - prevSplit.durationMs) >= 15000 && roundsSinceCoach >= 2) {
-      return emit('spike_drop', pickRandom(VOICE_MOTIVATION.spikeDrop));
+    // 2b. Historical dip-zone anticipation (1 round ahead of athlete's recurring slowdown wave)
+    const upcomingRound = roundNum + 1;
+    if (Array.isArray(workout.historicalDipZones) && workout.historicalDipZones.includes(upcomingRound)) {
+      if (!workout.dipWarnedRounds) workout.dipWarnedRounds = {};
+      if (!workout.dipWarnedRounds[upcomingRound] && roundsSinceCoach >= 2 && remainingMs > 75000) {
+        workout.dipWarnedRounds[upcomingRound] = true;
+        const firstEx = Array.isArray(state.exercises) && state.exercises[0] && state.exercises[0].name
+          ? state.exercises[0].name
+          : 'первое упражнение';
+        return emit('dip_ahead', `Впереди круг ${upcomingRound} — раньше здесь бывал спад темпа. Короткий вдох и сразу на ${firstEx}`);
+      }
+    }
+
+    // 3. Sudden wall / pace spike (+13s slower than immediately prior round) with adaptive rest prescription
+    if (roundNum >= 4 && prevSplit && (splitDurationMs - prevSplit.durationMs) >= 13000 && roundsSinceCoach >= 2) {
+      const pacedRef = splits.length >= 4
+        ? splits.slice(1, -1).reduce((a, b) => a + b.durationMs, 0) / Math.max(1, splits.length - 2)
+        : activeRefMs;
+      return emit('spike_drop', `Круг заметно просел. ${buildAdaptiveRestCue(splitDurationMs, pacedRef)}`);
+    }
+
+    // 3b. Single slow outlier round vs sustainable R2+ rhythm (>= +16% slower)
+    if (roundNum >= 5 && splits.length >= 5 && roundsSinceCoach >= 2) {
+      const pacedAvgMs = splits.slice(1, -1).reduce((a, b) => a + b.durationMs, 0) / (splits.length - 2);
+      if (pacedAvgMs > 10000 && splitDurationMs >= pacedAvgMs * 1.16) {
+        return emit('adaptive_rest', buildAdaptiveRestCue(splitDurationMs, pacedAvgMs));
+      }
     }
 
     // 4. Three-round fatigue drift (each round slower, >=12s total drift)
@@ -4660,7 +5002,7 @@
         prevSplit.durationMs > prev2Split.durationMs + 2000 &&
         (splitDurationMs - prev2Split.durationMs) >= 12000 &&
         roundsSinceCoach >= 2) {
-      return emit('fatigue_drift', pickRandom(VOICE_MOTIVATION.fatigueDrift));
+      return emit('fatigue_drift', pickFresh('fatigueDrift', VOICE_MOTIVATION.fatigueDrift));
     }
 
     // 5. Strong comeback after a slow round (at least 8s faster than previous)
@@ -4675,7 +5017,7 @@
 
     // 6. Finish spurt in final 25% of workout
     if (elapsedRatio >= 0.75 && prevSplit && (prevSplit.durationMs - splitDurationMs) >= 5000 && roundsSinceCoach >= 2) {
-      return emit('finish_spurt', pickRandom(VOICE_MOTIVATION.finishSpurt));
+      return emit('finish_spurt', pickFresh('finishSpurt', VOICE_MOTIVATION.finishSpurt));
     }
 
     // 7. Three-round acceleration streak (negative split)
@@ -4684,7 +5026,7 @@
         prevSplit.durationMs < prev2Split.durationMs - 1500 &&
         (prev2Split.durationMs - splitDurationMs) >= 6000 &&
         roundsSinceCoach >= 2) {
-      return emit('accel_streak', pickRandom(VOICE_MOTIVATION.accelStreak));
+      return emit('accel_streak', pickFresh('accelStreak', VOICE_MOTIVATION.accelStreak));
     }
 
     // 8. Live pace projection (once between 45% and 72% elapsed)
@@ -4710,7 +5052,7 @@
       }
     }
 
-    // 8b. Occasional all-time progress cue (once mid-workout when athlete has multi-session history)
+    // 8b. Occasional all-time + weekly progress cue (once mid-workout when athlete has multi-session history)
     if (!workout.overallProgressSpoken && roundNum >= 5 && elapsedRatio >= 0.30 && elapsedRatio <= 0.78 && roundsSinceCoach >= 2 && workout.allTimeStats) {
       const ats = workout.allTimeStats;
       if (ats.totalWorkouts >= 2) {
@@ -4719,17 +5061,20 @@
         const roundsGain = ats.bestRounds - ats.firstRounds;
         const wWord = pluralRu(ats.totalWorkouts, 'тренировку', 'тренировки', 'тренировок');
         const rWord = pluralRu(ats.totalRoundsAll, 'круг', 'круга', 'кругов');
+        const weekPrefix = ats.weekWorkouts >= 2
+          ? `На этой неделе уже ${ats.weekWorkouts} ${pluralRu(ats.weekWorkouts, 'тренировка', 'тренировки', 'тренировок')} и ${ats.weekRounds} ${pluralRu(ats.weekRounds, 'круг', 'круга', 'кругов')}. `
+          : '';
         if (ats.isSameWod && paceGainSec >= 4) {
           workout.overallProgressSpoken = true;
-          return emit('all_time', `За ${ats.totalWorkouts} ${wWord} и ${ats.totalRoundsAll} ${rWord} твой темп уже быстрее первой сессии на ${formatSpeechDuration(paceGainSec)} на круг`);
+          return emit('all_time', `${weekPrefix}За ${ats.totalWorkouts} ${wWord} и ${ats.totalRoundsAll} ${rWord} твой темп уже быстрее первой сессии на ${formatSpeechDuration(paceGainSec)} на круг`);
         }
         if (ats.isSameWod && roundsGain >= 2) {
           workout.overallProgressSpoken = true;
-          return emit('all_time', `Всего в истории ${ats.totalWorkouts} ${wWord}: ты вырос с ${ats.firstRounds} до ${ats.bestRounds} ${pluralRu(ats.bestRounds, 'круга', 'кругов', 'кругов')}, всего ${ats.totalRoundsAll} ${rWord}`);
+          return emit('all_time', `${weekPrefix}Всего в истории ${ats.totalWorkouts} ${wWord}: ты вырос с ${ats.firstRounds} до ${ats.bestRounds} ${pluralRu(ats.bestRounds, 'круга', 'кругов', 'кругов')}, всего ${ats.totalRoundsAll} ${rWord}`);
         }
         if (ats.totalWorkouts >= 3) {
           workout.overallProgressSpoken = true;
-          return emit('all_time', `В копилке уже ${ats.totalWorkouts} ${wWord} и ${ats.totalRoundsAll} ${rWord}. Каждая сессия двигает тебя вперёд`);
+          return emit('all_time', `${weekPrefix}В копилке уже ${ats.totalWorkouts} ${wWord} и ${ats.totalRoundsAll} ${rWord}. Каждая сессия двигает тебя вперёд`);
         }
       }
     }
@@ -4738,7 +5083,7 @@
     if (roundNum >= 4 && prevSplit && prev2Split && roundsSinceCoach >= 3) {
       const last3 = [prev2Split.durationMs, prevSplit.durationMs, splitDurationMs];
       if (Math.max(...last3) - Math.min(...last3) <= 5000) {
-        return emit('metronome', pickRandom(VOICE_MOTIVATION.metronome));
+        return emit('metronome', pickFresh('metronome', VOICE_MOTIVATION.metronome));
       }
     }
 
@@ -4749,16 +5094,16 @@
 
     // 11. Milestone rounds (5, 10, 15, 20...)
     if (roundNum > 0 && roundNum % 5 === 0) {
-      return emit('milestone', pickRandom(VOICE_MOTIVATION.milestone));
+      return emit('milestone', pickFresh('milestone', VOICE_MOTIVATION.milestone));
     }
 
     // 12. Gentle pace encouragement when quiet for >= 2 rounds
     if (roundsSinceCoach >= 2 && deltaSecs !== null && Number.isFinite(deltaSecs)) {
       if (deltaSecs >= 5) {
-        return emit('ahead', pickRandom(VOICE_MOTIVATION.ahead));
+        return emit('ahead', pickFresh('ahead', VOICE_MOTIVATION.ahead));
       }
       if (deltaSecs <= -8) {
-        return emit('behind', pickRandom(VOICE_MOTIVATION.behind));
+        return emit('behind', pickFresh('behind', VOICE_MOTIVATION.behind));
       }
     }
 
@@ -5355,11 +5700,16 @@
   // History Screen & Unified Mobile Settings Sheet
   const historyItemsContainer = document.getElementById('history-items-container');
   const historyProgressBox = document.getElementById('history-progress-box');
+  const btnSpeakHistoryBrief = document.getElementById('btn-speak-history-brief');
   const historyMetricTabs = document.getElementById('history-metric-tabs');
   const historyFilterBar = document.getElementById('history-filter-bar');
   const historyKpiRow = document.getElementById('history-kpi-row');
   const historyProgressChart = document.getElementById('history-progress-chart');
   const historyChartLegend = document.getElementById('history-chart-legend');
+  const historyCoachStrip = document.getElementById('history-coach-strip');
+  const historyAnomalyBanner = document.getElementById('history-anomaly-banner');
+  const historyAnomalyText = document.getElementById('history-anomaly-text');
+  const btnHistoryAnomalyFix = document.getElementById('btn-history-anomaly-fix');
   const livePaceAlertBanner = document.getElementById('live-pace-alert-banner');
   const statRecordLabel = document.getElementById('stat-record-label');
   const btnClearHistory = document.getElementById('btn-clear-history');
@@ -5477,6 +5827,7 @@
 
   function switchTab(tabName) {
     if (workout && workout.active) return;
+    if (coachSpeechPlaying) stopSpeech();
     activeTabName = tabName;
     document.body.classList.remove('focus-mode');
     ALL_SCREENS.forEach(s => s && s.classList.remove('active'));
@@ -6091,12 +6442,18 @@
       stage50Spoken: false,
       stage75Spoken: false,
       alerted2Min: false,
+      alerted3MinMath: false,
       recordTiedSpoken: false,
       recordBeatenSpoken: false,
       hotStartWarned: false,
       projectionSpoken: false,
       overallProgressSpoken: false,
-      allTimeStats: computeAllTimeProgressStats(getHistory(), state.workoutName, state.durationMinutes, formulaKey),
+      allTimeStats: (() => {
+        const stats = computeAllTimeProgressStats(getHistory(), state.workoutName, state.durationMinutes, formulaKey);
+        return stats;
+      })(),
+      historicalDipZones: computeHistoricalDipZones(getHistory(), state.workoutName, state.durationMinutes, formulaKey),
+      dipWarnedRounds: {},
       lastCoachRound: 0,
       lastCoachCategory: '',
       roundLockUntil: 0,
@@ -6203,12 +6560,22 @@
       } else if (remainingSecs > 3 && leadRemainingSecs === 60 && !workout.alerted1Min) {
         workout.alerted1Min = true;
         overallVoiceTriggered = true;
-        speakIf('countdown', state.voicePrefs.motivation ? pickRandom(VOICE_MOTIVATION.oneMin) : 'Осталась одна минута');
+        let oneMinMsg = state.voicePrefs.motivation ? pickFresh('oneMin', VOICE_MOTIVATION.oneMin) : 'Осталась одна минута';
+        if (state.voicePrefs.motivation && workout.roundSplits.length >= 3) {
+          const recent = workout.roundSplits.slice(-3);
+          const recentAvgMs = recent.reduce((a, b) => a + b.durationMs, 0) / recent.length;
+          if (recentAvgMs > 5000 && remainingMs >= recentAvgMs * 0.85) {
+            oneMinMsg = 'Осталась одна минута! Темпа хватает ровно на ещё один полный круг — жми!';
+          } else if (recentAvgMs > 5000) {
+            oneMinMsg = 'Последняя минута! Дожимай повторения до самого сигнала!';
+          }
+        }
+        speakIf('countdown', oneMinMsg);
         vibrate(100);
       } else if (remainingSecs > 3 && leadRemainingSecs === 30 && !workout.alerted30Sec) {
         workout.alerted30Sec = true;
         overallVoiceTriggered = true;
-        speakIf('countdown', state.voicePrefs.motivation ? pickRandom(VOICE_MOTIVATION.thirtySec) : 'Тридцать секунд');
+        speakIf('countdown', state.voicePrefs.motivation ? pickFresh('thirtySec', VOICE_MOTIVATION.thirtySec) : 'Тридцать секунд');
         vibrate(100);
       } else if (remainingSecs > 3 && leadRemainingSecs === 10 && !workout.alerted10Sec) {
         workout.alerted10Sec = true;
@@ -6216,7 +6583,7 @@
         speakIf('countdown', state.voicePrefs.motivation ? 'Десять секунд! Дожимай!' : 'Десять секунд');
         vibrate([100, 50, 100]);
       } else {
-        // Stage-based Adaptive Motivation (25%, 50%, 75%, 2 minutes left)
+        // Stage-based Adaptive Motivation (25%, 50%, 75%, 3-min math, 2 minutes left)
         const voiceQuiet = (now - (workout.lastVoiceSpeakAt || 0)) >= 4500;
         if (voiceQuiet && leadRemainingSecs > 70 && state.voicePrefs.motivation) {
           const totalMins = workout.durationMs / 60000;
@@ -6224,14 +6591,14 @@
           if (!workout.stage25Spoken && totalMins >= 4 && leadElapsedRatio >= 0.25 && leadElapsedRatio < 0.30) {
             workout.stage25Spoken = true;
             overallVoiceTriggered = true;
-            speakIf('motivation', pickRandom(VOICE_MOTIVATION.stage25));
+            speakIf('motivation', pickFresh('stage25', VOICE_MOTIVATION.stage25));
           } else if (!workout.stage50Spoken && totalMins >= 2 && leadElapsedRatio >= 0.50 && leadElapsedRatio < 0.55) {
             workout.stage50Spoken = true;
             overallVoiceTriggered = true;
             const roundsPart = workout.completedRounds > 0
               ? ` Уже ${workout.completedRounds} ${pluralRu(workout.completedRounds, 'круг', 'круга', 'кругов')}!`
               : '';
-            speakIf('motivation', `${pickRandom(VOICE_MOTIVATION.stage50)}${roundsPart}`);
+            speakIf('motivation', `${pickFresh('stage50', VOICE_MOTIVATION.stage50)}${roundsPart}`);
           } else if (!workout.stage75Spoken && totalMins >= 4 && leadElapsedRatio >= 0.75 && leadElapsedRatio < 0.80) {
             workout.stage75Spoken = true;
             overallVoiceTriggered = true;
@@ -6242,11 +6609,24 @@
               const estMore = Math.max(1, Math.floor(remainingMs / recentAvg));
               extraHint = ` Успеваешь ещё ${estMore} ${pluralRu(estMore, 'круг', 'круга', 'кругов')}!`;
             }
-            speakIf('motivation', `${pickRandom(VOICE_MOTIVATION.stage75)}${extraHint}`);
+            speakIf('motivation', `${pickFresh('stage75', VOICE_MOTIVATION.stage75)}${extraHint}`);
+          } else if (!workout.alerted3MinMath && totalMins >= 8 && leadRemainingSecs <= 180 && leadRemainingSecs >= 165 && workout.roundSplits.length >= 3) {
+            workout.alerted3MinMath = true;
+            overallVoiceTriggered = true;
+            const recent = workout.roundSplits.slice(-3);
+            const recentAvgMs = recent.reduce((a, b) => a + b.durationMs, 0) / recent.length;
+            const curRoundLeftMs = Math.max(0, recentAvgMs - getCurrentRoundElapsedMs(now));
+            const estMore = Math.max(1, 1 + Math.floor(Math.max(0, remainingMs - curRoundLeftMs) / Math.max(10000, recentAvgMs)));
+            const targetTotal = workout.completedRounds + estMore;
+            const paceNeededSec = Math.max(15, Math.round((remainingMs / 1000) / Math.max(1, estMore)));
+            const prGoal = workout.previousRecordRounds > 0 && targetTotal >= workout.previousRecordRounds
+              ? (targetTotal > workout.previousRecordRounds ? ` — это новый рекорд ${targetTotal}!` : ` и повторишь рекорд ${targetTotal}!`)
+              : ` — выйдешь на ${targetTotal}!`;
+            speakIf('motivation', `Осталось три минуты! По ${formatSpeechDuration(paceNeededSec)} на круг успеваешь ещё ${estMore}${prGoal}`);
           } else if (!workout.alerted2Min && totalMins >= 6 && leadRemainingSecs <= 120 && leadRemainingSecs >= 110) {
             workout.alerted2Min = true;
             overallVoiceTriggered = true;
-            speakIf('motivation', pickRandom(VOICE_MOTIVATION.twoMin));
+            speakIf('motivation', pickFresh('twoMin', VOICE_MOTIVATION.twoMin));
           }
         }
       }
@@ -6825,16 +7205,21 @@
       });
     }
 
-    // All-time progress insight across history
+    // All-time + weekly progress insight across history
     const formulaKeyNow = getFormulaKey(state.exercises);
     const allStatsPrior = computeAllTimeProgressStats(priorHistory, state.workoutName, state.durationMinutes, formulaKeyNow);
     if (allStatsPrior && allStatsPrior.totalWorkouts >= 1) {
       const totalSessionsNow = allStatsPrior.totalWorkouts + 1;
       const totalRoundsNow = allStatsPrior.totalRoundsAll + workout.completedRounds;
+      const weekSessionsNow = allStatsPrior.weekWorkouts + 1;
+      const weekRoundsNow = allStatsPrior.weekRounds + workout.completedRounds;
       const roundsDiffFromFirst = workout.completedRounds - allStatsPrior.firstRounds;
       const avgGainSec = allStatsPrior.firstAvgMs > 0 ? Math.round((allStatsPrior.firstAvgMs - avgSplitMs) / 1000) : 0;
       const wWord = pluralRu(totalSessionsNow, 'тренировка', 'тренировки', 'тренировок');
       const rWord = pluralRu(totalRoundsNow, 'круг', 'круга', 'кругов');
+      const weekNote = weekSessionsNow >= 2
+        ? ` За неделю: ${weekSessionsNow} тр., ${weekRoundsNow} кр.`
+        : '';
 
       if (allStatsPrior.isSameWod && (roundsDiffFromFirst !== 0 || Math.abs(avgGainSec) >= 2)) {
         const growthWord = roundsDiffFromFirst >= 0 ? `+${roundsDiffFromFirst}` : `−${Math.abs(roundsDiffFromFirst)}`;
@@ -6843,24 +7228,36 @@
           : (avgGainSec <= -2 ? `, средний круг медленнее на ${Math.abs(avgGainSec)}с` : '');
         tips.push({
           positive: roundsDiffFromFirst >= 0 && avgGainSec >= -1,
-          html: `<strong>Прогресс за всё время (${totalSessionsNow} ${wWord}, ${totalRoundsNow} ${rWord}):</strong> с ${allStatsPrior.firstRounds} до ${workout.completedRounds} кр. (${growthWord} кр.)${paceNote}.`
+          html: `<strong>Прогресс за всё время (${totalSessionsNow} ${wWord}, ${totalRoundsNow} ${rWord}):</strong> с ${allStatsPrior.firstRounds} до ${workout.completedRounds} кр. (${growthWord} кр.)${paceNote}.${weekNote}`
         });
       } else {
         tips.push({
           positive: true,
-          html: `<strong>Всего за историю:</strong> ${totalSessionsNow} ${wWord} и ${totalRoundsNow} ${rWord} в копилке.`
+          html: `<strong>Всего за историю:</strong> ${totalSessionsNow} ${wWord} и ${totalRoundsNow} ${rWord} в копилке.${weekNote}`
         });
       }
     }
 
-    // Concrete next-workout target
-    const nextTargetRounds = workout.completedRounds + 1;
-    const targetSplitMs = (state.durationMinutes * 60 * 1000) / nextTargetRounds;
-    if (targetSplitMs >= 10000) {
+    // Level-up readiness check with 1-tap progression button
+    const levelUp = computeLevelUpSuggestion(state.exercises, workout.completedRounds, halfDiffSecs, stdSecs, avgSplitMs, isNewRecord);
+    pendingLevelUpExercises = levelUp ? levelUp.nextExercises : null;
+    if (levelUp) {
       tips.push({
         positive: true,
-        html: `<strong>Цель на следующий раз:</strong> ${nextTargetRounds} ${pluralRu(nextTargetRounds, 'круг', 'круга', 'кругов')} — для этого держи средний круг около <strong>${formatDurationMs(targetSplitMs)}</strong>.`
+        isLevelUp: true,
+        html: `<strong>Готов к шагу выше:</strong> схема ${escapeHtml(levelUp.currentFormula)} уже уверенно покоряется! Можно перейти на <strong>${escapeHtml(levelUp.nextFormula)}</strong> (+1 ${escapeHtml(levelUp.bumpedName)})${escapeHtml(levelUp.altNote)}.`,
+        btnHtml: `<button type="button" class="coach-levelup-btn" id="btn-apply-levelup">Применить схему ${escapeHtml(levelUp.nextFormula)}</button>`
       });
+    } else {
+      // Concrete next-workout target
+      const nextTargetRounds = workout.completedRounds + 1;
+      const targetSplitMs = (state.durationMinutes * 60 * 1000) / nextTargetRounds;
+      if (targetSplitMs >= 10000) {
+        tips.push({
+          positive: true,
+          html: `<strong>Цель на следующий раз:</strong> ${nextTargetRounds} ${pluralRu(nextTargetRounds, 'круг', 'круга', 'кругов')} — для этого держи средний круг около <strong>${formatDurationMs(targetSplitMs)}</strong>.`
+        });
+      }
     }
 
     const compareVal = prevSession
@@ -6868,6 +7265,7 @@
       : `${splits.length} кр.`;
     const compareLbl = prevSession ? 'К прошлой' : 'Выполнено';
     const halfVal = `${halfDiffSecs > 0 ? '+' : (halfDiffSecs < 0 ? '−' : '')}${Math.abs(halfDiffSecs)}с`;
+    const r2SubLbl = splits.length >= 4 ? `R2+ ${formatDurationMs(pacedAvgMs)}` : `±${stdSecs}с`;
     const visibleTips = tips.slice(0, 4);
 
     finishCoachBody.innerHTML = `
@@ -6878,7 +7276,7 @@
         </div>
         <div class="coach-metric-box">
           <div class="coach-metric-val">±${stdSecs}с</div>
-          <div class="coach-metric-lbl">Разброс</div>
+          <div class="coach-metric-lbl">${r2SubLbl}</div>
         </div>
         <div class="coach-metric-box">
           <div class="coach-metric-val">${compareVal}</div>
@@ -6886,9 +7284,26 @@
         </div>
       </div>
       <div class="coach-tips-list">
-        ${visibleTips.map(t => `<div class="coach-tip-item ${t.positive ? 'positive' : ''}">${t.html}</div>`).join('')}
+        ${visibleTips.map(t => `<div class="coach-tip-item ${t.positive ? 'positive' : ''}">${t.html}${t.btnHtml || ''}</div>`).join('')}
       </div>
     `;
+
+    const applyLevelUpBtn = document.getElementById('btn-apply-levelup');
+    if (applyLevelUpBtn && levelUp) {
+      applyLevelUpBtn.addEventListener('click', () => {
+        if (!pendingLevelUpExercises) return;
+        state.exercises = pendingLevelUpExercises.map(ex => ({
+          id: ex.id || ('ex_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
+          name: ex.name,
+          reps: ex.reps
+        }));
+        saveSettings();
+        updateSetupUI();
+        applyLevelUpBtn.disabled = true;
+        applyLevelUpBtn.textContent = `✓ Схема ${levelUp.nextFormula} применена`;
+        showToast(`Новая схема для следующего старта: ${levelUp.nextFormula}`);
+      });
+    }
 
     // Build natural Russian TTS script matching the visible breakdown
     const speechParts = [];
@@ -6900,7 +7315,11 @@
         ? `Вторая половина быстрее первой на ${formatSpeechDuration(Math.abs(halfDiffSecs))}.`
         : `Вторая половина медленнее первой на ${formatSpeechDuration(halfDiffSecs)}.`);
     speechParts.push(halfPhrase);
-    speechParts.push(`Разброс темпа плюс-минус ${formatSpeechDuration(stdSecs)}.`);
+    if (splits.length >= 4) {
+      speechParts.push(`Рабочий темп со второго круга ${formatSpeechDuration(Math.round(pacedAvgMs / 1000))}, разброс плюс-минус ${formatSpeechDuration(stdSecs)}.`);
+    } else {
+      speechParts.push(`Разброс темпа плюс-минус ${formatSpeechDuration(stdSecs)}.`);
+    }
     visibleTips.forEach(t => {
       const cleaned = cleanTextForSpeech(t.html);
       if (cleaned) speechParts.push(cleaned);
@@ -7325,6 +7744,8 @@
 
     if (valid.length === 0) {
       historyKpiRow.innerHTML = '';
+      if (historyCoachStrip) historyCoachStrip.innerHTML = '';
+      lastHistoryBriefSpeech = '';
       historyProgressChart.innerHTML = '<div style="display:flex; align-items:center; justify-content:center; height:100%; color:var(--text-muted); font-size:0.78rem; text-align:center;">Нет завершённых тренировок</div>';
       return;
     }
@@ -7355,6 +7776,55 @@
         <div class="history-kpi-lbl">Лучш. ср. круг</div>
       </div>
     `;
+
+    // Coach strip & all-time voice briefing for filtered history
+    const statsRef = lastItem || {};
+    const statsSummary = computeAllTimeProgressStats(
+      filteredHistory,
+      statsRef.workoutName || state.workoutName,
+      statsRef.presetMinutes || state.durationMinutes,
+      getRecordFormulaKey(statsRef)
+    );
+    if (historyCoachStrip && statsSummary) {
+      const dipText = statsSummary.dipZones.length > 0
+        ? `Спады: ${statsSummary.dipZones.map(r => 'R' + r).join(', ')}`
+        : (statsSummary.latestR2AvgMs > 0 ? `R2+ ${formatDurationMs(statsSummary.latestR2AvgMs)}` : 'Ровный ритм');
+      const r2Sub = statsSummary.latestStdSecs > 0 ? ` · ±${statsSummary.latestStdSecs}с` : '';
+      historyCoachStrip.innerHTML = `
+        <div class="history-coach-pill">
+          <span class="history-coach-pill-lbl">За 7 дн. / всего</span>
+          <span class="history-coach-pill-val">${statsSummary.weekWorkouts} тр. (${statsSummary.weekRounds} кр.) · ${statsSummary.totalWorkouts} тр. (${statsSummary.totalRoundsAll} кр.)</span>
+        </div>
+        <div class="history-coach-pill">
+          <span class="history-coach-pill-lbl">Волны и контроль</span>
+          <span class="history-coach-pill-val">${dipText}${r2Sub}</span>
+        </div>
+      `;
+
+      const briefParts = [];
+      briefParts.push(`Сводка прогресса: всего ${statsSummary.totalWorkouts} ${pluralRu(statsSummary.totalWorkouts, 'тренировка', 'тренировки', 'тренировок')} и ${statsSummary.totalRoundsAll} ${pluralRu(statsSummary.totalRoundsAll, 'круг', 'круга', 'кругов')}.`);
+      if (statsSummary.weekWorkouts > 0) {
+        briefParts.push(`За последние семь дней ${statsSummary.weekWorkouts} ${pluralRu(statsSummary.weekWorkouts, 'тренировка', 'тренировки', 'тренировок')} и ${statsSummary.weekRounds} ${pluralRu(statsSummary.weekRounds, 'круг', 'круга', 'кругов')}.`);
+      }
+      if (valid.length >= 2) {
+        briefParts.push(`Рост с ${firstItem.completedRounds} до рекорда ${bestRounds} ${pluralRu(bestRounds, 'круга', 'кругов', 'кругов')}.`);
+      } else {
+        briefParts.push(`Текущий рекорд ${bestRounds} ${pluralRu(bestRounds, 'круг', 'круга', 'кругов')}.`);
+      }
+      if (bestAvgSplit > 0) {
+        briefParts.push(`Лучший средний круг ${formatSpeechDuration(Math.round(bestAvgSplit / 1000))}.`);
+      }
+      if (statsSummary.latestR2AvgMs > 0) {
+        briefParts.push(`В последней тренировке рабочий темп со второго круга ${formatSpeechDuration(Math.round(statsSummary.latestR2AvgMs / 1000))}, разброс плюс-минус ${formatSpeechDuration(statsSummary.latestStdSecs)}.`);
+      }
+      if (statsSummary.dipZones.length > 0) {
+        briefParts.push(`Частые точки спада: ${statsSummary.dipZones.map(r => 'круг ' + r).join(', ')}. Тренер заранее предупредит перед ними.`);
+      }
+      lastHistoryBriefSpeech = briefParts.join(' ');
+    } else if (historyCoachStrip) {
+      historyCoachStrip.innerHTML = '';
+      lastHistoryBriefSpeech = '';
+    }
 
     const isPace = historyViewState.metric === 'pace';
     const pointsSource = isPace ? paceItems : valid;
@@ -7469,8 +7939,26 @@
     const history = getHistory();
     if (history.length === 0) {
       historyProgressBox.style.display = 'none';
+      if (historyAnomalyBanner) historyAnomalyBanner.classList.remove('visible');
+      pendingAnomalyHistoryId = null;
+      lastHistoryBriefSpeech = '';
       historyItemsContainer.innerHTML = '<div style="text-align:center; padding:26px 12px; color:var(--text-muted); font-weight:600;">Пока нет сохранённых тренировок</div>';
       return;
+    }
+
+    // Auto-detect formula rep anomalies (e.g., mismatched pull-ups total)
+    const anomalies = findWorkoutFormulaAnomalies(history);
+    if (historyAnomalyBanner && historyAnomalyText) {
+      if (anomalies.length > 0) {
+        const firstA = anomalies[0];
+        pendingAnomalyHistoryId = firstA.id;
+        const extra = anomalies.length > 1 ? ` (и ещё ${anomalies.length - 1})` : '';
+        historyAnomalyText.textContent = `Найдено расхождение по формуле (${formatShortDate(firstA.date)}: ${firstA.diffs[0]})${extra}`;
+        historyAnomalyBanner.classList.add('visible');
+      } else {
+        pendingAnomalyHistoryId = null;
+        historyAnomalyBanner.classList.remove('visible');
+      }
     }
 
     historyProgressBox.style.display = 'block';
@@ -7599,6 +8087,31 @@
     historyViewState.metric = tab.dataset.metric === 'pace' ? 'pace' : 'rounds';
     renderHistoryModalContent();
   });
+
+  if (btnSpeakHistoryBrief) {
+    btnSpeakHistoryBrief.addEventListener('click', () => {
+      if (coachSpeechPlaying && activeCoachSpeechTarget === 'history') {
+        stopSpeech();
+        return;
+      }
+      if (!lastHistoryBriefSpeech) {
+        showToast('Нет данных для сводки');
+        return;
+      }
+      if (!('speechSynthesis' in window)) {
+        showToast('Озвучка не поддерживается в этом браузере');
+        return;
+      }
+      speak(lastHistoryBriefSpeech, state.voicePrefs.rate || 1.1, true, { isCoach: true, coachTarget: 'history' });
+    });
+  }
+
+  if (btnHistoryAnomalyFix) {
+    btnHistoryAnomalyFix.addEventListener('click', () => {
+      if (!pendingAnomalyHistoryId) return;
+      openEditHistoryItemModal(pendingAnomalyHistoryId);
+    });
+  }
 
   toggleAutoBackup.addEventListener('change', () => {
     state.autoBackupEnabled = toggleAutoBackup.checked;
@@ -8203,12 +8716,15 @@
         stage50Spoken: elapsedRatio >= 0.50,
         stage75Spoken: elapsedRatio >= 0.75,
         alerted2Min: false,
+        alerted3MinMath: remainingMs <= 165000,
         recordTiedSpoken: (saved.completedRounds || 0) >= histRef.recordRounds,
         recordBeatenSpoken: (saved.completedRounds || 0) > histRef.recordRounds,
         hotStartWarned: (saved.completedRounds || 0) >= 2,
         projectionSpoken: elapsedRatio >= 0.65,
         overallProgressSpoken: elapsedRatio >= 0.65,
         allTimeStats: computeAllTimeProgressStats(getHistory(), state.workoutName, state.durationMinutes, restoredFormula),
+        historicalDipZones: computeHistoricalDipZones(getHistory(), state.workoutName, state.durationMinutes, restoredFormula),
+        dipWarnedRounds: {},
         lastCoachRound: saved.completedRounds || 0,
         lastCoachCategory: '',
         roundLockUntil: 0,
