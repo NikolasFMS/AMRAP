@@ -1,6 +1,6 @@
 /* AMRAP-only offline cache. Keep this worker and cache scoped to the app subdirectory. */
 const CACHE_PREFIX = 'amrap-pwa-shell-';
-const CACHE_NAME = CACHE_PREFIX + 'v12';
+const CACHE_NAME = CACHE_PREFIX + 'v14';
 const APP_SHELL = [
   './',
   './index.html',

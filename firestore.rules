@@ -60,13 +60,16 @@ service cloud.firestore {
 
     function isValidVoicePrefs(vp) {
       return vp is map &&
-        vp.keys().hasAll(['roundSummary', 'roundIntervals', 'delayWarnings', 'motivation', 'countdown', 'rate']) &&
-        vp.keys().hasOnly(['roundSummary', 'roundIntervals', 'delayWarnings', 'motivation', 'countdown', 'rate']) &&
+        vp.keys().hasAll(['roundSummary', 'roundIntervals', 'delayWarnings', 'fastStartAlert', 'motivation', 'countdown', 'autoSpeakFinishCoach', 'leadTimeSec', 'rate']) &&
+        vp.keys().hasOnly(['roundSummary', 'roundIntervals', 'delayWarnings', 'fastStartAlert', 'motivation', 'countdown', 'autoSpeakFinishCoach', 'leadTimeSec', 'rate']) &&
         vp.roundSummary is bool &&
         vp.roundIntervals is bool &&
         vp.delayWarnings is bool &&
+        vp.fastStartAlert is bool &&
         vp.motivation is bool &&
         vp.countdown is bool &&
+        vp.autoSpeakFinishCoach is bool &&
+        vp.leadTimeSec is number && vp.leadTimeSec >= 0 && vp.leadTimeSec <= 3 &&
         vp.rate is number && vp.rate >= 0.5 && vp.rate <= 2.0;
     }
 
@@ -215,9 +218,9 @@ service cloud.firestore {
           incoming().createdAt == existing().createdAt &&
           incoming().updatedAt == request.time &&
           (
-            // Action: Update partial round reps after finishing a workout
+            // Action: Update partial round reps (and exercise totals) after finishing a workout
             incoming().diff(existing()).affectedKeys().hasOnly([
-              'partialReps', 'partialBreakdown', 'updatedAt'
+              'partialReps', 'partialBreakdown', 'exercises', 'updatedAt'
             ]) ||
             // Action: Merge/sync workout metadata from backup import
             incoming().diff(existing()).affectedKeys().hasOnly([

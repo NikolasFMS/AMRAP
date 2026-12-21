@@ -1251,6 +1251,13 @@
       vertical-align: middle;
     }
 
+    .history-card-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .btn-edit-history-item,
     .btn-del-history-item {
       width: 36px;
       height: 36px;
@@ -1265,10 +1272,17 @@
       transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.14s var(--ease-spring);
     }
 
+    .btn-edit-history-item svg,
     .btn-del-history-item svg {
-      width: 17px;
-      height: 17px;
+      width: 16px;
+      height: 16px;
       display: block;
+    }
+
+    .btn-edit-history-item:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-primary);
     }
 
     .btn-del-history-item:hover {
@@ -1277,8 +1291,35 @@
       color: var(--accent-red);
     }
 
+    .btn-edit-history-item:active,
     .btn-del-history-item:active {
       transform: scale(0.92);
+    }
+
+    .history-chart-legend {
+      margin-top: 6px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+
+    .history-chart-legend.visible {
+      display: flex;
+    }
+
+    .legend-dash-swatch {
+      display: inline-block;
+      width: 14px;
+      height: 0;
+      border-top: 2px dashed var(--accent-blue);
+      vertical-align: middle;
+      margin-right: 4px;
     }
 
     .history-splits-toggle {
@@ -1576,6 +1617,37 @@
       background: var(--accent-red-soft);
     }
 
+    .live-pace-alert-banner {
+      margin-top: 8px;
+      padding: 8px 11px;
+      border-radius: 12px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      line-height: 1.35;
+      text-align: center;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      animation: fadeSlideUp 0.2s var(--ease-out) both;
+    }
+
+    .live-pace-alert-banner.visible {
+      display: flex;
+    }
+
+    .live-pace-alert-banner.warn {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-primary);
+    }
+
+    .live-pace-alert-banner.info {
+      background: var(--accent-blue-soft);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent-blue);
+    }
+
     .pace-tile-lbl {
       font-size: 0.65rem;
       font-weight: 800;
@@ -1843,6 +1915,13 @@
       box-shadow: var(--shadow-card);
     }
 
+    .coach-head-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
     .coach-verdict-badge {
       padding: 3px 9px;
       border-radius: 8px;
@@ -1850,11 +1929,45 @@
       font-weight: 800;
       background: var(--accent-soft);
       color: var(--accent-primary);
+      white-space: nowrap;
     }
 
     .coach-verdict-badge.good {
       background: rgba(16, 185, 129, 0.15);
       color: var(--accent-green);
+    }
+
+    .btn-speak-coach {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 28px;
+      padding: 0 9px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      font-size: 0.68rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-speak-coach svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+    }
+
+    .btn-speak-coach:active {
+      transform: scale(0.97);
+    }
+
+    .btn-speak-coach.playing {
+      border-color: var(--accent-primary);
+      background: var(--accent-soft);
+      color: var(--accent-primary);
     }
 
     .coach-metrics-row {
@@ -2215,6 +2328,250 @@
       background: var(--accent-soft);
     }
 
+    /* Workout Edit Modal & Safe Reinstall Modal */
+    .edit-wod-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .edit-field-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .edit-field-inline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 13px;
+    }
+
+    .edit-field-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .edit-anomaly-banner {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 13px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.4;
+    }
+
+    .edit-anomaly-banner.visible {
+      display: flex;
+    }
+
+    .btn-fix-formula {
+      align-self: flex-start;
+      padding: 6px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--accent-border);
+      background: var(--bg-card);
+      color: var(--accent-primary);
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color 0.16s ease, transform 0.14s var(--ease-spring);
+    }
+
+    .btn-fix-formula:active { transform: scale(0.96); }
+
+    .edit-ex-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .edit-ex-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 13px;
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .edit-ex-name {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .edit-ex-cols {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .edit-ex-col {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .edit-ex-col label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .edit-ex-col input {
+      width: 100%;
+      min-height: 36px;
+      padding: 5px 8px;
+      border-radius: 9px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.86rem;
+      font-weight: 800;
+      text-align: center;
+      outline: none;
+    }
+
+    .edit-ex-col input:focus {
+      border-color: var(--accent-primary);
+    }
+
+    .edit-ex-col input.mismatch {
+      border-color: var(--accent-red);
+      color: var(--accent-red);
+    }
+
+    .edit-summary-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 13px;
+      padding: 9px 8px;
+      text-align: center;
+    }
+
+    .edit-summary-val {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.88rem;
+      font-weight: 900;
+      color: var(--accent-primary);
+    }
+
+    .edit-summary-lbl {
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+    }
+
+    .confirm-info-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .confirm-info-icon svg {
+      width: 24px;
+      height: 24px;
+      display: block;
+    }
+
+    .reinstall-safety-list {
+      width: 100%;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .reinstall-safety-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+    }
+
+    .reinstall-safety-check {
+      color: var(--accent-green);
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .btn-reinstall-app {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease, transform 0.14s var(--ease-spring);
+    }
+
+    .btn-reinstall-app svg {
+      width: 16px;
+      height: 16px;
+      display: block;
+    }
+
+    .btn-reinstall-app:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+      background: var(--accent-soft);
+    }
+
+    .btn-reinstall-app:active { transform: scale(0.97); }
+
+    .reinstall-hint-text {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
     /* ==================== UNIFIED MOBILE SETTINGS BOTTOM SHEET ==================== */
     .sheet-backdrop {
       position: fixed;
@@ -2425,6 +2782,26 @@
       border-color: var(--accent-primary);
       background: var(--accent-soft);
       color: var(--accent-primary);
+    }
+
+    .voice-lead-pills {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 5px;
+    }
+
+    .voice-lead-pills .voice-rate-btn {
+      min-height: 36px;
+      padding: 0 4px;
+      font-size: 0.76rem;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .voice-lead-hint {
+      font-size: 0.71rem;
+      line-height: 1.3;
+      color: var(--text-muted);
     }
 
     .theme-swatch-grid {
@@ -2814,8 +3191,8 @@
               <div class="stat-box-lbl">Сегодня</div>
             </div>
             <div class="stat-box">
-              <div class="stat-box-val" id="stat-record-rounds">0</div>
-              <div class="stat-box-lbl">Рекорд</div>
+              <div class="stat-box-val" id="stat-record-rounds">—</div>
+              <div class="stat-box-lbl" id="stat-record-label">Рекорд WOD</div>
             </div>
             <div class="stat-box">
               <div class="stat-box-val" id="stat-total-workouts">0</div>
@@ -2949,6 +3326,10 @@
         <div class="history-filter-scroll" id="history-filter-bar"></div>
         <div class="history-kpi-row" id="history-kpi-row"></div>
         <div class="history-chart-wrap" id="history-progress-chart"></div>
+        <div class="history-chart-legend" id="history-chart-legend">
+          <span>* досрочно</span>
+          <span><span class="legend-dash-swatch"></span>прогноз темпа на полное время</span>
+        </div>
       </div>
 
       <!-- History List -->
@@ -3008,6 +3389,7 @@
           <div class="pace-tile-sub" id="live-pace-delta-sub">первый круг</div>
         </div>
       </div>
+      <div class="live-pace-alert-banner" id="live-pace-alert-banner" role="status" aria-live="polite"></div>
     </div>
 
     <div class="live-reps-summary" id="live-reps-container"></div>
@@ -3088,9 +3470,19 @@
 
     <!-- Smart Coach Breakdown Card -->
     <div class="coach-card" id="finish-coach-card" style="display:none;">
-      <div class="card-header" style="margin-bottom: 4px;">
+      <div class="card-header" style="margin-bottom: 4px; gap: 8px; flex-wrap: wrap;">
         <span class="card-title">Разбор тренера</span>
-        <span class="coach-verdict-badge" id="finish-coach-badge">Анализ</span>
+        <div class="coach-head-right">
+          <button type="button" class="btn-speak-coach" id="btn-speak-finish-coach" aria-pressed="false" aria-label="Озвучить разбор тренера">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+              <path d="M19 5a9 9 0 0 1 0 14"/>
+            </svg>
+            <span>Озвучить</span>
+          </button>
+          <span class="coach-verdict-badge" id="finish-coach-badge">Анализ</span>
+        </div>
       </div>
       <div id="finish-coach-body"></div>
     </div>
@@ -3261,6 +3653,17 @@
 
             <label class="voice-setting-row">
               <div class="voice-setting-info">
+                <span class="voice-setting-title">Анти-фальстарт (R2–R3)</span>
+                <span class="voice-setting-desc">Учитывает 1-й круг без паузы и предупреждает, если 2–3 круги &gt;15% быстрее цели</span>
+              </div>
+              <span class="switch-toggle">
+                <input type="checkbox" id="toggle-voice-fast-start" checked />
+                <span class="switch-slider"></span>
+              </span>
+            </label>
+
+            <label class="voice-setting-row">
+              <div class="voice-setting-info">
                 <span class="voice-setting-title">Умный тренер и мотивация</span>
                 <span class="voice-setting-desc">Персональные советы по кругам и прогнозу</span>
               </div>
@@ -3280,6 +3683,28 @@
                 <span class="switch-slider"></span>
               </span>
             </label>
+
+            <label class="voice-setting-row">
+              <div class="voice-setting-info">
+                <span class="voice-setting-title">Озвучивать разбор после финиша</span>
+                <span class="voice-setting-desc">Автоматически проговаривать выводы и прогресс</span>
+              </div>
+              <span class="switch-toggle">
+                <input type="checkbox" id="toggle-voice-auto-coach" checked />
+                <span class="switch-slider"></span>
+              </span>
+            </label>
+
+            <div class="voice-rate-block">
+              <div class="voice-setting-title">Опережение озвучки таймера</div>
+              <div class="voice-lead-pills" id="voice-lead-pills">
+                <button type="button" class="voice-rate-btn active" data-lead="0">0с</button>
+                <button type="button" class="voice-rate-btn" data-lead="1">−1с</button>
+                <button type="button" class="voice-rate-btn" data-lead="2">−2с</button>
+                <button type="button" class="voice-rate-btn" data-lead="3">−3с</button>
+              </div>
+              <div class="voice-lead-hint">Говорит отметки круга и таймера заранее, чтобы слова звучали ровно в момент отметки. Сигналы 3-2-1 и финиш идут точно.</div>
+            </div>
 
             <div class="voice-rate-block">
               <div class="voice-setting-title">Скорость речи</div>
@@ -3343,6 +3768,25 @@
           </button>
           <div class="pwa-ios-guide" id="pwa-ios-guide" style="display:none;">
             На iPhone нажмите кнопку <strong>«Поделиться»</strong> внизу Safari и выберите <strong>«На экран «Домой»»</strong> — таймер будет открываться на весь экран без рамок и работать офлайн.
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. Safe App Reinstall / Cache Refresh (Scoped to AMRAP only) -->
+      <div class="settings-group" id="app-reinstall-section">
+        <div class="settings-group-label">Обновление и переустановка</div>
+        <div class="settings-panel">
+          <button type="button" class="btn-reinstall-app" id="btn-reinstall-app">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="23 4 23 10 17 10"/>
+              <polyline points="1 20 1 14 7 14"/>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"/>
+              <path d="M20.49 15a9 9 0 0 1-14.85 3.36L1 14"/>
+            </svg>
+            <span>Переустановить / обновить AMRAP</span>
+          </button>
+          <div class="reinstall-hint-text">
+            Сбрасывает только офлайн-кэш и Service Worker этого приложения. История тренировок, настройки и другие приложения на GitHub Pages не пострадают.
           </div>
         </div>
       </div>
@@ -3479,6 +3923,106 @@
   </div>
 </div>
 
+<!-- MODAL: EDIT SAVED HISTORY ITEM -->
+<div class="modal-backdrop" id="modal-edit-history-item" role="dialog" aria-modal="true" aria-labelledby="edit-history-modal-title">
+  <div class="modal-dialog" style="max-width: 420px;">
+    <div class="modal-header">
+      <div class="modal-title" id="edit-history-modal-title">Редактировать запись</div>
+      <button type="button" class="btn-close-circle" id="btn-close-edit-history" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="edit-wod-form">
+        <div class="edit-field-row">
+          <label class="edit-field-label" for="input-edit-history-name">Название комплекса</label>
+          <input type="text" id="input-edit-history-name" class="text-input" maxlength="80" placeholder="Название WOD" />
+        </div>
+
+        <div class="edit-field-inline">
+          <span class="edit-field-label">Полных кругов</span>
+          <div class="stepper">
+            <button type="button" class="btn-step" id="btn-edit-rounds-minus">−</button>
+            <input type="number" id="input-edit-history-rounds" class="reps-input" min="0" max="500" value="0" />
+            <button type="button" class="btn-step" id="btn-edit-rounds-plus">+</button>
+          </div>
+        </div>
+
+        <div class="edit-anomaly-banner" id="edit-anomaly-banner">
+          <div id="edit-anomaly-text">Обнаружено расхождение суммы повторений с формулой.</div>
+          <button type="button" class="btn-fix-formula" id="btn-edit-fix-formula">Исправить по формуле</button>
+        </div>
+
+        <div class="edit-field-row">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <span class="edit-field-label">Упражнения и неполный круг</span>
+            <button type="button" class="btn-inline-link" id="btn-edit-recalc-all" style="font-size:0.72rem;">Пересчитать всё</button>
+          </div>
+          <div class="edit-ex-list" id="edit-history-ex-list"></div>
+        </div>
+
+        <div class="edit-summary-strip">
+          <div>
+            <div class="edit-summary-val" id="edit-summary-formula">—</div>
+            <div class="edit-summary-lbl">Формула</div>
+          </div>
+          <div>
+            <div class="edit-summary-val" id="edit-summary-score">0 кр.</div>
+            <div class="edit-summary-lbl">Результат</div>
+          </div>
+          <div>
+            <div class="edit-summary-val" id="edit-summary-total">0</div>
+            <div class="edit-summary-lbl">Всего повт.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn-secondary" id="btn-cancel-edit-history">Отмена</button>
+      <button type="button" class="btn-cta" id="btn-save-edit-history" style="width:auto; min-height:42px; padding:8px 18px; font-size:0.86rem;">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: CONFIRM SAFE REINSTALL -->
+<div class="modal-backdrop" id="modal-confirm-reinstall" role="dialog" aria-modal="true" aria-labelledby="reinstall-modal-title">
+  <div class="modal-dialog" style="max-width: 385px;">
+    <div class="center-popup-body">
+      <div class="confirm-info-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="23 4 23 10 17 10"/>
+          <polyline points="1 20 1 14 7 14"/>
+          <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"/>
+          <path d="M20.49 15a9 9 0 0 1-14.85 3.36L1 14"/>
+        </svg>
+      </div>
+      <div class="center-popup-title" id="reinstall-modal-title">Переустановить AMRAP?</div>
+      <p class="center-popup-subtitle">
+        Будут сброшены только офлайн-файлы и Service Worker этого таймера, затем загрузится свежая версия.
+      </p>
+      <div class="reinstall-safety-list">
+        <div class="reinstall-safety-row">
+          <span class="reinstall-safety-check">✓</span>
+          <span>Очистится только кэш <strong>amrap-pwa-shell-*</strong> и Service Worker текущей папки</span>
+        </div>
+        <div class="reinstall-safety-row">
+          <span class="reinstall-safety-check">✓</span>
+          <span>Вся история тренировок, шаблоны WOD и настройки сохранятся</span>
+        </div>
+        <div class="reinstall-safety-row">
+          <span class="reinstall-safety-check">✓</span>
+          <span>Другие приложения и их сохранения на GitHub Pages останутся нетронутыми</span>
+        </div>
+      </div>
+      <button type="button" class="btn-backup-before-delete" id="btn-backup-before-reinstall">
+        Скачать копию JSON на всякий случай
+      </button>
+      <div class="confirm-actions-pair">
+        <button type="button" class="btn-secondary" id="btn-cancel-reinstall">Отмена</button>
+        <button type="button" class="btn-cta" id="btn-confirm-reinstall" style="min-height:44px; font-size:0.86rem;">Переустановить</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- MODAL: CONFIRM FINISH WORKOUT -->
 <div class="modal-backdrop" id="modal-confirm-finish">
   <div class="modal-dialog" style="max-width: 360px;">
@@ -3584,10 +4128,37 @@
     roundSummary: true,
     roundIntervals: true,
     delayWarnings: true,
+    fastStartAlert: true,
     motivation: true,
     countdown: true,
+    autoSpeakFinishCoach: true,
+    leadTimeSec: 0,
     rate: 1.1
   };
+
+  function normalizeVoicePrefs(vp) {
+    const src = vp && typeof vp === 'object' ? vp : {};
+    const rawLead = Math.round(Number(src.leadTimeSec));
+    const leadTimeSec = Number.isFinite(rawLead) ? Math.max(0, Math.min(3, rawLead)) : 0;
+    const rawRate = Number(src.rate);
+    const rate = Number.isFinite(rawRate) ? Math.max(0.5, Math.min(2.0, rawRate)) : 1.1;
+    return {
+      roundSummary: src.roundSummary !== false,
+      roundIntervals: src.roundIntervals !== false,
+      delayWarnings: src.delayWarnings !== false,
+      fastStartAlert: src.fastStartAlert !== false,
+      motivation: src.motivation !== false,
+      countdown: src.countdown !== false,
+      autoSpeakFinishCoach: src.autoSpeakFinishCoach !== false,
+      leadTimeSec,
+      rate
+    };
+  }
+
+  function getVoiceLeadSec() {
+    const raw = Math.round(Number(state.voicePrefs && state.voicePrefs.leadTimeSec) || 0);
+    return Math.max(0, Math.min(3, raw));
+  }
 
   // Standard WOD Presets
   const standardPresets = [
@@ -3670,7 +4241,10 @@
     metric: 'rounds' // 'rounds' | 'pace'
   };
   let editingPresetId = null;
+  let editingHistoryId = null;
+  let editingHistoryDraft = null;
   let pendingDeleteHistoryId = null;
+  let livePaceAlertTimer = null;
   let currentFinishRecordId = null;
   let currentFinishPartialReps = []; // [{ name, reps, cap }]
   let cloudStateCache = { initialized: false, authReady: false, user: null, syncStatus: 'idle', lastSyncedAt: null, initError: null };
@@ -3751,6 +4325,8 @@
     recordBeatenSpoken: false,
     hotStartWarned: false,
     projectionSpoken: false,
+    overallProgressSpoken: false,
+    allTimeStats: null,
     lastCoachRound: 0,
     lastCoachCategory: '',
     roundLockUntil: 0,
@@ -3821,18 +4397,60 @@
     }
   }
 
-  // Web Speech Synthesis (Голосовой ассистент и умный тренер)
-  function speak(text, rate = null, force = false) {
-    if ((!force && !state.voiceEnabled) || !('speechSynthesis' in window) || !text) return;
+  let lastFinishCoachSpeech = '';
+  let coachSpeechPlaying = false;
+  let activeSpeechToken = 0;
+
+  function updateSpeakCoachBtnUI(playing) {
+    coachSpeechPlaying = !!playing;
+    if (!btnSpeakFinishCoach) return;
+    btnSpeakFinishCoach.classList.toggle('playing', coachSpeechPlaying);
+    btnSpeakFinishCoach.setAttribute('aria-pressed', coachSpeechPlaying ? 'true' : 'false');
+    btnSpeakFinishCoach.setAttribute('aria-label', coachSpeechPlaying ? 'Остановить озвучку разбора' : 'Озвучить разбор тренера');
+    if (coachSpeechPlaying) {
+      btnSpeakFinishCoach.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg><span>Стоп</span>`;
+    } else {
+      btnSpeakFinishCoach.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></svg><span>Озвучить</span>`;
+    }
+  }
+
+  function stopSpeech() {
+    activeSpeechToken += 1;
     try {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    } catch (e) {}
+    updateSpeakCoachBtnUI(false);
+  }
+
+  // Web Speech Synthesis (Голосовой ассистент и умный тренер)
+  function speak(text, rate = null, force = false, options = null) {
+    if ((!force && !state.voiceEnabled) || !('speechSynthesis' in window) || !text) return false;
+    try {
+      const token = ++activeSpeechToken;
+      const isCoach = !!(options && options.isCoach);
       workout.lastVoiceSpeakAt = Date.now();
       window.speechSynthesis.cancel();
+      if (!isCoach && coachSpeechPlaying) {
+        updateSpeakCoachBtnUI(false);
+      }
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = 'ru-RU';
       utterance.rate = rate !== null ? rate : (state.voicePrefs.rate || 1.1);
       utterance.pitch = 1.0;
+      const handleDone = () => {
+        if (token !== activeSpeechToken) return;
+        if (isCoach) updateSpeakCoachBtnUI(false);
+        if (options && typeof options.onEnd === 'function') options.onEnd();
+      };
+      utterance.onend = handleDone;
+      utterance.onerror = handleDone;
+      if (isCoach) updateSpeakCoachBtnUI(true);
       window.speechSynthesis.speak(utterance);
-    } catch (e) {}
+      return true;
+    } catch (e) {
+      if (options && options.isCoach) updateSpeakCoachBtnUI(false);
+      return false;
+    }
   }
 
   function speakIf(category, text, customRate = null) {
@@ -3961,6 +4579,39 @@
     return `${verb} ${formatSpeechDuration(s)}`;
   }
 
+  function computeAllTimeProgressStats(historyList, workoutName, durationMinutes, formulaKey) {
+    const validAll = (Array.isArray(historyList) ? historyList : []).filter(item => item && item.completedRounds > 0);
+    if (validAll.length === 0) return null;
+    const normName = (workoutName || '').trim().toLowerCase();
+    const sameWodFormula = validAll.filter(item =>
+      item.presetMinutes === durationMinutes &&
+      (item.workoutName || '').trim().toLowerCase() === normName &&
+      (!formulaKey || getRecordFormulaKey(item) === formulaKey)
+    );
+    const sameWod = validAll.filter(item =>
+      item.presetMinutes === durationMinutes &&
+      (item.workoutName || '').trim().toLowerCase() === normName
+    );
+    const group = sameWodFormula.length >= 2 ? sameWodFormula : (sameWod.length >= 2 ? sameWod : validAll);
+    const ordered = group.slice().sort((a, b) => new Date(a.date || 0).getTime() - new Date(b.date || 0).getTime());
+    const first = ordered[0];
+    const bestRounds = group.reduce((max, item) => Math.max(max, item.completedRounds || 0), 0);
+    const avgVals = group.map(item => Number(item.avgSplitMs) || 0).filter(ms => ms > 0);
+    const bestAvgMs = avgVals.length > 0 ? Math.min(...avgVals) : 0;
+    const totalRoundsAll = validAll.reduce((sum, item) => sum + (Number(item.completedRounds) || 0), 0);
+    return {
+      totalWorkouts: validAll.length,
+      groupWorkouts: group.length,
+      totalRoundsAll,
+      firstRounds: first.completedRounds || 0,
+      firstAvgMs: Number(first.avgSplitMs) || 0,
+      bestRounds,
+      bestAvgMs,
+      firstDate: first.date || '',
+      isSameWod: group !== validAll
+    };
+  }
+
   // Adaptive split-pattern coach: evaluates round-by-round trajectory and gives personalized cues
   function analyzeRoundCoach(roundNum, splitDurationMs, deltaSecs, remainingMs, effectiveElapsedMs, isNewBestSplit) {
     const splits = workout.roundSplits;
@@ -3985,14 +4636,17 @@
       return emit('record_tied', 'Рекорд повторён! Остался один круг до нового личного рекорда');
     }
 
-    // 2. Hot start warning (R1 or R2 way faster than historical sustainable pace)
-    if (!workout.hotStartWarned && roundNum <= 2 && workout.historyRefAvgMs > 0 && splitDurationMs < workout.historyRefAvgMs * 0.65) {
-      workout.hotStartWarned = true;
-      return emit('hot_start', 'Очень быстрый старт! Чуть успокой дыхание, чтобы хватило сил на середину');
-    }
-    if (!workout.hotStartWarned && roundNum === 2 && prevSplit && prevSplit.durationMs < 45000 && (splitDurationMs - prevSplit.durationMs) >= 15000) {
-      workout.hotStartWarned = true;
-      return emit('hot_start', 'Вход был взрывным, теперь выходи на ровный рабочий темп');
+    // 2. Smart fast-start awareness (R1 has no preceding rest; R2–R3 are the first full rest+work rounds)
+    const activeRefMs = getReferenceSplitMs();
+    if (state.voicePrefs.fastStartAlert && activeRefMs > 0) {
+      if (roundNum === 1 && splitDurationMs < activeRefMs * 0.62) {
+        return emit('r1_hot', 'Быстрый первый круг без паузы — сделай спокойный вдох перед вторым, чтобы не перегореть');
+      }
+      if ((roundNum === 2 || roundNum === 3) && splitDurationMs < activeRefMs * 0.85 && !workout.hotStartWarned) {
+        workout.hotStartWarned = true;
+        const pctFaster = Math.max(15, Math.round(((activeRefMs - splitDurationMs) / activeRefMs) * 100));
+        return emit('hot_start', `Осторожно, круг на ${pctFaster} процентов быстрее цели — добавь короткую паузу перед следующим, чтобы хватило сил на концовку`);
+      }
     }
 
     // 3. Sudden wall / pace spike (+15s slower than immediately prior round)
@@ -4053,6 +4707,30 @@
           }
         }
         return emit('projection', `По текущему темпу выходишь на ${projectedTotal} ${roundsWord}, отличный ход`);
+      }
+    }
+
+    // 8b. Occasional all-time progress cue (once mid-workout when athlete has multi-session history)
+    if (!workout.overallProgressSpoken && roundNum >= 5 && elapsedRatio >= 0.30 && elapsedRatio <= 0.78 && roundsSinceCoach >= 2 && workout.allTimeStats) {
+      const ats = workout.allTimeStats;
+      if (ats.totalWorkouts >= 2) {
+        const curAvgMs = splits.reduce((a, b) => a + b.durationMs, 0) / splits.length;
+        const paceGainSec = ats.firstAvgMs > 0 ? Math.round((ats.firstAvgMs - curAvgMs) / 1000) : 0;
+        const roundsGain = ats.bestRounds - ats.firstRounds;
+        const wWord = pluralRu(ats.totalWorkouts, 'тренировку', 'тренировки', 'тренировок');
+        const rWord = pluralRu(ats.totalRoundsAll, 'круг', 'круга', 'кругов');
+        if (ats.isSameWod && paceGainSec >= 4) {
+          workout.overallProgressSpoken = true;
+          return emit('all_time', `За ${ats.totalWorkouts} ${wWord} и ${ats.totalRoundsAll} ${rWord} твой темп уже быстрее первой сессии на ${formatSpeechDuration(paceGainSec)} на круг`);
+        }
+        if (ats.isSameWod && roundsGain >= 2) {
+          workout.overallProgressSpoken = true;
+          return emit('all_time', `Всего в истории ${ats.totalWorkouts} ${wWord}: ты вырос с ${ats.firstRounds} до ${ats.bestRounds} ${pluralRu(ats.bestRounds, 'круга', 'кругов', 'кругов')}, всего ${ats.totalRoundsAll} ${rWord}`);
+        }
+        if (ats.totalWorkouts >= 3) {
+          workout.overallProgressSpoken = true;
+          return emit('all_time', `В копилке уже ${ats.totalWorkouts} ${wWord} и ${ats.totalRoundsAll} ${rWord}. Каждая сессия двигает тебя вперёд`);
+        }
       }
     }
 
@@ -4252,7 +4930,7 @@
 
     const savedVoicePrefs = readLocalJson(STORAGE_KEY_VOICE_PREFS);
     if (savedVoicePrefs && typeof savedVoicePrefs === 'object') {
-      state.voicePrefs = { ...DEFAULT_VOICE_PREFS, ...savedVoicePrefs };
+      state.voicePrefs = normalizeVoicePrefs(savedVoicePrefs);
     }
 
     const savedAutoBackup = readLocalStr(STORAGE_KEY_AUTO_BACKUP);
@@ -4341,9 +5019,17 @@
     toggleVoiceRoundSummary.checked = !!state.voicePrefs.roundSummary;
     toggleVoiceRoundIntervals.checked = !!state.voicePrefs.roundIntervals;
     toggleVoiceDelayWarnings.checked = !!state.voicePrefs.delayWarnings;
+    if (toggleVoiceFastStart) toggleVoiceFastStart.checked = state.voicePrefs.fastStartAlert !== false;
     toggleVoiceMotivation.checked = !!state.voicePrefs.motivation;
     toggleVoiceCountdown.checked = !!state.voicePrefs.countdown;
+    if (toggleVoiceAutoCoach) toggleVoiceAutoCoach.checked = state.voicePrefs.autoSpeakFinishCoach !== false;
     voiceSubGroup.classList.toggle('disabled', !state.voiceEnabled);
+    const activeLead = getVoiceLeadSec();
+    if (voiceLeadPills) {
+      voiceLeadPills.querySelectorAll('.voice-rate-btn[data-lead]').forEach(btn => {
+        btn.classList.toggle('active', parseInt(btn.dataset.lead, 10) === activeLead);
+      });
+    }
     voiceRatePills.querySelectorAll('.voice-rate-btn').forEach(btn => {
       const rateVal = parseFloat(btn.dataset.rate);
       btn.classList.toggle('active', Math.abs(rateVal - (state.voicePrefs.rate || 1.1)) < 0.03);
@@ -4481,7 +5167,7 @@
     // Restore full settings (theme, voice, sound, paceMode, active workout) on recovery or explicit import
     if (incomingSettings) {
       if (incomingSettings.voicePrefs && typeof incomingSettings.voicePrefs === 'object') {
-        state.voicePrefs = { ...DEFAULT_VOICE_PREFS, ...incomingSettings.voicePrefs };
+        state.voicePrefs = normalizeVoicePrefs(incomingSettings.voicePrefs);
       }
       if (incomingSettings.theme) {
         state.theme = normalizeTheme(incomingSettings.theme);
@@ -4658,6 +5344,7 @@
   const finishChartContainer = document.getElementById('finish-chart-container');
   const finishCoachCard = document.getElementById('finish-coach-card');
   const finishCoachBadge = document.getElementById('finish-coach-badge');
+  const btnSpeakFinishCoach = document.getElementById('btn-speak-finish-coach');
   const finishCoachBody = document.getElementById('finish-coach-body');
   const finishSplitsCount = document.getElementById('finish-splits-count');
   const finishSplitsList = document.getElementById('finish-splits-list');
@@ -4672,6 +5359,9 @@
   const historyFilterBar = document.getElementById('history-filter-bar');
   const historyKpiRow = document.getElementById('history-kpi-row');
   const historyProgressChart = document.getElementById('history-progress-chart');
+  const historyChartLegend = document.getElementById('history-chart-legend');
+  const livePaceAlertBanner = document.getElementById('live-pace-alert-banner');
+  const statRecordLabel = document.getElementById('stat-record-label');
   const btnClearHistory = document.getElementById('btn-clear-history');
 
   const modalSettings = document.getElementById('modal-settings');
@@ -4686,8 +5376,11 @@
   const toggleVoiceRoundSummary = document.getElementById('toggle-voice-round-summary');
   const toggleVoiceRoundIntervals = document.getElementById('toggle-voice-round-intervals');
   const toggleVoiceDelayWarnings = document.getElementById('toggle-voice-delay-warnings');
+  const toggleVoiceFastStart = document.getElementById('toggle-voice-fast-start');
   const toggleVoiceMotivation = document.getElementById('toggle-voice-motivation');
   const toggleVoiceCountdown = document.getElementById('toggle-voice-countdown');
+  const toggleVoiceAutoCoach = document.getElementById('toggle-voice-auto-coach');
+  const voiceLeadPills = document.getElementById('voice-lead-pills');
   const voiceRatePills = document.getElementById('voice-rate-pills');
   const btnTestVoice = document.getElementById('btn-test-voice');
 
@@ -4700,6 +5393,7 @@
   const pwaInstallSection = document.getElementById('pwa-install-section');
   const btnPwaInstall = document.getElementById('btn-pwa-install');
   const pwaIosGuide = document.getElementById('pwa-ios-guide');
+  const btnReinstallApp = document.getElementById('btn-reinstall-app');
 
   const modalSavePreset = document.getElementById('modal-save-preset');
   const inputPresetName = document.getElementById('input-preset-name');
@@ -4730,6 +5424,28 @@
   const deleteItemCloudNote = document.getElementById('delete-item-cloud-note');
   const btnCancelDeleteItem = document.getElementById('btn-cancel-delete-item');
   const btnConfirmDeleteItem = document.getElementById('btn-confirm-delete-item');
+
+  const modalEditHistoryItem = document.getElementById('modal-edit-history-item');
+  const btnCloseEditHistory = document.getElementById('btn-close-edit-history');
+  const btnCancelEditHistory = document.getElementById('btn-cancel-edit-history');
+  const btnSaveEditHistory = document.getElementById('btn-save-edit-history');
+  const inputEditHistoryName = document.getElementById('input-edit-history-name');
+  const inputEditHistoryRounds = document.getElementById('input-edit-history-rounds');
+  const btnEditRoundsMinus = document.getElementById('btn-edit-rounds-minus');
+  const btnEditRoundsPlus = document.getElementById('btn-edit-rounds-plus');
+  const editAnomalyBanner = document.getElementById('edit-anomaly-banner');
+  const editAnomalyText = document.getElementById('edit-anomaly-text');
+  const btnEditFixFormula = document.getElementById('btn-edit-fix-formula');
+  const btnEditRecalcAll = document.getElementById('btn-edit-recalc-all');
+  const editHistoryExList = document.getElementById('edit-history-ex-list');
+  const editSummaryFormula = document.getElementById('edit-summary-formula');
+  const editSummaryScore = document.getElementById('edit-summary-score');
+  const editSummaryTotal = document.getElementById('edit-summary-total');
+
+  const modalConfirmReinstall = document.getElementById('modal-confirm-reinstall');
+  const btnBackupBeforeReinstall = document.getElementById('btn-backup-before-reinstall');
+  const btnCancelReinstall = document.getElementById('btn-cancel-reinstall');
+  const btnConfirmReinstall = document.getElementById('btn-confirm-reinstall');
 
   const modalConfirmFinish = document.getElementById('modal-confirm-finish');
   const finishModalTitle = document.getElementById('finish-modal-title');
@@ -5119,18 +5835,21 @@
         state.exercises[idx].reps -= 1;
         renderExerciseList();
         updatePaceModeUI();
+        updateOverviewStats();
         saveSettings();
       }
     } else if (target.classList.contains('btn-plus')) {
       state.exercises[idx].reps += 1;
       renderExerciseList();
       updatePaceModeUI();
+      updateOverviewStats();
       saveSettings();
     } else if (target.classList.contains('btn-del-exercise')) {
       if (state.exercises.length > 1) {
         state.exercises.splice(idx, 1);
         renderExerciseList();
         updatePaceModeUI();
+        updateOverviewStats();
         saveSettings();
       } else {
         showToast('Должно остаться хотя бы одно упражнение');
@@ -5153,6 +5872,7 @@
       const totalReps = state.exercises.reduce((a, b) => a + b.reps, 0);
       totalRoundRepsCount.textContent = formula ? `${formula} · ${totalReps} повт/круг` : `${totalReps} повт/круг`;
       updatePaceModeUI();
+      updateOverviewStats();
       saveSettings();
     }
   });
@@ -5166,6 +5886,8 @@
       reps: 10
     });
     renderExerciseList();
+    updatePaceModeUI();
+    updateOverviewStats();
     saveSettings();
   });
 
@@ -5178,23 +5900,28 @@
     showToast('Сброшено к классическому 20 MIN AMRAP');
   });
 
-  // STATS UPDATE
+  // STATS UPDATE (Record KPI scoped to active WOD + formula)
   function updateOverviewStats() {
     const history = getHistory();
     statTotalWorkouts.textContent = history.length;
 
-    let maxRounds = 0;
     let todayRounds = 0;
     const todayStr = new Date().toDateString();
 
     history.forEach(item => {
-      if (item.completedRounds > maxRounds) maxRounds = item.completedRounds;
       if (item.date && new Date(item.date).toDateString() === todayStr) {
         todayRounds += item.completedRounds;
       }
     });
 
-    statRecordRounds.textContent = maxRounds;
+    const formula = getFormulaKey(state.exercises);
+    const ref = findHistoryReference(state.workoutName, state.durationMinutes, formula);
+    statRecordRounds.textContent = ref.hasWodMatch ? String(ref.wodRecordRounds) : '—';
+    if (statRecordLabel) {
+      statRecordLabel.textContent = ref.hasWodMatch && ref.exactFormulaMatch && formula
+        ? `Рекорд (${formula})`
+        : 'Рекорд WOD';
+    }
     statTodayRounds.textContent = todayRounds;
   }
 
@@ -5257,11 +5984,19 @@
       return {
         avgSplitMs: pool[0].avgSplitMs || 0,
         recordRounds: pool[0].completedRounds || 0,
+        wodRecordRounds: pool[0].completedRounds || 0,
+        hasWodMatch: true,
         exactFormulaMatch: exactFormulaMatches.length > 0
       };
     }
     const overallRecord = history.reduce((max, item) => Math.max(max, item.completedRounds || 0), 0);
-    return { avgSplitMs: 0, recordRounds: overallRecord, exactFormulaMatch: false };
+    return {
+      avgSplitMs: 0,
+      recordRounds: overallRecord,
+      wodRecordRounds: 0,
+      hasWodMatch: false,
+      exactFormulaMatch: false
+    };
   }
 
   function getPaceRefMeta() {
@@ -5360,6 +6095,8 @@
       recordBeatenSpoken: false,
       hotStartWarned: false,
       projectionSpoken: false,
+      overallProgressSpoken: false,
+      allTimeStats: computeAllTimeProgressStats(getHistory(), state.workoutName, state.durationMinutes, formulaKey),
       lastCoachRound: 0,
       lastCoachCategory: '',
       roundLockUntil: 0,
@@ -5379,6 +6116,7 @@
 
     liveCurrentRoundNum.textContent = '1';
     liveCurrentRoundTimer.textContent = '00:00';
+    clearLivePaceAlert();
     roundTimerBlock.className = 'round-timer-block';
     workoutTimerDisplay.classList.remove('warning', 'overtime');
     workoutProgressFill.style.width = '100%';
@@ -5390,6 +6128,32 @@
     if (workout.timerInterval) clearInterval(workout.timerInterval);
     workout.timerInterval = setInterval(tickWorkoutTimer, 100);
     persistActiveWorkout(true);
+  }
+
+  function showLivePaceAlert(text, variant = 'warn', durationMs = 15000) {
+    if (!livePaceAlertBanner) return;
+    if (livePaceAlertTimer) {
+      clearTimeout(livePaceAlertTimer);
+      livePaceAlertTimer = null;
+    }
+    livePaceAlertBanner.textContent = text;
+    livePaceAlertBanner.className = `live-pace-alert-banner visible ${variant}`;
+    if (durationMs > 0) {
+      livePaceAlertTimer = setTimeout(() => {
+        clearLivePaceAlert();
+      }, durationMs);
+    }
+  }
+
+  function clearLivePaceAlert() {
+    if (livePaceAlertTimer) {
+      clearTimeout(livePaceAlertTimer);
+      livePaceAlertTimer = null;
+    }
+    if (livePaceAlertBanner) {
+      livePaceAlertBanner.textContent = '';
+      livePaceAlertBanner.className = 'live-pace-alert-banner';
+    }
   }
 
   function renderLiveExerciseTaskPreview() {
@@ -5416,23 +6180,12 @@
       else workoutTimerDisplay.classList.remove('warning');
       workoutTimerDisplay.classList.remove('overtime');
 
-      // Critical Countdown Announcements (highest priority)
-      if (remainingSecs === 60 && !workout.alerted1Min) {
-        workout.alerted1Min = true;
-        overallVoiceTriggered = true;
-        speakIf('countdown', state.voicePrefs.motivation ? pickRandom(VOICE_MOTIVATION.oneMin) : 'Осталась одна минута');
-        vibrate(100);
-      } else if (remainingSecs === 30 && !workout.alerted30Sec) {
-        workout.alerted30Sec = true;
-        overallVoiceTriggered = true;
-        speakIf('countdown', state.voicePrefs.motivation ? pickRandom(VOICE_MOTIVATION.thirtySec) : 'Тридцать секунд');
-        vibrate(100);
-      } else if (remainingSecs === 10 && !workout.alerted10Sec) {
-        workout.alerted10Sec = true;
-        overallVoiceTriggered = true;
-        speakIf('countdown', state.voicePrefs.motivation ? 'Десять секунд! Дожимай!' : 'Десять секунд');
-        vibrate([100, 50, 100]);
-      } else if (remainingSecs === 3 && !workout.alerted3Sec) {
+      const leadSec = getVoiceLeadSec();
+      const leadRemainingSecs = Math.max(0, Math.ceil((remainingMs - leadSec * 1000) / 1000));
+      const leadElapsedRatio = workout.durationMs > 0 ? (effectiveElapsedMs + leadSec * 1000) / workout.durationMs : 0;
+
+      // Critical Countdown Announcements (3-2-1 stays exact; 1m/30s/10s/stages honor user lead-time offset)
+      if (remainingSecs === 3 && !workout.alerted3Sec) {
         workout.alerted3Sec = true;
         overallVoiceTriggered = true;
         playSound('start_short');
@@ -5447,25 +6200,39 @@
         overallVoiceTriggered = true;
         playSound('start_short');
         speakIf('countdown', 'Один');
+      } else if (remainingSecs > 3 && leadRemainingSecs === 60 && !workout.alerted1Min) {
+        workout.alerted1Min = true;
+        overallVoiceTriggered = true;
+        speakIf('countdown', state.voicePrefs.motivation ? pickRandom(VOICE_MOTIVATION.oneMin) : 'Осталась одна минута');
+        vibrate(100);
+      } else if (remainingSecs > 3 && leadRemainingSecs === 30 && !workout.alerted30Sec) {
+        workout.alerted30Sec = true;
+        overallVoiceTriggered = true;
+        speakIf('countdown', state.voicePrefs.motivation ? pickRandom(VOICE_MOTIVATION.thirtySec) : 'Тридцать секунд');
+        vibrate(100);
+      } else if (remainingSecs > 3 && leadRemainingSecs === 10 && !workout.alerted10Sec) {
+        workout.alerted10Sec = true;
+        overallVoiceTriggered = true;
+        speakIf('countdown', state.voicePrefs.motivation ? 'Десять секунд! Дожимай!' : 'Десять секунд');
+        vibrate([100, 50, 100]);
       } else {
         // Stage-based Adaptive Motivation (25%, 50%, 75%, 2 minutes left)
         const voiceQuiet = (now - (workout.lastVoiceSpeakAt || 0)) >= 4500;
-        if (voiceQuiet && remainingSecs > 70 && state.voicePrefs.motivation) {
-          const elapsedRatio = effectiveElapsedMs / workout.durationMs;
+        if (voiceQuiet && leadRemainingSecs > 70 && state.voicePrefs.motivation) {
           const totalMins = workout.durationMs / 60000;
 
-          if (!workout.stage25Spoken && totalMins >= 4 && elapsedRatio >= 0.25 && elapsedRatio < 0.30) {
+          if (!workout.stage25Spoken && totalMins >= 4 && leadElapsedRatio >= 0.25 && leadElapsedRatio < 0.30) {
             workout.stage25Spoken = true;
             overallVoiceTriggered = true;
             speakIf('motivation', pickRandom(VOICE_MOTIVATION.stage25));
-          } else if (!workout.stage50Spoken && totalMins >= 2 && elapsedRatio >= 0.50 && elapsedRatio < 0.55) {
+          } else if (!workout.stage50Spoken && totalMins >= 2 && leadElapsedRatio >= 0.50 && leadElapsedRatio < 0.55) {
             workout.stage50Spoken = true;
             overallVoiceTriggered = true;
             const roundsPart = workout.completedRounds > 0
               ? ` Уже ${workout.completedRounds} ${pluralRu(workout.completedRounds, 'круг', 'круга', 'кругов')}!`
               : '';
             speakIf('motivation', `${pickRandom(VOICE_MOTIVATION.stage50)}${roundsPart}`);
-          } else if (!workout.stage75Spoken && totalMins >= 4 && elapsedRatio >= 0.75 && elapsedRatio < 0.80) {
+          } else if (!workout.stage75Spoken && totalMins >= 4 && leadElapsedRatio >= 0.75 && leadElapsedRatio < 0.80) {
             workout.stage75Spoken = true;
             overallVoiceTriggered = true;
             let extraHint = '';
@@ -5476,7 +6243,7 @@
               extraHint = ` Успеваешь ещё ${estMore} ${pluralRu(estMore, 'круг', 'круга', 'кругов')}!`;
             }
             speakIf('motivation', `${pickRandom(VOICE_MOTIVATION.stage75)}${extraHint}`);
-          } else if (!workout.alerted2Min && totalMins >= 6 && remainingSecs <= 120 && remainingSecs >= 110) {
+          } else if (!workout.alerted2Min && totalMins >= 6 && leadRemainingSecs <= 120 && leadRemainingSecs >= 110) {
             workout.alerted2Min = true;
             overallVoiceTriggered = true;
             speakIf('motivation', pickRandom(VOICE_MOTIVATION.twoMin));
@@ -5510,30 +6277,37 @@
     liveCurrentRoundTimer.textContent = formatTime(curRoundSecs);
     calculateLivePace(curRoundElapsedMs);
 
-    // Live Round Voice Cues: 15s, 30s, then every 10s (40, 50, 60...) + delay warning
+    // Live Round Voice Cues: 15s, 30s, then every 10s (40, 50, 60...) + delay warning (shifted by leadTimeSec)
+    const leadSecForPriority = getVoiceLeadSec();
     const remainingSecsForPriority = remainingMs > 0 ? Math.ceil(remainingMs / 1000) : -1;
-    const overallCountdownPriority = overallVoiceTriggered || (remainingSecsForPriority > 0 && remainingSecsForPriority <= 11);
+    const leadRemForPriority = remainingMs > 0 ? Math.max(0, Math.ceil((remainingMs - leadSecForPriority * 1000) / 1000)) : -1;
+    const overallCountdownPriority = overallVoiceTriggered ||
+      (remainingSecsForPriority > 0 && remainingSecsForPriority <= 5) ||
+      (leadRemForPriority > 0 && leadRemForPriority <= 11);
     if (!overallCountdownPriority) {
       checkLiveRoundVoiceCues(curRoundSecs);
     }
   }
 
   function checkLiveRoundVoiceCues(curRoundSecs) {
+    if (curRoundSecs < 10) return;
+    const leadSec = getVoiceLeadSec();
+    const effectiveSec = curRoundSecs + leadSec;
     const refSplitMs = getReferenceSplitMs();
     const refSecs = refSplitMs > 0 ? Math.round(refSplitMs / 1000) : 0;
-    const delaySecs = refSecs > 0 ? curRoundSecs - refSecs : 0;
+    const delaySecs = refSecs > 0 ? effectiveSec - refSecs : 0;
 
     // Scheduled interval marks: 15s, 30s, 40s, 50s, 60s, ...
     let scheduledMark = 0;
-    if (curRoundSecs >= 30) {
-      scheduledMark = Math.floor(curRoundSecs / 10) * 10;
-    } else if (curRoundSecs >= 15) {
+    if (effectiveSec >= 30) {
+      scheduledMark = Math.floor(effectiveSec / 10) * 10;
+    } else if (effectiveSec >= 15) {
       scheduledMark = 15;
     }
 
     if (scheduledMark > workout.lastSpokenRoundSec) {
       workout.lastSpokenRoundSec = scheduledMark;
-      if (curRoundSecs - scheduledMark <= 2) {
+      if (effectiveSec - scheduledMark <= 2) {
         if (refSecs > 0 && delaySecs >= 2) {
           workout.alertedRoundDelay = true;
           playSound('delay_warn');
@@ -5556,8 +6330,8 @@
 
     // Dedicated delay alert when crossing average pace between scheduled cues
     if (refSecs > 0 && !workout.alertedRoundDelay && delaySecs >= 3) {
-      const nextMark = curRoundSecs < 15 ? 15 : (curRoundSecs < 30 ? 30 : (Math.floor(curRoundSecs / 10) + 1) * 10);
-      if (nextMark - curRoundSecs >= 3) {
+      const nextMark = effectiveSec < 15 ? 15 : (effectiveSec < 30 ? 30 : (Math.floor(effectiveSec / 10) + 1) * 10);
+      if (nextMark - effectiveSec >= 3) {
         workout.alertedRoundDelay = true;
         playSound('delay_warn');
         vibrate([60, 40, 60]);
@@ -5664,10 +6438,29 @@
 
     playSound('round_done');
     vibrate(60);
+    clearLivePaceAlert();
+
+    // Anti-false-start visual & voice check (R1 has no preceding rest; R2–R3 are full rest+work rounds)
+    let fastStartVoiceCue = '';
+    if (!isFinalOvertime && state.voicePrefs.fastStartAlert !== false && prevRefMs > 0) {
+      if (workout.completedRounds === 1 && splitDurationMs < prevRefMs * 0.62) {
+        showLivePaceAlert('R1 без паузы · сделай спокойный вдох перед 2-м кругом', 'info', 14000);
+        if (!state.voicePrefs.motivation) {
+          fastStartVoiceCue = 'Быстрый первый круг без паузы — восстанови дыхание перед вторым';
+        }
+      } else if ((workout.completedRounds === 2 || workout.completedRounds === 3) && splitDurationMs < prevRefMs * 0.85) {
+        const pctFaster = Math.max(15, Math.round(((prevRefMs - splitDurationMs) / prevRefMs) * 100));
+        showLivePaceAlert(`⚡ Анти-фальстарт: R${workout.completedRounds} на ${pctFaster}% быстрее цели — добавь паузу`, 'warn', 16000);
+        if (!state.voicePrefs.motivation && !workout.hotStartWarned) {
+          workout.hotStartWarned = true;
+          fastStartVoiceCue = `Осторожно, темп на ${pctFaster} процентов быстрее цели — добавь паузу перед следующим кругом`;
+        }
+      }
+    }
 
     const motivationTag = (!isFinalOvertime && state.voicePrefs.motivation)
       ? analyzeRoundCoach(workout.completedRounds, splitDurationMs, deltaSecs, remainingMs, effectiveElapsedMs, isNewBestSplit)
-      : '';
+      : fastStartVoiceCue;
     const speechText = buildRoundCompleteSpeech(
       workout.completedRounds,
       splitSecs,
@@ -5676,7 +6469,7 @@
       isFinalOvertime,
       motivationTag,
       !!state.voicePrefs.roundSummary,
-      !!state.voicePrefs.motivation
+      !!(state.voicePrefs.motivation || fastStartVoiceCue)
     );
 
     // If time was already up, completing this round ends the workout!
@@ -5703,6 +6496,14 @@
   // Keyboard shortcuts (Space for round, Escape to close open modals/sheets)
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+      if (modalConfirmReinstall && modalConfirmReinstall.classList.contains('active')) {
+        modalConfirmReinstall.classList.remove('active');
+        return;
+      }
+      if (modalEditHistoryItem && modalEditHistoryItem.classList.contains('active')) {
+        closeEditHistoryItemModal();
+        return;
+      }
       if (modalConfirmDeleteItem && modalConfirmDeleteItem.classList.contains('active')) {
         closeDeleteHistoryItemModal();
         return;
@@ -5748,7 +6549,7 @@
       workout.pausedMsAtLastRound = removed && Number.isFinite(removed.pausedMsBefore)
         ? removed.pausedMsBefore
         : 0;
-      const curElapsedSecs = Math.floor(getCurrentRoundElapsedMs() / 1000);
+      const curElapsedSecs = Math.floor(getCurrentRoundElapsedMs() / 1000) + getVoiceLeadSec();
       workout.lastSpokenRoundSec = curElapsedSecs >= 30
         ? Math.floor(curElapsedSecs / 10) * 10
         : (curElapsedSecs >= 15 ? 15 : 0);
@@ -5870,39 +6671,76 @@
         finishSpeech = '';
       }
     }
-    if (finishSpeech && state.voiceEnabled) {
-      speak(finishSpeech);
-    }
-
     const now = Date.now();
     const actualDurationMs = Math.max(1000, (now - workout.startTime) - workout.totalPausedMs);
 
     renderResultsScreen(actualDurationMs);
     enterFocusScreen(screenFinish);
+
+    const autoCoachEnabled = state.voicePrefs.autoSpeakFinishCoach !== false;
+    if (state.voiceEnabled) {
+      if (autoCoachEnabled && lastFinishCoachSpeech) {
+        const combined = finishSpeech ? `${finishSpeech} ${lastFinishCoachSpeech}` : lastFinishCoachSpeech;
+        speak(combined, null, false, { isCoach: true });
+      } else if (finishSpeech) {
+        speak(finishSpeech);
+      }
+    }
+  }
+
+  function cleanTextForSpeech(htmlOrText) {
+    return String(htmlOrText || '')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu, '')
+      .replace(/R2[–-]R3/g, 'второй и третий круги')
+      .replace(/R2\+/g, 'со второго круга')
+      .replace(/\bR2\b/g, 'второй круг')
+      .replace(/\bR3\b/g, 'третий круг')
+      .replace(/\b1-й\b/g, 'первой')
+      .replace(/\b2-я\b/g, 'вторая')
+      .replace(/\b1-е\b/g, 'первое')
+      .replace(/\bкр\./g, 'кругов')
+      .replace(/с\/круг/g, ' секунд на круг')
+      .replace(/(\d+)\s*с(?=\s|[.,!—)–-]|$)/g, '$1 секунд')
+      .replace(/→/g, ' до ')
+      .replace(/±/g, 'плюс-минус ')
+      .replace(/≈/g, 'около ')
+      .replace(/~/g, 'около ')
+      .replace(/−/g, 'минус ')
+      .replace(/&gt;/g, 'больше ')
+      .replace(/&lt;/g, 'меньше ')
+      .replace(/\s+/g, ' ')
+      .trim();
   }
 
   function renderFinishCoachAnalysis(priorHistory, actualDurationMs, avgSplitMs, bestSplitMs, isNewRecord) {
     const splits = workout.roundSplits;
     if (!splits || splits.length < 3) {
       finishCoachCard.style.display = 'none';
+      lastFinishCoachSpeech = '';
+      updateSpeakCoachBtnUI(false);
       return;
     }
 
     finishCoachCard.style.display = 'block';
     const durs = splits.map(s => s.durationMs);
-    const halfIdx = Math.floor(splits.length / 2);
-    const firstHalfAvg = durs.slice(0, halfIdx).reduce((a, b) => a + b, 0) / halfIdx;
-    const secondHalfAvg = durs.slice(halfIdx).reduce((a, b) => a + b, 0) / (durs.length - halfIdx);
+    // Exclude R1 (work-only, no preceding rest) when computing sustainable R2+ rhythm if >= 4 rounds
+    const pacedDurs = durs.length >= 4 ? durs.slice(1) : durs;
+    const pacedAvgMs = pacedDurs.reduce((a, b) => a + b, 0) / pacedDurs.length;
+    const halfIdx = Math.floor(pacedDurs.length / 2);
+    const firstHalfAvg = pacedDurs.slice(0, halfIdx).reduce((a, b) => a + b, 0) / halfIdx;
+    const secondHalfAvg = pacedDurs.slice(halfIdx).reduce((a, b) => a + b, 0) / (pacedDurs.length - halfIdx);
     const halfDiffSecs = Math.round((secondHalfAvg - firstHalfAvg) / 1000);
 
-    // Consistency (standard deviation in seconds)
-    const variance = durs.reduce((acc, d) => acc + Math.pow((d - avgSplitMs) / 1000, 2), 0) / durs.length;
+    // Consistency (standard deviation in seconds across R2+ rounds with rest)
+    const variance = pacedDurs.reduce((acc, d) => acc + Math.pow((d - pacedAvgMs) / 1000, 2), 0) / pacedDurs.length;
     const stdSecs = Math.round(Math.sqrt(variance));
 
-    // Find sharpest single-round slowdown ("wall")
+    // Find sharpest single-round slowdown ("wall") starting from R2->R3
     let maxJumpMs = 0;
     let maxJumpRound = 0;
-    for (let i = 1; i < splits.length; i++) {
+    const jumpStartIdx = splits.length >= 4 ? 2 : 1;
+    for (let i = jumpStartIdx; i < splits.length; i++) {
       const jump = splits[i].durationMs - splits[i - 1].durationMs;
       if (jump > maxJumpMs) {
         maxJumpMs = jump;
@@ -5919,6 +6757,10 @@
     );
     const prevSession = sameWodPrior.length > 0 ? sameWodPrior[0] : null;
 
+    // Detect true hot start on R2-R3 (full rest+work rounds) rather than penalizing no-rest R1
+    const earlyPacedAvg = durs.length >= 4 ? ((durs[1] + durs[2]) / 2) : durs[0];
+    const isTrueHotStart = durs.length >= 4 && earlyPacedAvg < pacedAvgMs * 0.85 && halfDiffSecs >= 10;
+
     // Determine verdict badge
     let badgeText = '📊 Рабочий темп';
     let badgeGood = false;
@@ -5931,8 +6773,8 @@
     } else if (halfDiffSecs <= -3) {
       badgeText = '💪 Сильная концовка';
       badgeGood = true;
-    } else if (durs[0] < avgSplitMs * 0.65 && halfDiffSecs >= 10) {
-      badgeText = '🚀 Слишком быстрый старт';
+    } else if (isTrueHotStart) {
+      badgeText = '🚀 Слишком быстрые R2–R3';
     } else if (stdSecs <= 10) {
       badgeText = '🎯 Стабильный темп';
       badgeGood = true;
@@ -5964,23 +6806,51 @@
       }
     }
 
-    // Hot start analysis
-    if (durs[0] < avgSplitMs * 0.65 && halfDiffSecs >= 8) {
-      const recStartSecs = Math.max(Math.round(durs[0] / 1000) + 10, Math.round((avgSplitMs * 0.85) / 1000));
+    // Hot start analysis (calibrated on R2-R3 full work+rest rounds)
+    if (isTrueHotStart) {
+      const recStartSecs = Math.round((pacedAvgMs * 0.96) / 1000);
       tips.push({
         positive: false,
-        html: `<strong>Взрывной старт:</strong> 1-й круг (${formatDurationMs(durs[0])}) намного быстрее среднего, из-за чего во 2-й половине темп просел на +${halfDiffSecs}с. Попробуй начать 1–2 круги спокойнее (~${formatTime(recStartSecs)}).`
+        html: `<strong>Быстрые 2–3 круги:</strong> с учётом пауз R2–R3 (${formatDurationMs(earlyPacedAvg)}) были заметно быстрее рабочего ритма (${formatDurationMs(pacedAvgMs)}), из-за чего 2-я половина просела на +${halfDiffSecs}с. Держи R2–R3 ближе к ~${formatTime(recStartSecs)}.`
       });
     } else if (halfDiffSecs <= 2) {
       tips.push({
         positive: true,
-        html: `<strong>Отличная выносливость:</strong> 2-я половина прошла не медленнее 1-й (${formatDurationMs(firstHalfAvg)} → ${formatDurationMs(secondHalfAvg)}). Ты грамотно разложил силы.`
+        html: `<strong>Отличная выносливость (с R2):</strong> 2-я половина прошла не медленнее 1-й (${formatDurationMs(firstHalfAvg)} → ${formatDurationMs(secondHalfAvg)}). Ты грамотно разложил паузы и силы.`
       });
     } else if (maxJumpMs >= 15000 && maxJumpRound >= 4) {
       tips.push({
         positive: false,
         html: `<strong>Точка спада — круг ${maxJumpRound}:</strong> просадка на +${Math.round(maxJumpMs / 1000)}с к предыдущему. В следующий раз перед этим рубежом держи короткие паузы (3–5 сек) и сразу заходи на 1-е упражнение.`
       });
+    }
+
+    // All-time progress insight across history
+    const formulaKeyNow = getFormulaKey(state.exercises);
+    const allStatsPrior = computeAllTimeProgressStats(priorHistory, state.workoutName, state.durationMinutes, formulaKeyNow);
+    if (allStatsPrior && allStatsPrior.totalWorkouts >= 1) {
+      const totalSessionsNow = allStatsPrior.totalWorkouts + 1;
+      const totalRoundsNow = allStatsPrior.totalRoundsAll + workout.completedRounds;
+      const roundsDiffFromFirst = workout.completedRounds - allStatsPrior.firstRounds;
+      const avgGainSec = allStatsPrior.firstAvgMs > 0 ? Math.round((allStatsPrior.firstAvgMs - avgSplitMs) / 1000) : 0;
+      const wWord = pluralRu(totalSessionsNow, 'тренировка', 'тренировки', 'тренировок');
+      const rWord = pluralRu(totalRoundsNow, 'круг', 'круга', 'кругов');
+
+      if (allStatsPrior.isSameWod && (roundsDiffFromFirst !== 0 || Math.abs(avgGainSec) >= 2)) {
+        const growthWord = roundsDiffFromFirst >= 0 ? `+${roundsDiffFromFirst}` : `−${Math.abs(roundsDiffFromFirst)}`;
+        const paceNote = avgGainSec >= 2
+          ? `, средний круг быстрее на ${avgGainSec}с`
+          : (avgGainSec <= -2 ? `, средний круг медленнее на ${Math.abs(avgGainSec)}с` : '');
+        tips.push({
+          positive: roundsDiffFromFirst >= 0 && avgGainSec >= -1,
+          html: `<strong>Прогресс за всё время (${totalSessionsNow} ${wWord}, ${totalRoundsNow} ${rWord}):</strong> с ${allStatsPrior.firstRounds} до ${workout.completedRounds} кр. (${growthWord} кр.)${paceNote}.`
+        });
+      } else {
+        tips.push({
+          positive: true,
+          html: `<strong>Всего за историю:</strong> ${totalSessionsNow} ${wWord} и ${totalRoundsNow} ${rWord} в копилке.`
+        });
+      }
     }
 
     // Concrete next-workout target
@@ -5998,6 +6868,7 @@
       : `${splits.length} кр.`;
     const compareLbl = prevSession ? 'К прошлой' : 'Выполнено';
     const halfVal = `${halfDiffSecs > 0 ? '+' : (halfDiffSecs < 0 ? '−' : '')}${Math.abs(halfDiffSecs)}с`;
+    const visibleTips = tips.slice(0, 4);
 
     finishCoachBody.innerHTML = `
       <div class="coach-metrics-row">
@@ -6015,9 +6886,27 @@
         </div>
       </div>
       <div class="coach-tips-list">
-        ${tips.slice(0, 3).map(t => `<div class="coach-tip-item ${t.positive ? 'positive' : ''}">${t.html}</div>`).join('')}
+        ${visibleTips.map(t => `<div class="coach-tip-item ${t.positive ? 'positive' : ''}">${t.html}</div>`).join('')}
       </div>
     `;
+
+    // Build natural Russian TTS script matching the visible breakdown
+    const speechParts = [];
+    const cleanBadge = cleanTextForSpeech(badgeText);
+    if (cleanBadge) speechParts.push(`Разбор тренера: ${cleanBadge}.`);
+    const halfPhrase = halfDiffSecs === 0
+      ? 'Вторая половина прошла в том же темпе, что и первая.'
+      : (halfDiffSecs < 0
+        ? `Вторая половина быстрее первой на ${formatSpeechDuration(Math.abs(halfDiffSecs))}.`
+        : `Вторая половина медленнее первой на ${formatSpeechDuration(halfDiffSecs)}.`);
+    speechParts.push(halfPhrase);
+    speechParts.push(`Разброс темпа плюс-минус ${formatSpeechDuration(stdSecs)}.`);
+    visibleTips.forEach(t => {
+      const cleaned = cleanTextForSpeech(t.html);
+      if (cleaned) speechParts.push(cleaned);
+    });
+    lastFinishCoachSpeech = speechParts.join(' ');
+    updateSpeakCoachBtnUI(false);
   }
 
   function renderResultsScreen(actualDurationMs) {
@@ -6173,7 +7062,12 @@
     try { localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(history)); } catch (e) {}
     saveDurableSnapshot();
     if (isCloudSyncActive()) {
-      window.AMRAPCloud.updateWorkoutPartialInCloud(currentFinishRecordId, partialTotal, partialBreakdown).catch(() => {});
+      window.AMRAPCloud.updateWorkoutPartialInCloud(
+        currentFinishRecordId,
+        partialTotal,
+        partialBreakdown,
+        history[idx].exercises
+      ).catch(() => {});
     }
   }
 
@@ -6297,11 +7191,31 @@
   }
 
   // FINISH SCREEN BUTTONS
+  if (btnSpeakFinishCoach) {
+    btnSpeakFinishCoach.addEventListener('click', () => {
+      if (coachSpeechPlaying) {
+        stopSpeech();
+        return;
+      }
+      if (!lastFinishCoachSpeech) {
+        showToast('Нет разбора для озвучки');
+        return;
+      }
+      if (!('speechSynthesis' in window)) {
+        showToast('Озвучка не поддерживается в этом браузере');
+        return;
+      }
+      speak(lastFinishCoachSpeech, state.voicePrefs.rate || 1.1, true, { isCoach: true });
+    });
+  }
+
   btnFinishToHome.addEventListener('click', () => {
+    stopSpeech();
     switchTab('setup');
   });
 
   btnFinishViewHistory.addEventListener('click', () => {
+    stopSpeech();
     switchTab('history');
   });
 
@@ -6446,33 +7360,52 @@
     const pointsSource = isPace ? paceItems : valid;
 
     if (pointsSource.length < 2) {
+      if (historyChartLegend) historyChartLegend.classList.remove('visible');
       historyProgressChart.innerHTML = '<div style="display:flex; align-items:center; justify-content:center; height:100%; color:var(--text-muted); font-size:0.76rem; text-align:center; padding:0 12px;">Выполни минимум 2 тренировки этой программы, чтобы увидеть линию прогресса</div>';
       return;
     }
 
     const width = 420;
-    const height = 118;
-    const padL = 22;
-    const padR = 22;
-    const padT = 22;
-    const padB = 22;
+    const height = 128;
+    const padL = 24;
+    const padR = 24;
+    const padT = 24;
+    const padB = 24;
     const plotW = width - padL - padR;
     const plotH = height - padT - padB;
 
-    const values = pointsSource.map(item => isPace ? Math.round(item.avgSplitMs / 1000) : item.completedRounds);
+    const rawItems = pointsSource.map(item => {
+      const val = isPace ? Math.round(item.avgSplitMs / 1000) : item.completedRounds;
+      const early = isEarlyFinishRecord(item);
+      const projRaw = (!isPace && early) ? getProjectedFullRounds(item) : null;
+      const projVal = (projRaw && projRaw > item.completedRounds + 0.15) ? Number(projRaw.toFixed(1)) : null;
+      return { item, val, early, projVal };
+    });
+
+    const hasProjected = rawItems.some(r => r.projVal !== null);
+    if (historyChartLegend) {
+      historyChartLegend.classList.toggle('visible', !isPace && hasProjected);
+    }
+
+    const values = rawItems.map(r => r.val);
+    const scaleValues = rawItems.flatMap(r => r.projVal !== null ? [r.val, r.projVal] : [r.val]);
     const minVal = Math.min(...values);
     const maxVal = Math.max(...values);
-    const range = Math.max(1, maxVal - minVal);
-    const padVal = range * 0.18;
-    const low = Math.max(0, minVal - padVal);
-    const high = maxVal + padVal;
+    const scaleMin = Math.min(...scaleValues);
+    const scaleMax = Math.max(...scaleValues);
+    const range = Math.max(1, scaleMax - scaleMin);
+    const padVal = range * 0.2;
+    const low = Math.max(0, scaleMin - padVal);
+    const high = scaleMax + padVal;
     const span = Math.max(1, high - low);
 
-    const coords = pointsSource.map((item, i) => {
-      const x = padL + (i / (pointsSource.length - 1)) * plotW;
-      const val = values[i];
-      const y = padT + plotH - ((val - low) / span) * plotH;
-      return { x, y, val, early: isEarlyFinishRecord(item), dateLabel: formatShortDate(item.date) };
+    const coords = rawItems.map((r, i) => {
+      const x = padL + (i / (rawItems.length - 1)) * plotW;
+      const y = padT + plotH - ((r.val - low) / span) * plotH;
+      const projY = r.projVal !== null
+        ? (padT + plotH - ((r.projVal - low) / span) * plotH)
+        : null;
+      return { x, y, val: r.val, early: r.early, projVal: r.projVal, projY, dateLabel: formatShortDate(r.item.date) };
     });
 
     const strokeColor = isPace ? 'var(--accent-blue)' : 'var(--accent-primary)';
@@ -6481,6 +7414,10 @@
     const areaPath = `M ${coords[0].x.toFixed(1)},${(padT + plotH).toFixed(1)} ` +
       coords.map(c => `L ${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ') +
       ` L ${coords[coords.length - 1].x.toFixed(1)},${(padT + plotH).toFixed(1)} Z`;
+
+    const projLineSvg = hasProjected
+      ? `<polyline points="${coords.map(c => `${c.x.toFixed(1)},${(c.projY !== null ? c.projY : c.y).toFixed(1)}`).join(' ')}" fill="none" stroke="var(--accent-blue)" stroke-width="1.8" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round" opacity="0.72" />`
+      : '';
 
     const showEveryDate = coords.length <= 7 ? 1 : 2;
     const dotsSvg = coords.map((c, idx) => {
@@ -6493,9 +7430,20 @@
       const circleFill = (c.early && !isPace) ? 'var(--bg-secondary)' : dotColor;
       const circleStroke = (c.early && !isPace) ? dotColor : 'var(--bg-secondary)';
       const circleStrokeW = (c.early && !isPace) ? 2.3 : 1.5;
+      const valY = (c.projY !== null && Math.abs(c.y - c.projY) < 22)
+        ? Math.min(padT + plotH - 2, c.y + 13)
+        : (c.y - 7);
+      const projMarkerSvg = c.projY !== null
+        ? `
+          <line x1="${c.x.toFixed(1)}" y1="${c.y.toFixed(1)}" x2="${c.x.toFixed(1)}" y2="${c.projY.toFixed(1)}" stroke="var(--accent-blue)" stroke-width="1.4" stroke-dasharray="2.5 2.5" opacity="0.78" />
+          <polygon points="${c.x.toFixed(1)},${(c.projY - 4).toFixed(1)} ${(c.x + 4).toFixed(1)},${c.projY.toFixed(1)} ${c.x.toFixed(1)},${(c.projY + 4).toFixed(1)} ${(c.x - 4).toFixed(1)},${c.projY.toFixed(1)}" fill="var(--bg-secondary)" stroke="var(--accent-blue)" stroke-width="1.8" />
+          <text x="${c.x.toFixed(1)}" y="${(c.projY - 7).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="800" font-family="var(--font-mono)" fill="var(--accent-blue)" style="paint-order:stroke; stroke:var(--bg-secondary); stroke-width:3px;">≈${c.projVal.toFixed(1)}</text>
+        `
+        : '';
       return `
+        ${projMarkerSvg}
         <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${isLast ? 4.5 : 3.5}" fill="${circleFill}" stroke="${circleStroke}" stroke-width="${circleStrokeW}" />
-        ${showVal ? `<text x="${c.x.toFixed(1)}" y="${(c.y - 7).toFixed(1)}" text-anchor="middle" font-size="${isPace ? 8.5 : 9.5}" font-weight="800" font-family="var(--font-mono)" fill="${dotColor}" style="paint-order:stroke; stroke:var(--bg-secondary); stroke-width:3px;">${valStr}</text>` : ''}
+        ${showVal ? `<text x="${c.x.toFixed(1)}" y="${valY.toFixed(1)}" text-anchor="middle" font-size="${isPace ? 8.5 : 9.5}" font-weight="800" font-family="var(--font-mono)" fill="${dotColor}" style="paint-order:stroke; stroke:var(--bg-secondary); stroke-width:3px;">${valStr}</text>` : ''}
         ${showDate ? `<text x="${c.x.toFixed(1)}" y="${height - 4}" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--text-muted)">${c.dateLabel}</text>` : ''}
       `;
     }).join('');
@@ -6510,6 +7458,7 @@
         </defs>
         <line x1="${padL}" y1="${(padT + plotH).toFixed(1)}" x2="${width - padR}" y2="${(padT + plotH).toFixed(1)}" stroke="var(--border-color)" stroke-width="1" />
         <path d="${areaPath}" fill="url(#${gradId})" />
+        ${projLineSvg}
         <polyline points="${linePoints}" fill="none" stroke="${strokeColor}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
         ${dotsSvg}
       </svg>
@@ -6581,6 +7530,13 @@
         : `${item.completedRounds} ${getPluralRounds(item.completedRounds)}`;
       const hasSplits = Array.isArray(item.splits) && item.splits.length > 0;
       const bestMs = hasSplits ? Math.min(...item.splits.map(s => s.durationMs)) : 0;
+      const r2PlusSplits = hasSplits && item.splits.length >= 2 ? item.splits.slice(1) : [];
+      const avgR2PlusMs = r2PlusSplits.length > 0
+        ? (r2PlusSplits.reduce((a, b) => a + (b.durationMs || 0), 0) / r2PlusSplits.length)
+        : 0;
+      const r2Suffix = (avgR2PlusMs > 0 && Math.abs(avgR2PlusMs - (item.avgSplitMs || 0)) >= 1500)
+        ? ` (с R2: ${formatDurationMs(avgR2PlusMs)})`
+        : '';
       const splitsHtml = hasSplits
         ? `
           <button type="button" class="history-splits-toggle" data-toggle-splits="${escapeHtml(itemId)}">Сплиты (${item.splits.length}) ▾</button>
@@ -6596,21 +7552,29 @@
             <span style="font-size:0.75rem; color:var(--text-muted); font-weight:600;">${formatDateRussian(item.date)}</span>
             <div style="display:flex; align-items:center; gap:6px;">
               <span style="font-size:1rem; font-weight:900; font-family:var(--font-mono); color:var(--accent-primary);">${scoreStr}</span>
-              <button type="button" class="btn-del-history-item" data-id="${escapeHtml(itemId)}" title="Удалить запись" aria-label="Удалить запись">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="3 6 5 6 21 6"/>
-                  <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
-                  <path d="M10 11v6"/>
-                  <path d="M14 11v6"/>
-                  <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
-                </svg>
-              </button>
+              <div class="history-card-actions">
+                <button type="button" class="btn-edit-history-item" data-id="${escapeHtml(itemId)}" title="Редактировать запись" aria-label="Редактировать запись">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 20h9"/>
+                    <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+                  </svg>
+                </button>
+                <button type="button" class="btn-del-history-item" data-id="${escapeHtml(itemId)}" title="Удалить запись" aria-label="Удалить запись">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="3 6 5 6 21 6"/>
+                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+                    <path d="M10 11v6"/>
+                    <path d="M14 11v6"/>
+                    <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+                  </svg>
+                </button>
+              </div>
             </div>
           </div>
           <div style="font-size:0.78rem; color:var(--text-secondary); line-height:1.45;">
             <div><strong>${escapeHtml(item.workoutName || 'AMRAP')}</strong>${formulaBadge}: ${formatDurationMs(item.totalDurationMs)} / ${item.presetMinutes} мин${earlyTag}</div>
             <div>${exStr}</div>
-            <div style="color:var(--text-muted); margin-top:2px;">Ср. круг: ${formatDurationMs(item.avgSplitMs)} • Лучший: ${formatDurationMs(item.bestSplitMs)}</div>
+            <div style="color:var(--text-muted); margin-top:2px;">Ср. круг: ${formatDurationMs(item.avgSplitMs)}${r2Suffix} • Лучший: ${formatDurationMs(item.bestSplitMs)}</div>
             ${splitsHtml}
           </div>
         </div>
@@ -6685,6 +7649,250 @@
     reader.readAsText(file);
   });
 
+  // ==================== EDIT SAVED WORKOUT MODAL ====================
+  function openEditHistoryItemModal(id) {
+    const history = getHistory();
+    const target = history.find((item, idx) => (item.id || ('wod_' + idx)) === id);
+    if (!target) return;
+
+    editingHistoryId = id;
+    const partialMap = new Map();
+    if (Array.isArray(target.partialBreakdown)) {
+      target.partialBreakdown.forEach(p => {
+        if (p && p.name) {
+          partialMap.set(String(p.name).trim().toLowerCase(), Math.max(0, Math.round(Number(p.reps) || 0)));
+        }
+      });
+    }
+
+    const rounds = Math.max(0, Math.round(Number(target.completedRounds) || 0));
+    const exercises = Array.isArray(target.exercises)
+      ? target.exercises.map(ex => {
+          const name = String((ex && ex.name) || 'упражнение').trim() || 'упражнение';
+          const repsPerRound = Math.max(1, Math.round(Number(ex && (ex.repsPerRound ?? ex.reps)) || 1));
+          const partial = partialMap.get(name.toLowerCase()) || 0;
+          const totalReps = Math.max(0, Math.round(Number(ex && ex.totalReps) || 0));
+          return { name, repsPerRound, partial, totalReps };
+        })
+      : [];
+
+    editingHistoryDraft = {
+      workoutName: String(target.workoutName || 'AMRAP'),
+      completedRounds: rounds,
+      exercises
+    };
+
+    if (inputEditHistoryName) inputEditHistoryName.value = editingHistoryDraft.workoutName;
+    if (inputEditHistoryRounds) inputEditHistoryRounds.value = String(editingHistoryDraft.completedRounds);
+    renderEditHistoryModalBody();
+    if (modalEditHistoryItem) modalEditHistoryItem.classList.add('active');
+  }
+
+  function closeEditHistoryItemModal() {
+    editingHistoryId = null;
+    editingHistoryDraft = null;
+    if (modalEditHistoryItem) modalEditHistoryItem.classList.remove('active');
+  }
+
+  function recalcEditHistoryTotalsFromFormula() {
+    if (!editingHistoryDraft) return;
+    const r = Math.max(0, Math.min(500, Math.round(Number(editingHistoryDraft.completedRounds) || 0)));
+    editingHistoryDraft.exercises.forEach(ex => {
+      ex.totalReps = (ex.repsPerRound * r) + ex.partial;
+    });
+    renderEditHistoryModalBody();
+  }
+
+  function renderEditHistoryModalBody() {
+    if (!editingHistoryDraft || !editHistoryExList) return;
+    const r = Math.max(0, Math.min(500, Math.round(Number(editingHistoryDraft.completedRounds) || 0)));
+    const mismatches = [];
+
+    editHistoryExList.innerHTML = editingHistoryDraft.exercises.map((ex, i) => {
+      const expected = (ex.repsPerRound * r) + ex.partial;
+      const isMismatch = ex.totalReps !== expected;
+      if (isMismatch) {
+        mismatches.push(`${ex.name}: ${ex.totalReps} вместо ${expected}`);
+      }
+      return `
+        <div class="edit-ex-card" data-eidx="${i}">
+          <div class="edit-ex-name">${escapeHtml(ex.name)}</div>
+          <div class="edit-ex-cols">
+            <div class="edit-ex-col">
+              <label for="edit-ex-rpr-${i}">За круг</label>
+              <input type="number" id="edit-ex-rpr-${i}" data-efield="repsPerRound" data-eidx="${i}" min="1" max="999" value="${ex.repsPerRound}" />
+            </div>
+            <div class="edit-ex-col">
+              <label for="edit-ex-part-${i}">Неполн.</label>
+              <input type="number" id="edit-ex-part-${i}" data-efield="partial" data-eidx="${i}" min="0" max="999" value="${ex.partial}" />
+            </div>
+            <div class="edit-ex-col">
+              <label for="edit-ex-tot-${i}">Всего</label>
+              <input type="number" id="edit-ex-tot-${i}" class="${isMismatch ? 'mismatch' : ''}" data-efield="totalReps" data-eidx="${i}" min="0" max="100000" value="${ex.totalReps}" />
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    if (editAnomalyBanner && editAnomalyText) {
+      if (mismatches.length > 0) {
+        editAnomalyText.textContent = `Расхождение с формулой (${mismatches.join('; ')}). Можно исправить в один клик:`;
+        editAnomalyBanner.classList.add('visible');
+      } else {
+        editAnomalyBanner.classList.remove('visible');
+      }
+    }
+
+    updateEditHistorySummaryOnly();
+  }
+
+  function updateEditHistorySummaryOnly() {
+    if (!editingHistoryDraft) return;
+    const r = Math.max(0, Math.min(500, Math.round(Number(editingHistoryDraft.completedRounds) || 0)));
+    const formula = getFormulaKey(editingHistoryDraft.exercises);
+    const partialTotal = editingHistoryDraft.exercises.reduce((s, e) => s + (e.partial || 0), 0);
+    const totalSum = editingHistoryDraft.exercises.reduce((s, e) => s + (e.totalReps || 0), 0);
+    if (editSummaryFormula) editSummaryFormula.textContent = formula || '—';
+    if (editSummaryScore) editSummaryScore.textContent = partialTotal > 0 ? `${r} кр. + ${partialTotal}` : `${r} кр.`;
+    if (editSummaryTotal) editSummaryTotal.textContent = String(totalSum);
+  }
+
+  if (btnCloseEditHistory) btnCloseEditHistory.addEventListener('click', closeEditHistoryItemModal);
+  if (btnCancelEditHistory) btnCancelEditHistory.addEventListener('click', closeEditHistoryItemModal);
+  if (modalEditHistoryItem) {
+    modalEditHistoryItem.addEventListener('click', (e) => {
+      if (e.target === modalEditHistoryItem) closeEditHistoryItemModal();
+    });
+  }
+  if (inputEditHistoryName) {
+    inputEditHistoryName.addEventListener('input', () => {
+      if (editingHistoryDraft) editingHistoryDraft.workoutName = inputEditHistoryName.value;
+    });
+  }
+  if (btnEditRoundsMinus) {
+    btnEditRoundsMinus.addEventListener('click', () => {
+      if (!editingHistoryDraft) return;
+      editingHistoryDraft.completedRounds = Math.max(0, editingHistoryDraft.completedRounds - 1);
+      if (inputEditHistoryRounds) inputEditHistoryRounds.value = String(editingHistoryDraft.completedRounds);
+      recalcEditHistoryTotalsFromFormula();
+    });
+  }
+  if (btnEditRoundsPlus) {
+    btnEditRoundsPlus.addEventListener('click', () => {
+      if (!editingHistoryDraft) return;
+      editingHistoryDraft.completedRounds = Math.min(500, editingHistoryDraft.completedRounds + 1);
+      if (inputEditHistoryRounds) inputEditHistoryRounds.value = String(editingHistoryDraft.completedRounds);
+      recalcEditHistoryTotalsFromFormula();
+    });
+  }
+  if (inputEditHistoryRounds) {
+    inputEditHistoryRounds.addEventListener('input', () => {
+      if (!editingHistoryDraft) return;
+      editingHistoryDraft.completedRounds = Math.max(0, Math.min(500, parseInt(inputEditHistoryRounds.value) || 0));
+      recalcEditHistoryTotalsFromFormula();
+    });
+  }
+  if (btnEditFixFormula) btnEditFixFormula.addEventListener('click', recalcEditHistoryTotalsFromFormula);
+  if (btnEditRecalcAll) btnEditRecalcAll.addEventListener('click', recalcEditHistoryTotalsFromFormula);
+  if (editHistoryExList) {
+    editHistoryExList.addEventListener('input', (e) => {
+      if (!editingHistoryDraft) return;
+      const inp = e.target.closest('input[data-efield]');
+      if (!inp) return;
+      const idx = parseInt(inp.dataset.eidx);
+      const field = inp.dataset.efield;
+      const ex = editingHistoryDraft.exercises[idx];
+      if (!ex) return;
+
+      if (field === 'repsPerRound') {
+        ex.repsPerRound = Math.max(1, Math.min(999, parseInt(inp.value) || 1));
+        ex.totalReps = (ex.repsPerRound * editingHistoryDraft.completedRounds) + ex.partial;
+        const totEl = document.getElementById(`edit-ex-tot-${idx}`);
+        if (totEl) {
+          totEl.value = String(ex.totalReps);
+          totEl.classList.remove('mismatch');
+        }
+      } else if (field === 'partial') {
+        ex.partial = Math.max(0, Math.min(999, parseInt(inp.value) || 0));
+        ex.totalReps = (ex.repsPerRound * editingHistoryDraft.completedRounds) + ex.partial;
+        const totEl = document.getElementById(`edit-ex-tot-${idx}`);
+        if (totEl) {
+          totEl.value = String(ex.totalReps);
+          totEl.classList.remove('mismatch');
+        }
+      } else if (field === 'totalReps') {
+        ex.totalReps = Math.max(0, Math.min(100000, parseInt(inp.value) || 0));
+        const expected = (ex.repsPerRound * editingHistoryDraft.completedRounds) + ex.partial;
+        inp.classList.toggle('mismatch', ex.totalReps !== expected);
+      }
+
+      // Refresh anomaly banner state & summary without losing focus
+      const mismatches = [];
+      editingHistoryDraft.exercises.forEach(item => {
+        const exp = (item.repsPerRound * editingHistoryDraft.completedRounds) + item.partial;
+        if (item.totalReps !== exp) mismatches.push(`${item.name}: ${item.totalReps} вместо ${exp}`);
+      });
+      if (editAnomalyBanner && editAnomalyText) {
+        if (mismatches.length > 0) {
+          editAnomalyText.textContent = `Расхождение с формулой (${mismatches.join('; ')}). Можно исправить в один клик:`;
+          editAnomalyBanner.classList.add('visible');
+        } else {
+          editAnomalyBanner.classList.remove('visible');
+        }
+      }
+      updateEditHistorySummaryOnly();
+    });
+  }
+
+  if (btnSaveEditHistory) {
+    btnSaveEditHistory.addEventListener('click', () => {
+      if (!editingHistoryId || !editingHistoryDraft) {
+        closeEditHistoryItemModal();
+        return;
+      }
+      const history = getHistory();
+      const idx = history.findIndex((item, i) => (item.id || ('wod_' + i)) === editingHistoryId);
+      if (idx === -1) {
+        closeEditHistoryItemModal();
+        return;
+      }
+
+      const rec = history[idx];
+      const cleanName = String(editingHistoryDraft.workoutName || '').trim().slice(0, 80) || rec.workoutName || 'AMRAP';
+      const cleanRounds = Math.max(0, Math.min(500, Math.round(Number(editingHistoryDraft.completedRounds) || 0)));
+      const updatedExercises = editingHistoryDraft.exercises.map(ex => ({
+        name: ex.name,
+        repsPerRound: Math.max(1, Math.min(999, Math.round(ex.repsPerRound) || 1)),
+        totalReps: Math.max(0, Math.min(100000, Math.round(ex.totalReps) || 0))
+      }));
+      const partialBreakdown = editingHistoryDraft.exercises
+        .filter(ex => ex.partial > 0)
+        .map(ex => ({ name: ex.name, reps: Math.min(999, Math.round(ex.partial)) }));
+      const partialRepsTotal = partialBreakdown.reduce((s, p) => s + p.reps, 0);
+      const totalRepsSum = updatedExercises.reduce((s, e) => s + e.totalReps, 0);
+
+      rec.workoutName = cleanName;
+      rec.completedRounds = cleanRounds;
+      rec.exercises = updatedExercises;
+      rec.partialBreakdown = partialBreakdown;
+      rec.partialRepsTotal = partialRepsTotal;
+      rec.totalRepsSum = totalRepsSum;
+      rec.formulaKey = getFormulaKey(updatedExercises);
+
+      try { localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(history)); } catch (e) {}
+      saveDurableSnapshot();
+      if (isCloudSyncActive()) {
+        window.AMRAPCloud.saveWorkoutToCloud(rec, getCurrentSettingsForCloud()).catch(() => {});
+      }
+      closeEditHistoryItemModal();
+      renderHistoryModalContent();
+      updateOverviewStats();
+      updatePaceModeUI();
+      showToast('Запись обновлена');
+    });
+  }
+
   function openDeleteHistoryItemModal(id) {
     const history = getHistory();
     const target = history.find((item, idx) => (item.id || ('wod_' + idx)) === id);
@@ -6728,6 +7936,13 @@
         const cnt = countMatch ? countMatch[1] : '';
         splitToggle.textContent = `Сплиты (${cnt}) ${isOpen ? '▴' : '▾'}`;
       }
+      return;
+    }
+
+    const editBtn = e.target.closest('.btn-edit-history-item');
+    if (editBtn) {
+      const id = editBtn.dataset.id;
+      if (id) openEditHistoryItemModal(id);
       return;
     }
 
@@ -6862,14 +8077,30 @@
     [toggleVoiceRoundSummary, 'roundSummary'],
     [toggleVoiceRoundIntervals, 'roundIntervals'],
     [toggleVoiceDelayWarnings, 'delayWarnings'],
+    [toggleVoiceFastStart, 'fastStartAlert'],
     [toggleVoiceMotivation, 'motivation'],
-    [toggleVoiceCountdown, 'countdown']
+    [toggleVoiceCountdown, 'countdown'],
+    [toggleVoiceAutoCoach, 'autoSpeakFinishCoach']
   ].forEach(([el, key]) => {
+    if (!el) return;
     el.addEventListener('change', () => {
       state.voicePrefs[key] = el.checked;
       saveSettings();
     });
   });
+
+  if (voiceLeadPills) {
+    voiceLeadPills.addEventListener('click', (e) => {
+      const btn = e.target.closest('.voice-rate-btn[data-lead]');
+      if (!btn) return;
+      const lead = parseInt(btn.dataset.lead, 10);
+      if (!Number.isFinite(lead)) return;
+      state.voicePrefs.leadTimeSec = Math.max(0, Math.min(3, lead));
+      saveSettings();
+      syncVoiceSettingsModalUI();
+      showToast(lead === 0 ? 'Озвучка точно по таймеру' : `Озвучка заранее на ${lead} ${pluralRu(lead, 'секунду', 'секунды', 'секунд')}`);
+    });
+  }
 
   voiceRatePills.addEventListener('click', (e) => {
     const btn = e.target.closest('.voice-rate-btn');
@@ -6882,9 +8113,11 @@
   });
 
   btnTestVoice.addEventListener('click', () => {
+    const leadSec = getVoiceLeadSec();
+    const leadHint = leadSec > 0 ? ` Опережение таймера ${leadSec} ${pluralRu(leadSec, 'секунда', 'секунды', 'секунд')}.` : '';
     const sample = state.voicePrefs.motivation
-      ? 'Круг 5, время одна минута десять секунд. Опережение пять секунд. Ровный темп как метроном!'
-      : 'Круг 5, время одна минута десять секунд. Осталось десять минут.';
+      ? `Круг 5, время одна минута десять секунд. Опережение пять секунд. Ровный темп как метроном!${leadHint}`
+      : `Круг 5, время одна минута десять секунд. Осталось десять минут.${leadHint}`;
     speak(sample, state.voicePrefs.rate || 1.1, true);
   });
 
@@ -6974,6 +8207,8 @@
         recordBeatenSpoken: (saved.completedRounds || 0) > histRef.recordRounds,
         hotStartWarned: (saved.completedRounds || 0) >= 2,
         projectionSpoken: elapsedRatio >= 0.65,
+        overallProgressSpoken: elapsedRatio >= 0.65,
+        allTimeStats: computeAllTimeProgressStats(getHistory(), state.workoutName, state.durationMinutes, restoredFormula),
         lastCoachRound: saved.completedRounds || 0,
         lastCoachCategory: '',
         roundLockUntil: 0,
@@ -7001,9 +8236,10 @@
       }
 
       const restoredRoundSecs = Math.floor(getCurrentRoundElapsedMs(now) / 1000);
-      workout.lastSpokenRoundSec = restoredRoundSecs >= 30
-        ? Math.floor(restoredRoundSecs / 10) * 10
-        : (restoredRoundSecs >= 15 ? 15 : 0);
+      const restoredEffectiveSecs = restoredRoundSecs + getVoiceLeadSec();
+      workout.lastSpokenRoundSec = restoredEffectiveSecs >= 30
+        ? Math.floor(restoredEffectiveSecs / 10) * 10
+        : (restoredEffectiveSecs >= 15 ? 15 : 0);
       enterFocusScreen(screenWorkout);
       liveCurrentRoundNum.textContent = String(workout.completedRounds + 1);
       liveCurrentRoundTimer.textContent = formatTime(restoredRoundSecs);
@@ -7363,6 +8599,85 @@
     });
   }
 
+  // SAFE APP REINSTALL (Scoped strictly to AMRAP caches & SW directory; preserves all user saves and sibling GitHub Pages apps)
+  const AMRAP_CACHE_PREFIX = 'amrap-pwa-shell-';
+
+  async function performSafeAmrapReinstall() {
+    if (btnConfirmReinstall) {
+      btnConfirmReinstall.disabled = true;
+      btnConfirmReinstall.textContent = 'Обновление...';
+    }
+    try {
+      // 1. Ensure durable backup snapshot is up-to-date before reload
+      saveDurableSnapshot();
+
+      // 2. Delete ONLY caches belonging to this AMRAP app (leave sibling GitHub Pages caches untouched)
+      if ('caches' in window) {
+        const keys = await caches.keys();
+        const amrapKeys = keys.filter(k => k.startsWith(AMRAP_CACHE_PREFIX));
+        await Promise.all(amrapKeys.map(k => caches.delete(k)));
+      }
+
+      // 3. Unregister ONLY Service Worker registrations scoped to this app's directory
+      if ('serviceWorker' in navigator) {
+        const appScopeHref = new URL('./', document.baseURI).href;
+        const regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(
+          regs
+            .filter(reg => reg.scope === appScopeHref)
+            .map(reg => reg.unregister().catch(() => false))
+        );
+      }
+
+      // 4. Reload with cache-busting query param so fresh files are fetched from server
+      const nextUrl = new URL(window.location.href);
+      nextUrl.searchParams.set('reinstalled', String(Date.now()));
+      window.location.replace(nextUrl.toString());
+    } catch (err) {
+      if (btnConfirmReinstall) {
+        btnConfirmReinstall.disabled = false;
+        btnConfirmReinstall.textContent = 'Переустановить';
+      }
+      showToast('Не удалось переустановить. Проверьте сеть.');
+    }
+  }
+
+  function setupSafeReinstallUI() {
+    if (btnReinstallApp && modalConfirmReinstall) {
+      btnReinstallApp.addEventListener('click', () => {
+        if (workout && workout.active) {
+          showToast('Завершите тренировку перед переустановкой');
+          return;
+        }
+        modalConfirmReinstall.classList.add('active');
+      });
+    }
+    if (btnCancelReinstall && modalConfirmReinstall) {
+      btnCancelReinstall.addEventListener('click', () => modalConfirmReinstall.classList.remove('active'));
+    }
+    if (modalConfirmReinstall) {
+      modalConfirmReinstall.addEventListener('click', (e) => {
+        if (e.target === modalConfirmReinstall) modalConfirmReinstall.classList.remove('active');
+      });
+    }
+    if (btnBackupBeforeReinstall) {
+      btnBackupBeforeReinstall.addEventListener('click', () => exportBackupFile(false));
+    }
+    if (btnConfirmReinstall) {
+      btnConfirmReinstall.addEventListener('click', performSafeAmrapReinstall);
+    }
+
+    // Clean up cache-busting query param after successful reinstall
+    try {
+      const url = new URL(window.location.href);
+      if (url.searchParams.has('reinstalled')) {
+        url.searchParams.delete('reinstalled');
+        window.history.replaceState({}, '', url.pathname + url.search + url.hash);
+        setTimeout(() => showToast('AMRAP обновлён — данные сохранены!'), 450);
+      }
+    } catch (e) {}
+  }
+
   // INITIALIZE APP
   loadSettings();
   applyTheme();
@@ -7373,6 +8688,7 @@
   restoreInterruptedWorkout();
   setupOfflineUpdates();
   setupPwaInstallPrompt();
+  setupSafeReinstallUI();
 
 })();
 </script>

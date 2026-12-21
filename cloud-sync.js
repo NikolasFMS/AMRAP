@@ -147,8 +147,11 @@ function sanitizeVoicePrefs(vp) {
     roundSummary: src.roundSummary !== false,
     roundIntervals: src.roundIntervals !== false,
     delayWarnings: src.delayWarnings !== false,
+    fastStartAlert: src.fastStartAlert !== false,
     motivation: src.motivation !== false,
     countdown: src.countdown !== false,
+    autoSpeakFinishCoach: src.autoSpeakFinishCoach !== false,
+    leadTimeSec: Math.round(clampNum(src.leadTimeSec, 0, 3, 0)),
     rate: clampNum(src.rate, 0.5, 2.0, 1.1),
   };
 }
@@ -255,11 +258,31 @@ function toCloudWorkoutFields(uid, localRec) {
 }
 
 function fromCloudWorkout(docData) {
-  const exercises = Array.isArray(docData.exercises) ? docData.exercises : [];
+  const rawExercises = Array.isArray(docData.exercises) ? docData.exercises : [];
   const partialBreakdown = Array.isArray(docData.partialBreakdown) ? docData.partialBreakdown : [];
   const partialRepsTotal = Number(docData.partialReps) || 0;
+  const rounds = Number(docData.rounds) || 0;
+
+  let exercises = rawExercises.map((e) => ({ ...e }));
+  const rawTotal = exercises.reduce((acc, e) => acc + (Number(e.totalReps) || 0), 0);
+  const baseRoundsTotal = exercises.reduce((acc, e) => acc + (Number(e.repsPerRound) || 0) * rounds, 0);
+
+  // Self-heal legacy cloud docs where partialReps was saved without adding to exercises[].totalReps
+  if (partialRepsTotal > 0 && exercises.length > 0 && rawTotal === baseRoundsTotal && partialBreakdown.length > 0) {
+    const partialByName = new Map(
+      partialBreakdown.map((p) => [String(p.name || '').trim().toLowerCase(), Number(p.reps) || 0])
+    );
+    exercises = exercises.map((e) => {
+      const add = partialByName.get(String(e.name || '').trim().toLowerCase()) || 0;
+      return { ...e, totalReps: (Number(e.totalReps) || 0) + add };
+    });
+  }
+
+  const exercisesSum = exercises.reduce((acc, e) => acc + (Number(e.totalReps) || 0), 0);
   const totalRepsSum =
-    exercises.reduce((acc, e) => acc + (Number(e.totalReps) || 0), 0);
+    partialRepsTotal > 0 && exercisesSum === baseRoundsTotal
+      ? exercisesSum + partialRepsTotal
+      : exercisesSum;
 
   return {
     id: docData.id,
@@ -268,7 +291,7 @@ function fromCloudWorkout(docData) {
     presetMinutes: docData.durationMinutes,
     totalDurationMs: (Number(docData.completedSeconds) || 0) * 1000,
     earlyFinish: !!docData.earlyFinish,
-    completedRounds: Number(docData.rounds) || 0,
+    completedRounds: rounds,
     partialRepsTotal,
     partialBreakdown,
     formulaKey: docData.formulaKey || computeFormulaKey(exercises),
@@ -399,7 +422,18 @@ async function saveWorkoutToCloud(localRec, localSettings) {
   const ref = doc(db, 'users', uid, 'workouts', docId);
 
   try {
-    if (knownCloudWorkoutIds.has(docId)) {
+    let existsInCloud = knownCloudWorkoutIds.has(docId);
+    if (!existsInCloud) {
+      try {
+        const existingSnap = await getDoc(ref);
+        if (existingSnap.exists()) {
+          existsInCloud = true;
+          knownCloudWorkoutIds.add(docId);
+        }
+      } catch (e) {}
+    }
+
+    if (existsInCloud) {
       const { id, ownerId, ...mutable } = fields;
       await updateDoc(ref, {
         ...mutable,
@@ -423,18 +457,22 @@ async function saveWorkoutToCloud(localRec, localSettings) {
   }
 }
 
-async function updateWorkoutPartialInCloud(rawId, partialReps, partialBreakdown) {
+async function updateWorkoutPartialInCloud(rawId, partialReps, partialBreakdown, exercises = null) {
   if (!canWriteCloud() || !rawId) return;
   const uid = currentUser.uid;
   const docId = sanitizeId(rawId, 'wod');
   if (!knownCloudWorkoutIds.has(docId)) return;
   const docPath = `users/${uid}/workouts/${docId}`;
   try {
-    await updateDoc(doc(db, 'users', uid, 'workouts', docId), {
+    const patch = {
       partialReps: Math.round(clampNum(partialReps, 0, 5000, 0)),
       partialBreakdown: sanitizePartialBreakdown(partialBreakdown),
       updatedAt: serverTimestamp(),
-    });
+    };
+    if (Array.isArray(exercises)) {
+      patch.exercises = sanitizeRecordExercises(exercises);
+    }
+    await updateDoc(doc(db, 'users', uid, 'workouts', docId), patch);
     lastSyncedAt = new Date().toISOString();
     syncStatus = 'synced';
     notifyListeners();

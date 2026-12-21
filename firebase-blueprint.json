@@ -56,7 +56,7 @@
         },
         "voicePrefs": {
           "type": "object",
-          "description": "Voice coach toggles and speech rate preferences."
+          "description": "Voice coach toggles (including anti-false-start R2-R3 alert and post-workout coach auto-speak), timer announcement lead time (0 to 3 seconds), and speech rate preferences."
         },
         "createdAt": {
           "type": "string",
