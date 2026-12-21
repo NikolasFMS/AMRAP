@@ -27,7 +27,7 @@ let testEnv: RulesTestEnvironment;
 function validProfile(uid: string) {
   return {
     ownerId: uid,
-    theme: 'dark',
+    theme: 'light',
     soundEnabled: true,
     voiceEnabled: true,
     autoBackupEnabled: true,

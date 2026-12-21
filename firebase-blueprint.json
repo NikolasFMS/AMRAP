@@ -14,7 +14,7 @@
         },
         "theme": {
           "type": "string",
-          "enum": ["dark", "oled", "cyber", "light"],
+          "enum": ["light", "medium", "dark"],
           "maxLength": 16,
           "description": "Active UI theme identifier."
         },

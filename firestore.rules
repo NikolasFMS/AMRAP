@@ -39,7 +39,7 @@ service cloud.firestore {
     }
 
     function isValidTheme(val) {
-      return val is string && val.size() <= 16 && val in ['dark', 'oled', 'cyber', 'light'];
+      return val is string && val.size() <= 16 && val in ['light', 'medium', 'dark'];
     }
 
     function isValidPaceMode(val) {

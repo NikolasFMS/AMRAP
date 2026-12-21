@@ -132,7 +132,9 @@ function clampNum(val, min, max, fallback = 0) {
 }
 
 function sanitizeTheme(val) {
-  return ['dark', 'oled', 'cyber', 'light'].includes(val) ? val : 'dark';
+  if (['light', 'medium', 'dark'].includes(val)) return val;
+  if (val === 'oled' || val === 'cyber') return 'dark';
+  return 'light';
 }
 
 function sanitizePaceMode(val) {
@@ -464,7 +466,18 @@ async function deleteWorkoutFromCloud(rawId) {
 async function clearAllWorkoutsFromCloud() {
   if (!canWriteCloud()) return;
   const uid = currentUser.uid;
-  const ids = Array.from(knownCloudWorkoutIds);
+  const ids = new Set(knownCloudWorkoutIds);
+  try {
+    const wq = query(
+      collection(db, 'users', uid, 'workouts'),
+      where('ownerId', '==', uid),
+      limit(200),
+    );
+    const snap = await getDocs(wq);
+    snap.forEach((docSnap) => ids.add(docSnap.id));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.LIST, `users/${uid}/workouts`);
+  }
   for (const docId of ids) {
     await deleteWorkoutFromCloud(docId);
   }
