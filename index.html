@@ -439,8 +439,8 @@
       display: none;
       flex-direction: column;
       flex: 1;
-      padding: 12px 16px calc(var(--tabbar-h) + var(--safe-bottom) + 12px);
-      gap: 11px;
+      padding: 16px 16px calc(var(--tabbar-h) + var(--safe-bottom) + 18px);
+      gap: 15px;
       animation: screenEnter 0.26s var(--ease-spring) both;
     }
 
@@ -452,28 +452,28 @@
     #screen-setup.active {
       min-height: calc(100dvh - var(--topbar-h) - var(--safe-top));
       justify-content: space-between;
-      gap: 10px;
+      gap: 15px;
     }
 
     .setup-main-stack {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 14px;
     }
 
     /* Workout Focus Screen fills exact viewport height without scroll */
     #screen-workout.active {
       height: calc(100dvh - var(--topbar-h) - var(--safe-top));
       min-height: 0;
-      padding: 10px 16px calc(var(--safe-bottom) + 12px);
+      padding: 12px 16px calc(var(--safe-bottom) + 14px);
       justify-content: space-between;
-      gap: 8px;
+      gap: 12px;
       overflow: hidden;
     }
 
     #screen-finish.active {
-      padding: 14px 16px calc(var(--safe-bottom) + 24px);
-      gap: 12px;
+      padding: 16px 16px calc(var(--safe-bottom) + 28px);
+      gap: 15px;
     }
 
     /* ==================== BOTTOM TAB BAR ==================== */
@@ -546,7 +546,7 @@
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-lg);
-      padding: 13px 14px;
+      padding: 15px 16px;
       box-shadow: var(--shadow-card);
     }
 
@@ -554,8 +554,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 9px;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
     .card-title {
@@ -591,11 +591,11 @@
       background: linear-gradient(155deg, var(--bg-card) 0%, var(--bg-secondary) 100%);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-xl);
-      padding: 14px 16px;
+      padding: 16px 18px;
       box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
     }
 
     .setup-hero-top {
@@ -711,21 +711,221 @@
       margin-top: 2px;
     }
 
-    /* Horizontal Snap WOD Switcher */
-    .presets-scroll {
+    /* Quick WOD Picker Trigger (replaces horizontal scroll on Home screen) */
+    .wod-picker-trigger {
+      width: 100%;
       display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      scroll-snap-type: x proximity;
-      padding: 2px 0 2px;
-      scrollbar-width: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.14s var(--ease-spring);
     }
 
-    .presets-scroll::-webkit-scrollbar { display: none; }
+    .wod-picker-trigger:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-strong);
+    }
+
+    .wod-picker-trigger:active { transform: scale(0.985); }
+
+    .wod-picker-trigger-main {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .wod-picker-trigger-top {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .wod-picker-trigger-name {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .wod-picker-trigger-dur {
+      flex: 0 0 auto;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+      color: var(--accent-primary);
+    }
+
+    .wod-picker-trigger-sub {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .wod-picker-trigger-action {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--accent-primary);
+      font-size: 0.75rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* WOD Picker Modal List */
+    .wod-picker-section-title {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 12px 0 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .wod-picker-section-title:first-child { margin-top: 0; }
+
+    .wod-picker-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .wod-picker-card {
+      display: flex;
+      align-items: stretch;
+      border-radius: 14px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+      overflow: hidden;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .wod-picker-card.active {
+      border-color: var(--accent-primary);
+      background: var(--accent-soft);
+    }
+
+    .wod-picker-select {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      color: inherit;
+      text-align: left;
+      padding: 11px 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .wod-picker-select:active { opacity: 0.82; }
+
+    .wod-picker-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .wod-picker-card-name {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .wod-picker-card.active .wod-picker-card-name {
+      color: var(--accent-primary);
+    }
+
+    .wod-picker-card-badges {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .wod-picker-badge {
+      font-size: 0.69rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 7px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .wod-picker-badge.record {
+      color: var(--accent-amber);
+      border-color: rgba(217, 119, 6, 0.28);
+      background: rgba(217, 119, 6, 0.08);
+    }
+
+    .wod-picker-badge.active-tag {
+      color: var(--accent-primary);
+      border-color: var(--accent-primary);
+      background: var(--bg-card);
+    }
+
+    .wod-picker-card-exercises {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .wod-picker-edit-btn {
+      flex: 0 0 auto;
+      width: 44px;
+      border: none;
+      border-left: 1px solid var(--border-color);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .wod-picker-edit-btn:hover {
+      background: var(--bg-card-hover);
+      color: var(--text-primary);
+    }
 
     .preset-chip {
       flex: 0 0 auto;
-      scroll-snap-align: start;
       min-height: 38px;
       padding: 0 13px;
       border-radius: 12px;
@@ -751,7 +951,6 @@
       display: inline-flex;
       align-items: stretch;
       flex: 0 0 auto;
-      scroll-snap-align: start;
       border-radius: 12px;
       border: 1px solid var(--border-color);
       background: var(--bg-secondary);
@@ -835,22 +1034,73 @@
 
     .pace-target-row {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
+      flex-direction: column;
+      align-items: stretch;
       gap: 10px;
-      margin-top: 9px;
-      padding-top: 9px;
+      margin-top: 12px;
+      padding-top: 12px;
       border-top: 1px solid var(--border-color);
       font-size: 0.8rem;
       font-weight: 700;
       color: var(--text-secondary);
     }
 
+    .pace-target-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pace-quick-targets {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .pace-quick-chip {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-height: 44px;
+      padding: 6px 6px;
+      border-radius: 11px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.12s ease;
+    }
+
+    .pace-quick-chip:active { transform: scale(0.96); }
+
+    .pace-quick-chip.active {
+      border-color: var(--accent-primary);
+      background: var(--accent-soft);
+      color: var(--accent-primary);
+    }
+
+    .pace-quick-chip-sub {
+      font-size: 0.65rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pace-quick-chip.active .pace-quick-chip-sub {
+      color: var(--accent-primary);
+    }
+
     .pace-hint-text {
-      margin-top: 7px;
-      font-size: 0.73rem;
+      margin-top: 10px;
+      font-size: 0.74rem;
       font-weight: 500;
-      line-height: 1.38;
+      line-height: 1.42;
       color: var(--text-muted);
     }
 
@@ -951,17 +1201,17 @@
     .exercise-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
 
     .exercise-item {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 9px;
       background: var(--bg-secondary);
       border: 1px solid var(--border-color);
-      border-radius: 13px;
-      padding: 6px 8px;
+      border-radius: 14px;
+      padding: 9px 10px;
       min-width: 0;
     }
 
@@ -1092,11 +1342,11 @@
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-lg);
-      padding: 13px 14px;
+      padding: 16px;
       box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 13px;
     }
 
     .history-progress-head {
@@ -1303,14 +1553,14 @@
     .history-list-stack {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 13px;
     }
 
     .history-card-item {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-lg);
-      padding: 12px 14px;
+      padding: 15px 16px;
       box-shadow: var(--shadow-card);
     }
 
@@ -1318,8 +1568,42 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .history-pacing-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .history-pacing-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      font-size: 0.7rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .history-pacing-pill.good {
+      color: var(--accent-green);
+      border-color: rgba(16, 185, 129, 0.3);
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    .history-pacing-pill.warn {
+      color: var(--accent-amber);
+      border-color: rgba(217, 119, 6, 0.32);
+      background: rgba(217, 119, 6, 0.08);
     }
 
     .formula-badge {
@@ -1350,7 +1634,7 @@
     .history-card-actions {
       display: inline-flex;
       align-items: center;
-      gap: 2px;
+      gap: 8px;
     }
 
     .btn-edit-history-item,
@@ -1788,7 +2072,8 @@
     .workout-controls-bottom {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      gap: 10px;
+      margin-top: 4px;
       flex-shrink: 0;
     }
 
@@ -1916,19 +2201,43 @@
       font-weight: 700;
     }
 
+    #finish-partial-card.highlight-tail {
+      border-color: rgba(245, 158, 11, 0.6);
+      background: linear-gradient(155deg, var(--bg-card) 0%, rgba(245, 158, 11, 0.08) 100%);
+    }
+
+    #finish-partial-card.partial-recorded {
+      border-color: rgba(16, 185, 129, 0.5);
+    }
+
+    .finish-partial-hint {
+      display: none;
+      margin-bottom: 10px;
+      padding: 9px 11px;
+      border-radius: 11px;
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      background: rgba(245, 158, 11, 0.11);
+      color: var(--text-primary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .finish-partial-hint.visible { display: block; }
+
     .partial-round-list {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 10px;
     }
 
     .partial-ex-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 6px 8px;
-      border-radius: 11px;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
       background: var(--bg-secondary);
       border: 1px solid var(--border-color);
     }
@@ -2150,7 +2459,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 100;
+      z-index: 125;
       background: var(--backdrop-bg);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
@@ -2161,6 +2470,12 @@
     }
 
     .modal-backdrop.active { display: flex; }
+
+    /* Secondary modals opened from inside another modal (e.g., WOD picker -> save/edit preset) */
+    #modal-save-preset,
+    #modal-manage-preset {
+      z-index: 135;
+    }
 
     .modal-dialog {
       width: 100%;
@@ -2180,8 +2495,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 14px 16px;
+      gap: 12px;
+      padding: 15px 18px;
       border-bottom: 1px solid var(--border-color);
     }
 
@@ -2208,7 +2523,7 @@
     }
 
     .modal-body {
-      padding: 14px 16px;
+      padding: 16px 18px;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
     }
@@ -2217,8 +2532,8 @@
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      gap: 8px;
-      padding: 12px 16px;
+      gap: 10px;
+      padding: 13px 18px;
       border-top: 1px solid var(--border-color);
     }
 
@@ -2723,18 +3038,18 @@
     }
 
     .sheet-body {
-      padding: 14px 16px calc(22px + var(--safe-bottom));
+      padding: 16px 16px calc(26px + var(--safe-bottom));
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 20px;
     }
 
     .settings-group {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 9px;
     }
 
     .settings-group-label {
@@ -2750,30 +3065,30 @@
       background: var(--bg-secondary);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-lg);
-      padding: 12px;
+      padding: 15px 16px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 14px;
     }
 
     .voice-setting-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       cursor: pointer;
-      padding: 3px 2px;
+      padding: 5px 2px;
     }
 
     .voice-setting-row + .voice-setting-row {
-      padding-top: 10px;
+      padding-top: 13px;
       border-top: 1px solid var(--border-color);
     }
 
     .voice-setting-info {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 3px;
       min-width: 0;
       flex: 1;
     }
@@ -2785,17 +3100,17 @@
     }
 
     .voice-setting-desc {
-      font-size: 0.71rem;
+      font-size: 0.72rem;
       font-weight: 500;
       color: var(--text-muted);
-      line-height: 1.3;
+      line-height: 1.38;
     }
 
     .voice-sub-group {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      padding-top: 8px;
+      gap: 12px;
+      padding-top: 12px;
       border-top: 1px solid var(--border-color);
       transition: opacity 0.2s ease;
     }
@@ -2803,6 +3118,75 @@
     .voice-sub-group.disabled {
       opacity: 0.42;
       pointer-events: none;
+    }
+
+    /* Collapsible Fine-Grained Voice Options Accordion */
+    .voice-details-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 13px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .voice-details-toggle:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-card-hover);
+    }
+
+    .voice-details-toggle-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .voice-details-toggle-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .voice-details-count-badge {
+      font-size: 0.69rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent-primary);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .voice-details-chevron {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      transition: transform 0.2s ease;
+    }
+
+    .voice-details-toggle[aria-expanded="true"] .voice-details-chevron {
+      transform: rotate(180deg);
+    }
+
+    .voice-details-panel {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      padding: 6px 2px 2px;
+    }
+
+    .voice-details-panel.open {
+      display: flex;
     }
 
     .switch-toggle {
@@ -2852,19 +3236,19 @@
     .voice-rate-block {
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      padding-top: 8px;
+      gap: 9px;
+      padding-top: 12px;
       border-top: 1px solid var(--border-color);
     }
 
     .voice-rate-pills {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      gap: 7px;
     }
 
     .voice-rate-btn {
-      min-height: 36px;
+      min-height: 38px;
       border-radius: 10px;
       border: 1px solid var(--border-color);
       background: var(--bg-card);
@@ -2883,11 +3267,11 @@
     .voice-lead-pills {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 5px;
+      gap: 6px;
     }
 
     .voice-lead-pills .voice-rate-btn {
-      min-height: 36px;
+      min-height: 38px;
       padding: 0 4px;
       font-size: 0.76rem;
       font-variant-numeric: tabular-nums;
@@ -2895,8 +3279,8 @@
     }
 
     .voice-lead-hint {
-      font-size: 0.71rem;
-      line-height: 1.3;
+      font-size: 0.72rem;
+      line-height: 1.38;
       color: var(--text-muted);
     }
 
@@ -2904,29 +3288,28 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding-top: 8px;
-      border-top: 1px solid var(--border-color);
+      gap: 12px;
+      padding-top: 4px;
     }
 
     .voice-order-preview-line {
-      font-size: 0.71rem;
+      font-size: 0.72rem;
       font-weight: 700;
       color: var(--accent-primary);
-      line-height: 1.3;
+      line-height: 1.35;
       margin-top: 2px;
       overflow-wrap: anywhere;
     }
 
     .btn-open-voice-order {
       flex-shrink: 0;
-      min-height: 34px;
-      padding: 0 12px;
+      min-height: 36px;
+      padding: 0 13px;
       border-radius: 10px;
       border: 1px solid var(--border-strong);
       background: var(--bg-card);
       color: var(--text-primary);
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
@@ -2943,7 +3326,7 @@
     .voice-order-list {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 10px;
       position: relative;
       user-select: none;
       -webkit-user-select: none;
@@ -3462,7 +3845,7 @@
   <main id="screen-setup" class="screen active">
     <div class="setup-main-stack">
       <div class="setup-grid-desktop">
-        <div style="display:flex; flex-direction:column; gap:10px;">
+        <div style="display:flex; flex-direction:column; gap:14px;">
           <!-- Active WOD Hero Card -->
           <div class="setup-hero-card">
             <div class="setup-hero-top">
@@ -3496,21 +3879,28 @@
           </div>
         </div>
 
-        <div style="display:flex; flex-direction:column; gap:10px;">
-          <!-- Quick WOD Switcher -->
-          <section class="card" style="padding:11px 13px;">
-            <div class="card-header" style="margin-bottom:7px;">
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <!-- Quick WOD Switcher (opens vertical modal instead of horizontal scroll) -->
+          <section class="card">
+            <div class="card-header">
               <span class="card-title">Быстрый выбор WOD</span>
-              <button type="button" class="btn-inline-link" id="btn-quick-manage-wods">Все WOD ›</button>
+              <button type="button" class="btn-inline-link" id="btn-quick-manage-wods">Редактор ›</button>
             </div>
-            <div class="presets-scroll" id="presets-container">
-              <!-- Rendered dynamically -->
-            </div>
+            <button type="button" class="wod-picker-trigger" id="btn-open-wod-picker" aria-haspopup="dialog" aria-controls="modal-wod-picker">
+              <div class="wod-picker-trigger-main">
+                <div class="wod-picker-trigger-top">
+                  <span class="wod-picker-trigger-name" id="wod-picker-current-name">Almost Cindy</span>
+                  <span class="wod-picker-trigger-dur" id="wod-picker-current-dur">20 мин</span>
+                </div>
+                <span class="wod-picker-trigger-sub" id="wod-picker-current-sub">Загрузка упражнений…</span>
+              </div>
+              <span class="wod-picker-trigger-action" id="wod-picker-count">Выбрать ▾</span>
+            </button>
           </section>
 
           <!-- Compact Pace Reference Module -->
-          <section class="card" style="padding:12px 13px;">
-            <div class="card-header" style="margin-bottom:8px;">
+          <section class="card">
+            <div class="card-header">
               <span class="card-title">Ориентир темпа</span>
               <span class="pace-badge-inline" id="pace-target-split-badge">по рекорду</span>
             </div>
@@ -3520,12 +3910,15 @@
               <button type="button" class="btn-pill" data-pace-mode="session">Текущий ср.</button>
             </div>
             <div class="pace-target-row" id="pace-target-row" style="display:none;">
-              <label for="input-target-rounds">Цель (кругов):</label>
-              <div class="stepper">
-                <button type="button" class="btn-step" id="btn-target-minus">−</button>
-                <input type="number" id="input-target-rounds" class="reps-input" min="1" max="300" value="18" />
-                <button type="button" class="btn-step" id="btn-target-plus">+</button>
+              <div class="pace-target-top">
+                <label for="input-target-rounds">Цель (кругов):</label>
+                <div class="stepper">
+                  <button type="button" class="btn-step" id="btn-target-minus">−</button>
+                  <input type="number" id="input-target-rounds" class="reps-input" min="1" max="300" value="18" />
+                  <button type="button" class="btn-step" id="btn-target-plus">+</button>
+                </div>
               </div>
+              <div class="pace-quick-targets" id="pace-quick-targets"></div>
             </div>
             <div class="pace-hint-text" id="pace-mode-hint">Сравнивает круг со средним темпом лучшего результата этой программы</div>
           </section>
@@ -3534,7 +3927,7 @@
     </div>
 
     <!-- Primary Launch CTA anchored in Thumb Zone -->
-    <button type="button" class="btn-cta" id="btn-start-workout">
+    <button type="button" class="btn-cta" id="btn-start-workout" style="margin-top:4px;">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l15 8-15 8V4z"/></svg>
       <span>НАЧАТЬ ТРЕНИРОВКУ</span>
     </button>
@@ -3735,10 +4128,11 @@
 
     <!-- Partial Final Round Reps Card -->
     <div class="card" id="finish-partial-card">
-      <div class="card-header" style="margin-bottom: 6px;">
+      <div class="card-header">
         <span class="card-title">Неполный последний круг</span>
         <span id="finish-partial-summary" style="font-size: 0.78rem; font-weight: 800; color: var(--accent-green);">+0 повт.</span>
       </div>
+      <div class="finish-partial-hint" id="finish-partial-hint"></div>
       <div class="partial-round-list" id="finish-partial-list"></div>
     </div>
 
@@ -3930,94 +4324,6 @@
           </label>
 
           <div class="voice-sub-group" id="voice-sub-group">
-            <label class="voice-setting-row">
-              <div class="voice-setting-info">
-                <span class="voice-setting-title">Итог каждого круга</span>
-                <span class="voice-setting-desc">Номер круга, время, опережение и остаток</span>
-              </div>
-              <span class="switch-toggle">
-                <input type="checkbox" id="toggle-voice-round-summary" checked />
-                <span class="switch-slider"></span>
-              </span>
-            </label>
-
-            <label class="voice-setting-row">
-              <div class="voice-setting-info">
-                <span class="voice-setting-title">Текущее время круга</span>
-                <span class="voice-setting-desc">15 сек, 30 сек и далее каждые 10 сек</span>
-              </div>
-              <span class="switch-toggle">
-                <input type="checkbox" id="toggle-voice-round-intervals" checked />
-                <span class="switch-slider"></span>
-              </span>
-            </label>
-
-            <label class="voice-setting-row">
-              <div class="voice-setting-info">
-                <span class="voice-setting-title">Сигнал задержки</span>
-                <span class="voice-setting-desc">Предупреждать, если круг идёт медленнее темпа</span>
-              </div>
-              <span class="switch-toggle">
-                <input type="checkbox" id="toggle-voice-delay-warnings" checked />
-                <span class="switch-slider"></span>
-              </span>
-            </label>
-
-            <label class="voice-setting-row">
-              <div class="voice-setting-info">
-                <span class="voice-setting-title">Анти-фальстарт (R2–R3)</span>
-                <span class="voice-setting-desc">Учитывает 1-й круг без паузы и предупреждает, если 2–3 круги &gt;15% быстрее цели</span>
-              </div>
-              <span class="switch-toggle">
-                <input type="checkbox" id="toggle-voice-fast-start" checked />
-                <span class="switch-slider"></span>
-              </span>
-            </label>
-
-            <label class="voice-setting-row">
-              <div class="voice-setting-info">
-                <span class="voice-setting-title">Умный тренер и мотивация</span>
-                <span class="voice-setting-desc">Персональные советы по кругам и прогнозу</span>
-              </div>
-              <span class="switch-toggle">
-                <input type="checkbox" id="toggle-voice-motivation" checked />
-                <span class="switch-slider"></span>
-              </span>
-            </label>
-
-            <label class="voice-setting-row">
-              <div class="voice-setting-info">
-                <span class="voice-setting-title">Отсчёт и финиш</span>
-                <span class="voice-setting-desc">3-2-1, 1 минута, 30 сек, 10 сек и финиш</span>
-              </div>
-              <span class="switch-toggle">
-                <input type="checkbox" id="toggle-voice-countdown" checked />
-                <span class="switch-slider"></span>
-              </span>
-            </label>
-
-            <label class="voice-setting-row">
-              <div class="voice-setting-info">
-                <span class="voice-setting-title">Озвучивать разбор после финиша</span>
-                <span class="voice-setting-desc">Автоматически проговаривать выводы и прогресс</span>
-              </div>
-              <span class="switch-toggle">
-                <input type="checkbox" id="toggle-voice-auto-coach" checked />
-                <span class="switch-slider"></span>
-              </span>
-            </label>
-
-            <label class="voice-setting-row">
-              <div class="voice-setting-info">
-                <span class="voice-setting-title">Партии без прерываний (0с и 15с)</span>
-                <span class="voice-setting-desc">Длинные советы и общие вехи переносятся в большие паузы после круга или 15 сек</span>
-              </div>
-              <span class="switch-toggle">
-                <input type="checkbox" id="toggle-voice-batch" checked />
-                <span class="switch-slider"></span>
-              </span>
-            </label>
-
             <div class="voice-order-trigger-row">
               <div class="voice-setting-info">
                 <span class="voice-setting-title">Порядок переменных сводки</span>
@@ -4044,6 +4350,107 @@
                 <button type="button" class="voice-rate-btn active" data-rate="1.1">1.1× Норма</button>
                 <button type="button" class="voice-rate-btn" data-rate="1.25">1.25× Быстро</button>
               </div>
+            </div>
+
+            <button type="button" class="voice-details-toggle" id="btn-toggle-voice-details" aria-expanded="false" aria-controls="voice-details-panel">
+              <div class="voice-details-toggle-left">
+                <span class="voice-setting-title">Детальные опции озвучки</span>
+                <span class="voice-setting-desc">Отсечки кругов, анти-фальстарт, партии 0с/15с и тренер</span>
+              </div>
+              <div class="voice-details-toggle-right">
+                <span class="voice-details-count-badge" id="voice-details-count-badge">8 / 8</span>
+                <span class="voice-details-chevron" aria-hidden="true">▾</span>
+              </div>
+            </button>
+
+            <div class="voice-details-panel" id="voice-details-panel">
+              <label class="voice-setting-row">
+                <div class="voice-setting-info">
+                  <span class="voice-setting-title">Итог каждого круга</span>
+                  <span class="voice-setting-desc">Номер круга, время, опережение и остаток</span>
+                </div>
+                <span class="switch-toggle">
+                  <input type="checkbox" id="toggle-voice-round-summary" checked />
+                  <span class="switch-slider"></span>
+                </span>
+              </label>
+
+              <label class="voice-setting-row">
+                <div class="voice-setting-info">
+                  <span class="voice-setting-title">Текущее время круга</span>
+                  <span class="voice-setting-desc">15 сек, 30 сек и далее каждые 10 сек</span>
+                </div>
+                <span class="switch-toggle">
+                  <input type="checkbox" id="toggle-voice-round-intervals" checked />
+                  <span class="switch-slider"></span>
+                </span>
+              </label>
+
+              <label class="voice-setting-row">
+                <div class="voice-setting-info">
+                  <span class="voice-setting-title">Сигнал задержки</span>
+                  <span class="voice-setting-desc">Предупреждать, если круг идёт медленнее темпа</span>
+                </div>
+                <span class="switch-toggle">
+                  <input type="checkbox" id="toggle-voice-delay-warnings" checked />
+                  <span class="switch-slider"></span>
+                </span>
+              </label>
+
+              <label class="voice-setting-row">
+                <div class="voice-setting-info">
+                  <span class="voice-setting-title">Анти-фальстарт и 1-я половина</span>
+                  <span class="voice-setting-desc">Контроль R2–R3 (&gt;15% быстрее) и серии из 3 быстрых кругов подряд в 1-й половине</span>
+                </div>
+                <span class="switch-toggle">
+                  <input type="checkbox" id="toggle-voice-fast-start" checked />
+                  <span class="switch-slider"></span>
+                </span>
+              </label>
+
+              <label class="voice-setting-row">
+                <div class="voice-setting-info">
+                  <span class="voice-setting-title">Умный тренер и мотивация</span>
+                  <span class="voice-setting-desc">Персональные советы по кругам и прогнозу</span>
+                </div>
+                <span class="switch-toggle">
+                  <input type="checkbox" id="toggle-voice-motivation" checked />
+                  <span class="switch-slider"></span>
+                </span>
+              </label>
+
+              <label class="voice-setting-row">
+                <div class="voice-setting-info">
+                  <span class="voice-setting-title">Отсчёт и финиш</span>
+                  <span class="voice-setting-desc">3-2-1, 1 минута, 30 сек, 10 сек и финиш</span>
+                </div>
+                <span class="switch-toggle">
+                  <input type="checkbox" id="toggle-voice-countdown" checked />
+                  <span class="switch-slider"></span>
+                </span>
+              </label>
+
+              <label class="voice-setting-row">
+                <div class="voice-setting-info">
+                  <span class="voice-setting-title">Озвучивать разбор после финиша</span>
+                  <span class="voice-setting-desc">Автоматически проговаривать выводы и прогресс</span>
+                </div>
+                <span class="switch-toggle">
+                  <input type="checkbox" id="toggle-voice-auto-coach" checked />
+                  <span class="switch-slider"></span>
+                </span>
+              </label>
+
+              <label class="voice-setting-row">
+                <div class="voice-setting-info">
+                  <span class="voice-setting-title">Партии без прерываний (0с и 15с)</span>
+                  <span class="voice-setting-desc">Длинные советы и общие вехи переносятся в большие паузы после круга или 15 сек</span>
+                </div>
+                <span class="switch-toggle">
+                  <input type="checkbox" id="toggle-voice-batch" checked />
+                  <span class="switch-slider"></span>
+                </span>
+              </label>
             </div>
 
             <button type="button" class="btn-secondary" id="btn-test-voice" style="width:100%; margin-top:4px;">
@@ -4121,6 +4528,27 @@
           </div>
         </div>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: QUICK WOD PICKER (VERTICAL LIST, NO HORIZONTAL SCROLL) -->
+<div class="modal-backdrop" id="modal-wod-picker" role="dialog" aria-modal="true" aria-labelledby="wod-picker-modal-title">
+  <div class="modal-dialog" style="max-width: 420px;">
+    <div class="modal-header">
+      <div class="modal-title" id="wod-picker-modal-title">Выбор тренировки (WOD)</div>
+      <button type="button" class="btn-close-circle" id="btn-close-wod-picker" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="modal-body" id="wod-picker-list" style="padding-top:10px;">
+      <!-- Rendered dynamically -->
+    </div>
+    <div class="modal-footer" style="justify-content: space-between; gap: 8px;">
+      <button type="button" class="btn-secondary" id="btn-wod-picker-save-current" style="font-size:0.8rem; padding:8px 12px;">
+        + Сохранить текущий
+      </button>
+      <button type="button" class="btn-cta" id="btn-wod-picker-done" style="width:auto; min-height:40px; padding:8px 16px; font-size:0.85rem;">
+        Закрыть
+      </button>
     </div>
   </div>
 </div>
@@ -4734,6 +5162,7 @@
     recordTiedSpoken: false,
     recordBeatenSpoken: false,
     hotStartWarned: false,
+    firstHalfBurnoutWarned: false,
     projectionSpoken: false,
     overallProgressSpoken: false,
     allTimeStats: null,
@@ -5333,6 +5762,15 @@
         const pctFaster = Math.max(15, Math.round(((activeRefMs - splitDurationMs) / activeRefMs) * 100));
         return emit('hot_start', `Осторожно, круг на ${pctFaster} процентов быстрее цели — добавь короткую паузу перед следующим, чтобы хватило сил на концовку`);
       }
+      // 2a. First-half burnout guard: 3 consecutive R2+ rounds >= 4s faster than target/record pace
+      if (!workout.firstHalfBurnoutWarned && roundNum >= 4 && elapsedRatio < 0.55 && splits.length >= 4) {
+        const lastThree = splits.slice(-3);
+        const allThreeTooFast = lastThree.every(s => s && Number.isFinite(s.durationMs) && (activeRefMs - s.durationMs) >= 4000);
+        if (allThreeTooFast) {
+          workout.firstHalfBurnoutWarned = true;
+          return emit('first_half_hot', 'Идёшь заметно быстрее плана три круга подряд — придержи две три секунды, сбереги силы на концовку');
+        }
+      }
     }
 
     // 2b. Historical dip-zone anticipation (1 round ahead of athlete's recurring slowdown wave)
@@ -5816,6 +6254,7 @@
     if (toggleVoiceAutoCoach) toggleVoiceAutoCoach.checked = state.voicePrefs.autoSpeakFinishCoach !== false;
     if (toggleVoiceBatch) toggleVoiceBatch.checked = state.voicePrefs.batchVoiceInfo !== false;
     voiceSubGroup.classList.toggle('disabled', !state.voiceEnabled);
+    updateVoiceDetailsCountBadge();
     updateVoiceOrderSummaryPreview();
     const activeLead = getVoiceLeadSec();
     if (voiceLeadPills) {
@@ -6085,7 +6524,16 @@
   const statRecordRounds = document.getElementById('stat-record-rounds');
   const statTotalWorkouts = document.getElementById('stat-total-workouts');
 
-  const presetsContainer = document.getElementById('presets-container');
+  const btnOpenWodPicker = document.getElementById('btn-open-wod-picker');
+  const wodPickerCurrentName = document.getElementById('wod-picker-current-name');
+  const wodPickerCurrentDur = document.getElementById('wod-picker-current-dur');
+  const wodPickerCurrentSub = document.getElementById('wod-picker-current-sub');
+  const wodPickerCount = document.getElementById('wod-picker-count');
+  const modalWodPicker = document.getElementById('modal-wod-picker');
+  const wodPickerList = document.getElementById('wod-picker-list');
+  const btnCloseWodPicker = document.getElementById('btn-close-wod-picker');
+  const btnWodPickerDone = document.getElementById('btn-wod-picker-done');
+  const btnWodPickerSaveCurrent = document.getElementById('btn-wod-picker-save-current');
   const builderPresetsContainer = document.getElementById('builder-presets-container');
   const btnSaveAsPreset = document.getElementById('btn-save-as-preset');
   const btnBuilderStart = document.getElementById('btn-builder-start');
@@ -6096,6 +6544,7 @@
   const paceModeSelector = document.getElementById('pace-mode-selector');
   const paceTargetSplitBadge = document.getElementById('pace-target-split-badge');
   const paceTargetRow = document.getElementById('pace-target-row');
+  const paceQuickTargets = document.getElementById('pace-quick-targets');
   const btnTargetMinus = document.getElementById('btn-target-minus');
   const btnTargetPlus = document.getElementById('btn-target-plus');
   const inputTargetRounds = document.getElementById('input-target-rounds');
@@ -6139,6 +6588,7 @@
   const finishEarlyMeta = document.getElementById('finish-early-meta');
   const finishRecordBadgeContainer = document.getElementById('finish-record-badge-container');
   const finishPartialCard = document.getElementById('finish-partial-card');
+  const finishPartialHint = document.getElementById('finish-partial-hint');
   const finishPartialSummary = document.getElementById('finish-partial-summary');
   const finishPartialList = document.getElementById('finish-partial-list');
   const finishTotalRepsSum = document.getElementById('finish-total-reps-sum');
@@ -6184,6 +6634,9 @@
   const toggleSoundMaster = document.getElementById('toggle-sound-master');
   const toggleVoiceMaster = document.getElementById('toggle-voice-master');
   const voiceSubGroup = document.getElementById('voice-sub-group');
+  const btnToggleVoiceDetails = document.getElementById('btn-toggle-voice-details');
+  const voiceDetailsPanel = document.getElementById('voice-details-panel');
+  const voiceDetailsCountBadge = document.getElementById('voice-details-count-badge');
   const toggleVoiceRoundSummary = document.getElementById('toggle-voice-round-summary');
   const toggleVoiceRoundIntervals = document.getElementById('toggle-voice-round-intervals');
   const toggleVoiceDelayWarnings = document.getElementById('toggle-voice-delay-warnings');
@@ -6358,15 +6811,103 @@
     });
   }
 
-  // PRESETS LOGIC (with rename & delete for saved custom WODs)
-  function renderPresets() {
-    const standardHtml = standardPresets.map(p => `
-      <button type="button" class="preset-chip ${p.name === state.workoutName ? 'active' : ''}" data-id="${escapeHtml(p.id)}">
-        ${escapeHtml(p.name)} (${p.durationMinutes}м)
-      </button>
-    `).join('');
+  // PRESETS LOGIC (vertical WOD picker modal + rename & delete for saved custom WODs)
+  function getPresetBestRounds(preset) {
+    if (!preset || !Array.isArray(state.history) || state.history.length === 0) return 0;
+    const pName = String(preset.name || '').trim().toLowerCase();
+    const pDur = Number(preset.durationMinutes) || 20;
+    const pFormula = Array.isArray(preset.exercises) ? preset.exercises.map(e => Number(e.reps) || 0).join('/') : '';
+    let best = 0;
+    state.history.forEach(h => {
+      if (!h) return;
+      const hName = String(h.workoutName || '').trim().toLowerCase();
+      const hDur = Number(h.presetMinutes) || 20;
+      const hFormula = h.formulaKey || (Array.isArray(h.exercises) ? h.exercises.map(e => Number(e.repsPerRound ?? e.reps) || 0).join('/') : '');
+      if (hName === pName && hDur === pDur && (!pFormula || !hFormula || hFormula === pFormula)) {
+        const r = Number(h.completedRounds) || 0;
+        if (r > best) best = r;
+      }
+    });
+    return best;
+  }
 
-    const customQuickHtml = state.customPresets.map(p => `
+  function renderWodPickerModalList() {
+    if (!wodPickerList) return;
+
+    const renderCard = (p, isCustom) => {
+      const isActive = p.name === state.workoutName && Number(p.durationMinutes) === Number(state.durationMinutes);
+      const bestRounds = getPresetBestRounds(p);
+      const exSummary = Array.isArray(p.exercises) && p.exercises.length > 0
+        ? p.exercises.map(e => `${e.reps} ${e.name}`).join(' · ')
+        : 'Без упражнений';
+      return `
+        <div class="wod-picker-card ${isActive ? 'active' : ''}">
+          <button type="button" class="wod-picker-select" data-id="${escapeHtml(p.id)}">
+            <div class="wod-picker-card-top">
+              <span class="wod-picker-card-name">${escapeHtml(p.name)}</span>
+              <div class="wod-picker-card-badges">
+                ${bestRounds > 0 ? `<span class="wod-picker-badge record">🏆 ${bestRounds}</span>` : ''}
+                <span class="wod-picker-badge">${p.durationMinutes} мин</span>
+                ${isActive ? `<span class="wod-picker-badge active-tag">✓</span>` : ''}
+              </div>
+            </div>
+            <div class="wod-picker-card-exercises">${escapeHtml(exSummary)}</div>
+          </button>
+          ${isCustom ? `<button type="button" class="wod-picker-edit-btn btn-edit-preset" data-edit-id="${escapeHtml(p.id)}" title="Переименовать или удалить WOD" aria-label="Редактировать WOD">✏️</button>` : ''}
+        </div>
+      `;
+    };
+
+    const sections = [];
+    if (Array.isArray(state.customPresets) && state.customPresets.length > 0) {
+      sections.push(`
+        <div class="wod-picker-section-title">
+          <span>Мои комплексы</span>
+          <span>${state.customPresets.length}</span>
+        </div>
+        <div class="wod-picker-list">
+          ${state.customPresets.map(p => renderCard(p, true)).join('')}
+        </div>
+      `);
+    }
+    sections.push(`
+      <div class="wod-picker-section-title">
+        <span>Стандартные WOD</span>
+        <span>${standardPresets.length}</span>
+      </div>
+      <div class="wod-picker-list">
+        ${standardPresets.map(p => renderCard(p, false)).join('')}
+      </div>
+    `);
+    wodPickerList.innerHTML = sections.join('');
+  }
+
+  function openWodPickerModal() {
+    renderWodPickerModalList();
+    if (modalWodPicker) modalWodPicker.classList.add('active');
+  }
+
+  function closeWodPickerModal() {
+    if (modalWodPicker) modalWodPicker.classList.remove('active');
+  }
+
+  function renderPresets() {
+    const totalCount = standardPresets.length + (Array.isArray(state.customPresets) ? state.customPresets.length : 0);
+    if (wodPickerCurrentName) wodPickerCurrentName.textContent = state.workoutName || 'AMRAP';
+    if (wodPickerCurrentDur) wodPickerCurrentDur.textContent = `${state.durationMinutes} мин`;
+    if (wodPickerCurrentSub) {
+      const exText = Array.isArray(state.exercises) && state.exercises.length > 0
+        ? state.exercises.map(e => `${e.reps} ${e.name}`).join(' · ')
+        : 'Нажмите, чтобы выбрать комплекс';
+      wodPickerCurrentSub.textContent = exText;
+    }
+    if (wodPickerCount) wodPickerCount.textContent = `Выбрать (${totalCount}) ▾`;
+
+    if (modalWodPicker && modalWodPicker.classList.contains('active')) {
+      renderWodPickerModalList();
+    }
+
+    const standardHtml = standardPresets.map(p => `
       <button type="button" class="preset-chip ${p.name === state.workoutName ? 'active' : ''}" data-id="${escapeHtml(p.id)}">
         ${escapeHtml(p.name)} (${p.durationMinutes}м)
       </button>
@@ -6384,12 +6925,23 @@
       `;
     }).join('');
 
-    if (presetsContainer) {
-      presetsContainer.innerHTML = standardHtml + customQuickHtml;
-    }
     if (builderPresetsContainer) {
       builderPresetsContainer.innerHTML = standardHtml + customEditableHtml;
     }
+  }
+
+  function selectPresetById(id, fromModal = false) {
+    const allPresets = [...standardPresets, ...state.customPresets];
+    const target = allPresets.find(p => p.id === id);
+    if (!target) return;
+
+    state.workoutName = target.name;
+    state.durationMinutes = target.durationMinutes;
+    state.exercises = JSON.parse(JSON.stringify(target.exercises));
+    updateSetupUI();
+    saveSettings();
+    if (fromModal) closeWodPickerModal();
+    showToast(`Загружен WOD: ${target.name}`);
   }
 
   function openManagePresetModal(presetId) {
@@ -6415,29 +6967,31 @@
       return;
     }
 
-    const chip = e.target.closest('.preset-chip');
+    const chip = e.target.closest('.preset-chip, .wod-picker-select');
     if (!chip) return;
-    const id = chip.dataset.id;
-    const allPresets = [...standardPresets, ...state.customPresets];
-    const target = allPresets.find(p => p.id === id);
-    if (!target) return;
-
-    state.workoutName = target.name;
-    state.durationMinutes = target.durationMinutes;
-    state.exercises = JSON.parse(JSON.stringify(target.exercises));
-    updateSetupUI();
-    saveSettings();
-    showToast(`Загружен WOD: ${target.name}`);
+    const isModalClick = chip.classList.contains('wod-picker-select');
+    selectPresetById(chip.dataset.id, isModalClick);
   }
 
-  if (presetsContainer) presetsContainer.addEventListener('click', handlePresetContainerClick);
+  if (btnOpenWodPicker) btnOpenWodPicker.addEventListener('click', openWodPickerModal);
+  if (btnCloseWodPicker) btnCloseWodPicker.addEventListener('click', closeWodPickerModal);
+  if (btnWodPickerDone) btnWodPickerDone.addEventListener('click', closeWodPickerModal);
+  if (modalWodPicker) {
+    modalWodPicker.addEventListener('click', (e) => {
+      if (e.target === modalWodPicker) closeWodPickerModal();
+    });
+  }
+  if (wodPickerList) wodPickerList.addEventListener('click', handlePresetContainerClick);
   if (builderPresetsContainer) builderPresetsContainer.addEventListener('click', handlePresetContainerClick);
 
-  btnSaveAsPreset.addEventListener('click', () => {
+  function openSavePresetModal() {
     inputPresetName.value = state.workoutName || `${state.durationMinutes} MIN AMRAP`;
     modalSavePreset.classList.add('active');
     setTimeout(() => inputPresetName.focus(), 50);
-  });
+  }
+
+  btnSaveAsPreset.addEventListener('click', openSavePresetModal);
+  if (btnWodPickerSaveCurrent) btnWodPickerSaveCurrent.addEventListener('click', openSavePresetModal);
   btnCloseSavePreset.addEventListener('click', () => modalSavePreset.classList.remove('active'));
   btnCancelSavePreset.addEventListener('click', () => modalSavePreset.classList.remove('active'));
   modalSavePreset.addEventListener('click', (e) => {
@@ -6528,10 +7082,37 @@
     inputTargetRounds.value = effectiveTarget;
     paceTargetRow.style.display = mode === 'target' ? 'flex' : 'none';
 
+    if (paceQuickTargets) {
+      const quickOptions = ref.recordRounds > 0
+        ? [
+            { label: `Рекорд (${ref.recordRounds})`, rounds: ref.recordRounds },
+            { label: `Рекорд +1 (${ref.recordRounds + 1})`, rounds: ref.recordRounds + 1 },
+            { label: `Прорыв +2 (${ref.recordRounds + 2})`, rounds: ref.recordRounds + 2 }
+          ]
+        : [
+            { label: '12 кругов', rounds: 12 },
+            { label: '15 кругов', rounds: 15 },
+            { label: '18 кругов', rounds: 18 }
+          ];
+      paceQuickTargets.innerHTML = quickOptions.map(opt => {
+        const splitSec = (state.durationMinutes * 60) / Math.max(1, opt.rounds);
+        const splitLabel = splitSec >= 60 ? formatDurationMs(splitSec * 1000) : `${splitSec.toFixed(1)}с`;
+        const isActive = mode === 'target' && Number(effectiveTarget) === opt.rounds;
+        return `
+          <button type="button" class="pace-quick-chip ${isActive ? 'active' : ''}" data-quick-target="${opt.rounds}">
+            <span>${escapeHtml(opt.label)}</span>
+            <span class="pace-quick-chip-sub">${splitLabel}/кр</span>
+          </button>
+        `;
+      }).join('');
+    }
+
     if (mode === 'target') {
       const targetSplitMs = (state.durationMinutes * 60000) / Math.max(1, effectiveTarget);
-      paceTargetSplitBadge.textContent = `${formatDurationMs(targetSplitMs)} / круг`;
-      paceModeHint.innerHTML = `Цель: <strong>${effectiveTarget} ${pluralRu(effectiveTarget, 'круг', 'круга', 'кругов')}</strong> за ${state.durationMinutes} мин — держи круг по <strong>${formatDurationMs(targetSplitMs)}</strong> (без ложных задержек из-за быстрого старта)`;
+      const targetSec = targetSplitMs / 1000;
+      const preciseSplit = targetSec < 60 ? `${targetSec.toFixed(1)}с` : formatDurationMs(targetSplitMs);
+      paceTargetSplitBadge.textContent = `${preciseSplit} / круг`;
+      paceModeHint.innerHTML = `Цель: <strong>${effectiveTarget} ${pluralRu(effectiveTarget, 'круг', 'круга', 'кругов')}</strong> за ${state.durationMinutes} мин — держи круг по <strong>${preciseSplit}</strong> (без ложных задержек из-за быстрого старта)`;
     } else if (mode === 'record') {
       if (ref.avgSplitMs > 0) {
         const schemeTag = ref.exactFormulaMatch && formula ? ` (${formula})` : '';
@@ -6629,6 +7210,19 @@
     saveSettings();
     updatePaceModeUI();
   });
+
+  if (paceQuickTargets) {
+    paceQuickTargets.addEventListener('click', (e) => {
+      const chip = e.target.closest('.pace-quick-chip[data-quick-target]');
+      if (!chip) return;
+      const rounds = Math.max(1, Math.min(300, parseInt(chip.dataset.quickTarget, 10) || 15));
+      state.paceMode = 'target';
+      state.targetRounds = rounds;
+      saveSettings();
+      updatePaceModeUI();
+      showToast(`Цель: ${rounds} ${pluralRu(rounds, 'круг', 'круга', 'кругов')}`);
+    });
+  }
 
   // Duration pill clicks
   durationPills.forEach(pill => {
@@ -6918,6 +7512,7 @@
       recordTiedSpoken: false,
       recordBeatenSpoken: false,
       hotStartWarned: false,
+      firstHalfBurnoutWarned: false,
       projectionSpoken: false,
       overallProgressSpoken: false,
       allTimeStats: (() => {
@@ -7377,6 +7972,22 @@
           workout.hotStartWarned = true;
           fastStartVoiceCue = `Осторожно, темп на ${pctFaster} процентов быстрее цели — добавь паузу перед следующим кругом`;
         }
+      } else if (
+        !workout.firstHalfBurnoutWarned &&
+        workout.completedRounds >= 4 &&
+        workout.durationMs > 0 &&
+        (effectiveElapsedMs / workout.durationMs) < 0.55 &&
+        workout.roundSplits.length >= 4
+      ) {
+        const lastThree = workout.roundSplits.slice(-3);
+        const allThreeTooFast = lastThree.every(s => s && Number.isFinite(s.durationMs) && (prevRefMs - s.durationMs) >= 4000);
+        if (allThreeTooFast) {
+          showLivePaceAlert('🔥 3 круга подряд быстрее плана — придержи 2–3 сек, сбереги силы на финиш', 'warn', 16000);
+          if (!state.voicePrefs.motivation) {
+            workout.firstHalfBurnoutWarned = true;
+            fastStartVoiceCue = 'Идёшь заметно быстрее плана три круга подряд — придержи две три секунды, сбереги силы на концовку';
+          }
+        }
       }
     }
 
@@ -7478,6 +8089,10 @@
       }
       if (modalSavePreset && modalSavePreset.classList.contains('active')) {
         modalSavePreset.classList.remove('active');
+        return;
+      }
+      if (modalWodPicker && modalWodPicker.classList.contains('active')) {
+        closeWodPickerModal();
         return;
       }
       if (modalSettings && modalSettings.classList.contains('active')) {
@@ -7970,6 +8585,21 @@
 
     updateSummaryRepsAndSave(actualDurationMs, avgSplitMs, bestSplitMs, lastSplitMs, isEarlyFinish, formulaKey);
 
+    // Auto-highlight unfinished final round card when >= 15s elapsed in the final round
+    const completedSplitsSumMs = workout.roundSplits.reduce((sum, s) => sum + (s.durationMs || 0), 0);
+    const unfinishedTailSecs = Math.round(Math.max(0, actualDurationMs - completedSplitsSumMs) / 1000);
+    if (finishPartialCard && finishPartialHint) {
+      finishPartialCard.classList.remove('highlight-tail', 'partial-recorded');
+      if (unfinishedTailSecs >= 15 && Array.isArray(state.exercises) && state.exercises.length > 0) {
+        finishPartialCard.classList.add('highlight-tail');
+        finishPartialHint.textContent = `⏱ В незавершённом ${workout.completedRounds + 1}-м круге прошло ${unfinishedTailSecs} сек — отметь сделанные повторения ниже, чтобы не потерять прогресс.`;
+        finishPartialHint.classList.add('visible');
+      } else {
+        finishPartialHint.textContent = '';
+        finishPartialHint.classList.remove('visible');
+      }
+    }
+
     // Splits table
     finishSplitsCount.textContent = `${workout.roundSplits.length} кругов`;
     finishSplitsList.innerHTML = workout.roundSplits.map(s => `
@@ -8012,9 +8642,19 @@
     if (partialTotal > 0) {
       finishPartialSub.style.display = 'block';
       finishPartialSub.textContent = `+ ${partialTotal} повт. (круг ${workout.completedRounds + 1})`;
+      if (finishPartialCard) {
+        finishPartialCard.classList.remove('highlight-tail');
+        finishPartialCard.classList.add('partial-recorded');
+      }
+      if (finishPartialHint) {
+        finishPartialHint.classList.remove('visible');
+      }
     } else {
       finishPartialSub.style.display = 'none';
       finishPartialSub.textContent = '';
+      if (finishPartialCard) {
+        finishPartialCard.classList.remove('partial-recorded');
+      }
     }
     return { overallRepsSum, partialTotal };
   }
@@ -8606,6 +9246,33 @@
       const r2Suffix = (avgR2PlusMs > 0 && Math.abs(avgR2PlusMs - (item.avgSplitMs || 0)) >= 1500)
         ? ` (с R2: ${formatDurationMs(avgR2PlusMs)})`
         : '';
+      let pacingStripHtml = '';
+      if (r2PlusSplits.length >= 3) {
+        const halfIdx = Math.floor(r2PlusSplits.length / 2);
+        const h1 = r2PlusSplits.slice(0, halfIdx);
+        const h2 = r2PlusSplits.slice(halfIdx);
+        const avg1Ms = h1.reduce((a, b) => a + (b.durationMs || 0), 0) / Math.max(1, h1.length);
+        const avg2Ms = h2.reduce((a, b) => a + (b.durationMs || 0), 0) / Math.max(1, h2.length);
+        const fadePct = avg1Ms > 0 ? ((avg2Ms - avg1Ms) / avg1Ms) * 100 : 0;
+        const splitClass = fadePct <= -2 ? 'good' : (fadePct > 5 ? 'warn' : '');
+        const splitDeltaTag = fadePct <= -2
+          ? ` (${fadePct.toFixed(0)}%)`
+          : (fadePct >= 2 ? ` (+${fadePct.toFixed(0)}%)` : '');
+        const meanSec = avgR2PlusMs / 1000;
+        const variance = r2PlusSplits.reduce((acc, s) => {
+          const diff = ((s.durationMs || 0) / 1000) - meanSec;
+          return acc + diff * diff;
+        }, 0) / r2PlusSplits.length;
+        const sdSec = Math.sqrt(variance);
+        const sdClass = sdSec <= 4.5 ? 'good' : (sdSec > 7.5 ? 'warn' : '');
+        pacingStripHtml = `
+          <div class="history-pacing-strip">
+            <span class="history-pacing-pill ${splitClass}">1-я: ${formatDurationMs(avg1Ms)} → 2-я: ${formatDurationMs(avg2Ms)}${splitDeltaTag}</span>
+            <span class="history-pacing-pill ${sdClass}">Стаб.: ±${sdSec.toFixed(1)}с</span>
+          </div>
+        `;
+      }
+
       const splitsHtml = hasSplits
         ? `
           <button type="button" class="history-splits-toggle" data-toggle-splits="${escapeHtml(itemId)}">Сплиты (${item.splits.length}) ▾</button>
@@ -8619,7 +9286,7 @@
         <div class="history-card-item">
           <div class="history-card-header">
             <span style="font-size:0.75rem; color:var(--text-muted); font-weight:600;">${formatDateRussian(item.date)}</span>
-            <div style="display:flex; align-items:center; gap:6px;">
+            <div style="display:flex; align-items:center; gap:8px;">
               <span style="font-size:1rem; font-weight:900; font-family:var(--font-mono); color:var(--accent-primary);">${scoreStr}</span>
               <div class="history-card-actions">
                 <button type="button" class="btn-edit-history-item" data-id="${escapeHtml(itemId)}" title="Редактировать запись" aria-label="Редактировать запись">
@@ -8640,10 +9307,11 @@
               </div>
             </div>
           </div>
-          <div style="font-size:0.78rem; color:var(--text-secondary); line-height:1.45;">
+          <div style="font-size:0.78rem; color:var(--text-secondary); line-height:1.48;">
             <div><strong>${escapeHtml(item.workoutName || 'AMRAP')}</strong>${formulaBadge}: ${formatDurationMs(item.totalDurationMs)} / ${item.presetMinutes} мин${earlyTag}</div>
             <div>${exStr}</div>
-            <div style="color:var(--text-muted); margin-top:2px;">Ср. круг: ${formatDurationMs(item.avgSplitMs)}${r2Suffix} • Лучший: ${formatDurationMs(item.bestSplitMs)}</div>
+            <div style="color:var(--text-muted); margin-top:3px;">Ср. круг: ${formatDurationMs(item.avgSplitMs)}${r2Suffix} • Лучший: ${formatDurationMs(item.bestSplitMs)}</div>
+            ${pacingStripHtml}
             ${splitsHtml}
           </div>
         </div>
@@ -9167,7 +9835,7 @@
     syncVoiceSettingsModalUI();
   });
 
-  [
+  const VOICE_DETAIL_TOGGLES = [
     [toggleVoiceRoundSummary, 'roundSummary'],
     [toggleVoiceRoundIntervals, 'roundIntervals'],
     [toggleVoiceDelayWarnings, 'delayWarnings'],
@@ -9176,11 +9844,39 @@
     [toggleVoiceCountdown, 'countdown'],
     [toggleVoiceAutoCoach, 'autoSpeakFinishCoach'],
     [toggleVoiceBatch, 'batchVoiceInfo']
-  ].forEach(([el, key]) => {
+  ];
+
+  function updateVoiceDetailsCountBadge() {
+    const badgeEl = document.getElementById('voice-details-count-badge');
+    if (!badgeEl) return;
+    const keys = [
+      'roundSummary',
+      'roundIntervals',
+      'delayWarnings',
+      'fastStartAlert',
+      'motivation',
+      'countdown',
+      'autoSpeakFinishCoach',
+      'batchVoiceInfo'
+    ];
+    const enabledCount = keys.reduce((acc, key) => acc + (state.voicePrefs[key] !== false ? 1 : 0), 0);
+    badgeEl.textContent = `${enabledCount} / ${keys.length}`;
+  }
+
+  if (btnToggleVoiceDetails && voiceDetailsPanel) {
+    btnToggleVoiceDetails.addEventListener('click', () => {
+      const nextOpen = !voiceDetailsPanel.classList.contains('open');
+      voiceDetailsPanel.classList.toggle('open', nextOpen);
+      btnToggleVoiceDetails.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+    });
+  }
+
+  VOICE_DETAIL_TOGGLES.forEach(([el, key]) => {
     if (!el) return;
     el.addEventListener('change', () => {
       state.voicePrefs[key] = el.checked;
       saveSettings();
+      updateVoiceDetailsCountBadge();
       if (key === 'batchVoiceInfo' && modalVoiceOrder && modalVoiceOrder.classList.contains('active')) {
         renderVoiceOrderPreview();
       }
@@ -9536,6 +10232,7 @@
         recordTiedSpoken: (saved.completedRounds || 0) >= histRef.recordRounds,
         recordBeatenSpoken: (saved.completedRounds || 0) > histRef.recordRounds,
         hotStartWarned: (saved.completedRounds || 0) >= 2,
+        firstHalfBurnoutWarned: elapsedRatio >= 0.55,
         projectionSpoken: elapsedRatio >= 0.65,
         overallProgressSpoken: elapsedRatio >= 0.65,
         allTimeStats: computeAllTimeProgressStats(getHistory(), state.workoutName, state.durationMinutes, restoredFormula),
