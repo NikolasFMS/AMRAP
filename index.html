@@ -2900,6 +2900,205 @@
       color: var(--text-muted);
     }
 
+    .voice-order-trigger-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .voice-order-preview-line {
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+      line-height: 1.3;
+      margin-top: 2px;
+      overflow-wrap: anywhere;
+    }
+
+    .btn-open-voice-order {
+      flex-shrink: 0;
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-open-voice-order:active {
+      transform: scale(0.97);
+    }
+
+    #modal-voice-order {
+      z-index: 130;
+    }
+
+    .voice-order-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      position: relative;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .voice-order-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 9px;
+      border-radius: 13px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+      transition: border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease, opacity 0.14s ease;
+    }
+
+    .voice-order-item.disabled-token {
+      opacity: 0.52;
+    }
+
+    .voice-order-item.dragging {
+      position: relative;
+      z-index: 20;
+      border-color: var(--accent-primary);
+      background: var(--bg-card);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      transition: none;
+    }
+
+    .voice-order-handle {
+      width: 28px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      color: var(--text-muted);
+      cursor: grab;
+      touch-action: none;
+      flex-shrink: 0;
+    }
+
+    .voice-order-handle:active {
+      cursor: grabbing;
+      color: var(--accent-primary);
+      background: var(--accent-soft);
+    }
+
+    .voice-order-handle svg {
+      width: 16px;
+      height: 16px;
+      pointer-events: none;
+    }
+
+    .voice-order-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .voice-order-meta {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .voice-order-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .voice-order-sample {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .voice-order-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .voice-order-move-btn {
+      width: 26px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 0.72rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .voice-order-move-btn:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+
+    .voice-order-check {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent-primary);
+      cursor: pointer;
+      margin-left: 3px;
+    }
+
+    .voice-order-preview-box {
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .voice-order-preview-tag {
+      font-size: 0.64rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-primary);
+    }
+
+    .voice-order-preview-text {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.38;
+    }
+
     .theme-swatch-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -3808,6 +4007,25 @@
               </span>
             </label>
 
+            <label class="voice-setting-row">
+              <div class="voice-setting-info">
+                <span class="voice-setting-title">Партии без прерываний (0с и 15с)</span>
+                <span class="voice-setting-desc">Длинные советы и общие вехи переносятся в большие паузы после круга или 15 сек</span>
+              </div>
+              <span class="switch-toggle">
+                <input type="checkbox" id="toggle-voice-batch" checked />
+                <span class="switch-slider"></span>
+              </span>
+            </label>
+
+            <div class="voice-order-trigger-row">
+              <div class="voice-setting-info">
+                <span class="voice-setting-title">Порядок переменных сводки</span>
+                <span class="voice-order-preview-line" id="voice-order-summary-preview">Круг → Время → Темп → Остаток → Тренер</span>
+              </div>
+              <button type="button" class="btn-open-voice-order" id="btn-open-voice-order">Настроить</button>
+            </div>
+
             <div class="voice-rate-block">
               <div class="voice-setting-title">Опережение озвучки таймера</div>
               <div class="voice-lead-pills" id="voice-lead-pills">
@@ -4136,6 +4354,34 @@
   </div>
 </div>
 
+<!-- MODAL: CUSTOMIZE VOICE SUMMARY VARIABLE ORDER -->
+<div class="modal-backdrop" id="modal-voice-order" role="dialog" aria-modal="true" aria-labelledby="voice-order-modal-title">
+  <div class="modal-dialog" style="max-width: 410px;">
+    <div class="modal-header">
+      <div class="modal-title" id="voice-order-modal-title">Порядок сводки круга</div>
+      <button type="button" class="btn-close-circle" id="btn-close-voice-order" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="modal-body" style="max-height: 70dvh; overflow-y: auto;">
+      <p style="font-size:0.77rem; color:var(--text-secondary); line-height:1.38; margin-bottom:10px;">
+        Перетащите переменные за значок слева (или используйте стрелки), чтобы задать порядок озвучки. Галочки включают или скрывают пункт.
+      </p>
+      <div class="voice-order-list" id="voice-order-list"></div>
+      <div class="voice-order-preview-box" id="voice-order-preview-box">
+        <span class="voice-order-preview-tag">Пример озвучки</span>
+        <div class="voice-order-preview-text" id="voice-order-preview-batch1"></div>
+        <div class="voice-order-preview-text" id="voice-order-preview-batch2" style="display:none; color:var(--text-secondary); padding-top:4px; border-top:1px dashed var(--border-color);"></div>
+      </div>
+    </div>
+    <div class="modal-footer" style="justify-content:space-between; flex-wrap:wrap; gap:6px;">
+      <div style="display:flex; gap:6px;">
+        <button type="button" class="btn-secondary" id="btn-reset-voice-order" style="min-height:38px; padding:6px 10px; font-size:0.76rem;">Сброс</button>
+        <button type="button" class="btn-secondary" id="btn-preview-voice-order" style="min-height:38px; padding:6px 10px; font-size:0.76rem;">Прослушать</button>
+      </div>
+      <button type="button" class="btn-cta" id="btn-save-voice-order" style="width:auto; min-height:38px; padding:6px 16px; font-size:0.82rem;">Готово</button>
+    </div>
+  </div>
+</div>
+
 <!-- MODAL: CONFIRM FINISH WORKOUT -->
 <div class="modal-backdrop" id="modal-confirm-finish">
   <div class="modal-dialog" style="max-width: 360px;">
@@ -4237,6 +4483,25 @@
   const STORAGE_KEY_TARGET_ROUNDS = 'amrap_target_rounds_v1';
   const ROUND_COOLDOWN_MS = 2500;
 
+  const VOICE_ROUND_TOKENS = [
+    { key: 'round', label: 'Количество кругов', shortLabel: 'Круг', sample: 'Круг 5 / 5 кругов' },
+    { key: 'split', label: 'Время круга', shortLabel: 'Время', sample: 'время 1 минута 2 секунды' },
+    { key: 'delta', label: 'Опережение / отставание', shortLabel: 'Темп', sample: 'опережение 5 секунд' },
+    { key: 'remaining', label: 'Остаток времени', shortLabel: 'Остаток', sample: 'осталось 12 минут' },
+    { key: 'coach', label: 'Совет тренера и мотивация', shortLabel: 'Тренер', sample: 'Ровный темп как метроном' },
+    { key: 'reps', label: 'Всего повторений', shortLabel: 'Повторы', sample: 'всего 50 повторений' }
+  ];
+  const VOICE_ROUND_TOKEN_KEYS = VOICE_ROUND_TOKENS.map(t => t.key);
+  const DEFAULT_VOICE_ROUND_ORDER = ['round', 'split', 'delta', 'remaining', 'coach', 'reps'];
+  const DEFAULT_VOICE_ROUND_FIELDS = {
+    round: true,
+    split: true,
+    delta: true,
+    remaining: true,
+    coach: true,
+    reps: false
+  };
+
   const DEFAULT_VOICE_PREFS = {
     roundSummary: true,
     roundIntervals: true,
@@ -4245,9 +4510,37 @@
     motivation: true,
     countdown: true,
     autoSpeakFinishCoach: true,
+    batchVoiceInfo: true,
+    roundOrder: DEFAULT_VOICE_ROUND_ORDER.slice(),
+    roundFields: { ...DEFAULT_VOICE_ROUND_FIELDS },
     leadTimeSec: 0,
     rate: 1.1
   };
+
+  function normalizeVoiceRoundOrder(order) {
+    const out = [];
+    if (Array.isArray(order)) {
+      order.forEach(k => {
+        if (VOICE_ROUND_TOKEN_KEYS.includes(k) && !out.includes(k)) out.push(k);
+      });
+    }
+    DEFAULT_VOICE_ROUND_ORDER.forEach(k => {
+      if (!out.includes(k)) out.push(k);
+    });
+    return out;
+  }
+
+  function normalizeVoiceRoundFields(fields) {
+    const src = fields && typeof fields === 'object' ? fields : {};
+    return {
+      round: src.round !== false,
+      split: src.split !== false,
+      delta: src.delta !== false,
+      remaining: src.remaining !== false,
+      coach: src.coach !== false,
+      reps: src.reps === true
+    };
+  }
 
   function normalizeVoicePrefs(vp) {
     const src = vp && typeof vp === 'object' ? vp : {};
@@ -4263,6 +4556,9 @@
       motivation: src.motivation !== false,
       countdown: src.countdown !== false,
       autoSpeakFinishCoach: src.autoSpeakFinishCoach !== false,
+      batchVoiceInfo: src.batchVoiceInfo !== false,
+      roundOrder: normalizeVoiceRoundOrder(src.roundOrder),
+      roundFields: normalizeVoiceRoundFields(src.roundFields),
       leadTimeSec,
       rate
     };
@@ -4448,6 +4744,10 @@
     roundLockUntil: 0,
     roundLockTimeout: null,
     lastVoiceSpeakAt: 0,
+    speechBusyUntil: 0,
+    activeSpeechPriority: 0,
+    pendingVoiceQueue: [],
+    batch15Spoken: false,
     timerInterval: null,
     wakeLockSentinel: null,
     isOvertime: false,
@@ -4548,8 +4848,67 @@
     setSpeakerBtnVisual(btnSpeakHistoryBrief, target === 'history', 'Сводка', 'Озвучить сводку прогресса', 'Остановить озвучку сводки');
   }
 
+  function estimateSpeechSeconds(text, rate = null) {
+    const str = String(text || '').trim();
+    if (!str) return 0;
+    const r = Math.max(0.7, Number(rate !== null ? rate : (state.voicePrefs.rate || 1.1)) || 1.1);
+    const sentences = (str.match(/[.!?]/g) || []).length;
+    return 0.55 + (str.length / (11.5 * r)) + (sentences * 0.28);
+  }
+
+  function isHigherPrioritySpeechActive(now = Date.now(), incomingPriority = 0) {
+    if (!workout || !workout.active) return false;
+    if ((workout.activeSpeechPriority || 0) <= incomingPriority) return false;
+    if (now < (workout.speechBusyUntil || 0)) return true;
+    try {
+      if ('speechSynthesis' in window && window.speechSynthesis.speaking && now < (workout.speechBusyUntil || 0) + 1800) {
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  function enqueuePendingVoice(item, atFront = false) {
+    if (!workout || !item || !item.text) return;
+    if (!Array.isArray(workout.pendingVoiceQueue)) workout.pendingVoiceQueue = [];
+    const now = Date.now();
+    workout.pendingVoiceQueue = workout.pendingVoiceQueue.filter(q =>
+      q && q.text && q.id !== item.id && (now - (q.createdAt || now)) <= (q.maxAgeMs || 65000)
+    );
+    const entry = {
+      id: item.id || ('vq_' + now),
+      text: item.text,
+      category: item.category || 'motivation',
+      priority: Number.isFinite(item.priority) ? item.priority : 1,
+      createdAt: item.createdAt || now,
+      maxAgeMs: item.maxAgeMs || 65000,
+      attachToAnyMark: !!item.attachToAnyMark
+    };
+    if (atFront) workout.pendingVoiceQueue.unshift(entry);
+    else workout.pendingVoiceQueue.push(entry);
+    if (workout.pendingVoiceQueue.length > 3) {
+      workout.pendingVoiceQueue = workout.pendingVoiceQueue.slice(0, 3);
+    }
+  }
+
+  function popPendingVoice(now = Date.now(), onlyAttachAnyMark = false) {
+    if (!workout || !Array.isArray(workout.pendingVoiceQueue) || workout.pendingVoiceQueue.length === 0) return null;
+    workout.pendingVoiceQueue = workout.pendingVoiceQueue.filter(q =>
+      q && q.text && (now - (q.createdAt || now)) <= (q.maxAgeMs || 65000)
+    );
+    const idx = onlyAttachAnyMark
+      ? workout.pendingVoiceQueue.findIndex(q => q.attachToAnyMark)
+      : 0;
+    if (idx === -1) return null;
+    return workout.pendingVoiceQueue.splice(idx, 1)[0];
+  }
+
   function stopSpeech() {
     activeSpeechToken += 1;
+    if (workout) {
+      workout.speechBusyUntil = 0;
+      workout.activeSpeechPriority = 0;
+    }
     try {
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     } catch (e) {}
@@ -4563,17 +4922,24 @@
       const token = ++activeSpeechToken;
       const isCoach = !!(options && options.isCoach);
       const coachTarget = (options && options.coachTarget) || 'finish';
-      workout.lastVoiceSpeakAt = Date.now();
+      const priority = (options && Number.isFinite(options.priority)) ? options.priority : 1;
+      const chosenRate = rate !== null ? rate : (state.voicePrefs.rate || 1.1);
+      const now = Date.now();
+      workout.lastVoiceSpeakAt = now;
+      workout.activeSpeechPriority = priority;
+      workout.speechBusyUntil = now + Math.round(estimateSpeechSeconds(text, chosenRate) * 1000);
       window.speechSynthesis.cancel();
       if (!isCoach && coachSpeechPlaying) {
         updateSpeakCoachBtnUI(false);
       }
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = 'ru-RU';
-      utterance.rate = rate !== null ? rate : (state.voicePrefs.rate || 1.1);
+      utterance.rate = chosenRate;
       utterance.pitch = 1.0;
       const handleDone = () => {
         if (token !== activeSpeechToken) return;
+        workout.speechBusyUntil = 0;
+        workout.activeSpeechPriority = 0;
         if (isCoach) updateSpeakCoachBtnUI(false);
         if (options && typeof options.onEnd === 'function') options.onEnd();
       };
@@ -4583,15 +4949,17 @@
       window.speechSynthesis.speak(utterance);
       return true;
     } catch (e) {
+      workout.speechBusyUntil = 0;
+      workout.activeSpeechPriority = 0;
       if (options && options.isCoach) updateSpeakCoachBtnUI(false);
       return false;
     }
   }
 
-  function speakIf(category, text, customRate = null) {
+  function speakIf(category, text, customRate = null, options = null) {
     if (!state.voiceEnabled || !text) return;
     if (category && category !== 'system' && state.voicePrefs[category] === false) return;
-    speak(text, customRate);
+    speak(text, customRate, false, options);
   }
 
   function pickRandom(items) {
@@ -5110,21 +5478,23 @@
     return '';
   }
 
-  function buildRoundCompleteSpeech(roundNum, splitSecs, deltaSecs, remainingMs, isFinalOvertime, motivationTag, includeSummary = true, includeMotivation = true) {
-    const parts = [];
-    if (includeSummary) {
-      parts.push(`Круг ${roundNum}`, `время ${formatSpeechDuration(splitSecs)}`);
-      if (deltaSecs !== null && Number.isFinite(deltaSecs)) {
-        if (deltaSecs >= 2) {
-          parts.push(`опережение ${formatSpeechDuration(deltaSecs)}`);
-        } else if (deltaSecs <= -2) {
-          parts.push(`отставание ${formatSpeechDuration(Math.abs(deltaSecs))}`);
-        } else {
-          parts.push('в темпе');
-        }
-      }
-    }
+  function buildRoundSummaryBatches(roundNum, splitSecs, deltaSecs, remainingMs, isFinalOvertime, motivationTag, opts = {}) {
+    const includeSummary = opts.includeSummary !== undefined ? !!opts.includeSummary : !!state.voicePrefs.roundSummary;
+    const includeMotivation = opts.includeMotivation !== undefined ? !!opts.includeMotivation : !!state.voicePrefs.motivation;
+    const order = normalizeVoiceRoundOrder(opts.order || state.voicePrefs.roundOrder);
+    const fields = normalizeVoiceRoundFields(opts.fields || state.voicePrefs.roundFields);
+    const batchMode = opts.batchVoiceInfo !== undefined ? !!opts.batchVoiceInfo : (state.voicePrefs.batchVoiceInfo !== false);
+    const leadSec = opts.leadSec !== undefined ? opts.leadSec : getVoiceLeadSec();
+    const rate = opts.rate !== undefined ? opts.rate : (state.voicePrefs.rate || 1.1);
+    const repsPerRound = Array.isArray(state.exercises)
+      ? state.exercises.reduce((sum, ex) => sum + (Number(ex && ex.reps) || 0), 0)
+      : 0;
+    const totalReps = opts.totalReps !== undefined ? opts.totalReps : (repsPerRound * roundNum);
+
     if (isFinalOvertime) {
+      const parts = [];
+      if (includeSummary && fields.round) parts.push(`Круг ${roundNum}`);
+      if (includeSummary && fields.split) parts.push(`время ${formatSpeechDuration(splitSecs)}`);
       if (includeSummary || includeMotivation || state.voicePrefs.countdown) {
         const roundsWord = pluralRu(roundNum, 'круг', 'круга', 'кругов');
         if (includeMotivation && workout.previousRecordRounds > 0 && roundNum > workout.previousRecordRounds) {
@@ -5135,15 +5505,91 @@
           parts.push(`Тренировка завершена, ${roundNum} ${roundsWord}`);
         }
       }
-    } else {
-      if (includeSummary && remainingMs > 0) {
-        parts.push(formatSpeechRemaining(Math.ceil(remainingMs / 1000)));
-      }
-      if (includeMotivation && motivationTag) {
-        parts.push(motivationTag);
-      }
+      return { batch1: parts.join('. '), batch2: '' };
     }
-    return parts.join('. ');
+
+    // Build ordered pieces according to user's drag-and-drop sequence
+    const items = [];
+    order.forEach(key => {
+      if (!fields[key]) return;
+      if (key === 'coach') {
+        if (includeMotivation && motivationTag) {
+          items.push({ key: 'coach', text: motivationTag });
+        }
+        return;
+      }
+      if (!includeSummary) return;
+      if (key === 'round') {
+        // Placeholder resolved once we know whether 'round' is first or later in the sentence
+        items.push({ key: 'round', text: '' });
+      } else if (key === 'split') {
+        items.push({ key: 'split', text: `время ${formatSpeechDuration(splitSecs)}` });
+      } else if (key === 'delta') {
+        if (deltaSecs !== null && Number.isFinite(deltaSecs)) {
+          if (deltaSecs >= 2) items.push({ key: 'delta', text: `опережение ${formatSpeechDuration(deltaSecs)}` });
+          else if (deltaSecs <= -2) items.push({ key: 'delta', text: `отставание ${formatSpeechDuration(Math.abs(deltaSecs))}` });
+          else items.push({ key: 'delta', text: 'в темпе' });
+        }
+      } else if (key === 'remaining') {
+        if (remainingMs > 0) {
+          items.push({ key: 'remaining', text: formatSpeechRemaining(Math.ceil(remainingMs / 1000)) });
+        }
+      } else if (key === 'reps') {
+        if (totalReps > 0) {
+          items.push({ key: 'reps', text: `всего ${totalReps} ${pluralRu(totalReps, 'повторение', 'повторения', 'повторений')}` });
+        }
+      }
+    });
+
+    if (items.length === 0) return { batch1: '', batch2: '' };
+
+    // Natural Russian wording for round count depending on whether it's first or later/last
+    items.forEach((it, idx) => {
+      if (it.key === 'round') {
+        it.text = idx === 0
+          ? `Круг ${roundNum}`
+          : `${roundNum} ${pluralRu(roundNum, 'круг', 'круга', 'кругов')}`;
+      }
+    });
+
+    const fullText = items.map(it => it.text).join('. ');
+    if (!batchMode) {
+      return { batch1: fullText, batch2: '' };
+    }
+
+    // Safe 0s -> 15s window budget (leaving ~3.2s buffer before 15s mark minus lead time)
+    const maxBatch1Sec = Math.max(4.5, (15 - leadSec) - 3.2);
+    if (estimateSpeechSeconds(fullText, rate) <= maxBatch1Sec) {
+      return { batch1: fullText, batch2: '' };
+    }
+
+    // Overflow: move long 'coach' to Batch 2 (15s pause window) while preserving exact metric order in Batch 1
+    const coachIdx = items.findIndex(it => it.key === 'coach');
+    let b1Items = items.slice();
+    let b2Items = [];
+    if (coachIdx !== -1 && items.length > 1) {
+      const [coachItem] = b1Items.splice(coachIdx, 1);
+      b2Items.push(coachItem);
+    }
+
+    // If Batch 1 still exceeds budget (e.g., all 5 metrics + slow rate + -3s lead), peel trailing items to Batch 2
+    while (b1Items.length > 2 && estimateSpeechSeconds(b1Items.map(i => i.text).join('. '), rate) > maxBatch1Sec) {
+      b2Items.unshift(b1Items.pop());
+    }
+
+    return {
+      batch1: b1Items.map(i => i.text).join('. '),
+      batch2: b2Items.map(i => i.text).join('. ')
+    };
+  }
+
+  function buildRoundCompleteSpeech(roundNum, splitSecs, deltaSecs, remainingMs, isFinalOvertime, motivationTag, includeSummary = true, includeMotivation = true) {
+    const res = buildRoundSummaryBatches(roundNum, splitSecs, deltaSecs, remainingMs, isFinalOvertime, motivationTag, {
+      includeSummary,
+      includeMotivation,
+      batchVoiceInfo: false
+    });
+    return res.batch1;
   }
 
   function vibrate(ms = 50) {
@@ -5368,7 +5814,9 @@
     toggleVoiceMotivation.checked = !!state.voicePrefs.motivation;
     toggleVoiceCountdown.checked = !!state.voicePrefs.countdown;
     if (toggleVoiceAutoCoach) toggleVoiceAutoCoach.checked = state.voicePrefs.autoSpeakFinishCoach !== false;
+    if (toggleVoiceBatch) toggleVoiceBatch.checked = state.voicePrefs.batchVoiceInfo !== false;
     voiceSubGroup.classList.toggle('disabled', !state.voiceEnabled);
+    updateVoiceOrderSummaryPreview();
     const activeLead = getVoiceLeadSec();
     if (voiceLeadPills) {
       voiceLeadPills.querySelectorAll('.voice-rate-btn[data-lead]').forEach(btn => {
@@ -5379,6 +5827,19 @@
       const rateVal = parseFloat(btn.dataset.rate);
       btn.classList.toggle('active', Math.abs(rateVal - (state.voicePrefs.rate || 1.1)) < 0.03);
     });
+  }
+
+  function updateVoiceOrderSummaryPreview() {
+    if (!voiceOrderSummaryPreview) return;
+    const order = normalizeVoiceRoundOrder(state.voicePrefs.roundOrder);
+    const fields = normalizeVoiceRoundFields(state.voicePrefs.roundFields);
+    const labels = order
+      .filter(k => fields[k])
+      .map(k => {
+        const found = VOICE_ROUND_TOKENS.find(t => t.key === k);
+        return found ? found.shortLabel : k;
+      });
+    voiceOrderSummaryPreview.textContent = labels.length > 0 ? labels.join(' → ') : 'Ничего не выбрано';
   }
 
   function syncBackupUI() {
@@ -5730,6 +6191,17 @@
   const toggleVoiceMotivation = document.getElementById('toggle-voice-motivation');
   const toggleVoiceCountdown = document.getElementById('toggle-voice-countdown');
   const toggleVoiceAutoCoach = document.getElementById('toggle-voice-auto-coach');
+  const toggleVoiceBatch = document.getElementById('toggle-voice-batch');
+  const voiceOrderSummaryPreview = document.getElementById('voice-order-summary-preview');
+  const btnOpenVoiceOrder = document.getElementById('btn-open-voice-order');
+  const modalVoiceOrder = document.getElementById('modal-voice-order');
+  const btnCloseVoiceOrder = document.getElementById('btn-close-voice-order');
+  const voiceOrderList = document.getElementById('voice-order-list');
+  const voiceOrderPreviewBatch1 = document.getElementById('voice-order-preview-batch1');
+  const voiceOrderPreviewBatch2 = document.getElementById('voice-order-preview-batch2');
+  const btnResetVoiceOrder = document.getElementById('btn-reset-voice-order');
+  const btnPreviewVoiceOrder = document.getElementById('btn-preview-voice-order');
+  const btnSaveVoiceOrder = document.getElementById('btn-save-voice-order');
   const voiceLeadPills = document.getElementById('voice-lead-pills');
   const voiceRatePills = document.getElementById('voice-rate-pills');
   const btnTestVoice = document.getElementById('btn-test-voice');
@@ -6459,6 +6931,10 @@
       roundLockUntil: 0,
       roundLockTimeout: null,
       lastVoiceSpeakAt: now,
+      speechBusyUntil: 0,
+      activeSpeechPriority: 0,
+      pendingVoiceQueue: [],
+      batch15Spoken: false,
       timerInterval: null,
       wakeLockSentinel: null,
       isOvertime: false,
@@ -6570,38 +7046,68 @@
             oneMinMsg = 'Последняя минута! Дожимай повторения до самого сигнала!';
           }
         }
-        speakIf('countdown', oneMinMsg);
+        speakIf('countdown', oneMinMsg, null, { priority: 3 });
         vibrate(100);
       } else if (remainingSecs > 3 && leadRemainingSecs === 30 && !workout.alerted30Sec) {
         workout.alerted30Sec = true;
         overallVoiceTriggered = true;
-        speakIf('countdown', state.voicePrefs.motivation ? pickFresh('thirtySec', VOICE_MOTIVATION.thirtySec) : 'Тридцать секунд');
+        speakIf('countdown', state.voicePrefs.motivation ? pickFresh('thirtySec', VOICE_MOTIVATION.thirtySec) : 'Тридцать секунд', null, { priority: 3 });
         vibrate(100);
       } else if (remainingSecs > 3 && leadRemainingSecs === 10 && !workout.alerted10Sec) {
         workout.alerted10Sec = true;
         overallVoiceTriggered = true;
-        speakIf('countdown', state.voicePrefs.motivation ? 'Десять секунд! Дожимай!' : 'Десять секунд');
+        speakIf('countdown', state.voicePrefs.motivation ? 'Десять секунд! Дожимай!' : 'Десять секунд', null, { priority: 3 });
         vibrate([100, 50, 100]);
       } else {
         // Stage-based Adaptive Motivation (25%, 50%, 75%, 3-min math, 2 minutes left)
-        const voiceQuiet = (now - (workout.lastVoiceSpeakAt || 0)) >= 4500;
-        if (voiceQuiet && leadRemainingSecs > 70 && state.voicePrefs.motivation) {
+        // When batchVoiceInfo is ON, route general stage announcements to the big pause windows (0s or 15s) so round timers never cut them off!
+        if (leadRemainingSecs > 70 && state.voicePrefs.motivation) {
           const totalMins = workout.durationMs / 60000;
+          const batchMode = state.voicePrefs.batchVoiceInfo !== false;
+          const curRoundSecsNow = Math.floor(getCurrentRoundElapsedMs(now) / 1000);
+          const effRoundSecNow = curRoundSecsNow + leadSec;
+          const voiceQuiet = (now - (workout.lastVoiceSpeakAt || 0)) >= 3800 && !isHigherPrioritySpeechActive(now, 0);
+          const inBigPauseWindow = voiceQuiet && (
+            (effRoundSecNow >= 1 && effRoundSecNow <= 7) ||
+            (effRoundSecNow >= 16 && effRoundSecNow <= 21)
+          );
+
+          const deliverGeneralCue = (id, text, attachToAnyMark = false, maxAgeMs = 75000) => {
+            if (!text) return;
+            if (!batchMode) {
+              if (voiceQuiet) {
+                overallVoiceTriggered = true;
+                speakIf('motivation', text, null, { priority: 1 });
+              }
+              return;
+            }
+            if (inBigPauseWindow) {
+              overallVoiceTriggered = true;
+              speakIf('motivation', text, null, { priority: 1 });
+            } else {
+              enqueuePendingVoice({
+                id,
+                text,
+                category: 'motivation',
+                priority: attachToAnyMark ? 2 : 1,
+                createdAt: now,
+                maxAgeMs,
+                attachToAnyMark
+              });
+            }
+          };
 
           if (!workout.stage25Spoken && totalMins >= 4 && leadElapsedRatio >= 0.25 && leadElapsedRatio < 0.30) {
             workout.stage25Spoken = true;
-            overallVoiceTriggered = true;
-            speakIf('motivation', pickFresh('stage25', VOICE_MOTIVATION.stage25));
+            deliverGeneralCue('stage25', pickFresh('stage25', VOICE_MOTIVATION.stage25));
           } else if (!workout.stage50Spoken && totalMins >= 2 && leadElapsedRatio >= 0.50 && leadElapsedRatio < 0.55) {
             workout.stage50Spoken = true;
-            overallVoiceTriggered = true;
             const roundsPart = workout.completedRounds > 0
               ? ` Уже ${workout.completedRounds} ${pluralRu(workout.completedRounds, 'круг', 'круга', 'кругов')}!`
               : '';
-            speakIf('motivation', `${pickFresh('stage50', VOICE_MOTIVATION.stage50)}${roundsPart}`);
+            deliverGeneralCue('stage50', `${pickFresh('stage50', VOICE_MOTIVATION.stage50)}${roundsPart}`);
           } else if (!workout.stage75Spoken && totalMins >= 4 && leadElapsedRatio >= 0.75 && leadElapsedRatio < 0.80) {
             workout.stage75Spoken = true;
-            overallVoiceTriggered = true;
             let extraHint = '';
             if (workout.roundSplits.length >= 3) {
               const recent = workout.roundSplits.slice(-3);
@@ -6609,10 +7115,9 @@
               const estMore = Math.max(1, Math.floor(remainingMs / recentAvg));
               extraHint = ` Успеваешь ещё ${estMore} ${pluralRu(estMore, 'круг', 'круга', 'кругов')}!`;
             }
-            speakIf('motivation', `${pickFresh('stage75', VOICE_MOTIVATION.stage75)}${extraHint}`);
+            deliverGeneralCue('stage75', `${pickFresh('stage75', VOICE_MOTIVATION.stage75)}${extraHint}`);
           } else if (!workout.alerted3MinMath && totalMins >= 8 && leadRemainingSecs <= 180 && leadRemainingSecs >= 165 && workout.roundSplits.length >= 3) {
             workout.alerted3MinMath = true;
-            overallVoiceTriggered = true;
             const recent = workout.roundSplits.slice(-3);
             const recentAvgMs = recent.reduce((a, b) => a + b.durationMs, 0) / recent.length;
             const curRoundLeftMs = Math.max(0, recentAvgMs - getCurrentRoundElapsedMs(now));
@@ -6622,11 +7127,10 @@
             const prGoal = workout.previousRecordRounds > 0 && targetTotal >= workout.previousRecordRounds
               ? (targetTotal > workout.previousRecordRounds ? ` — это новый рекорд ${targetTotal}!` : ` и повторишь рекорд ${targetTotal}!`)
               : ` — выйдешь на ${targetTotal}!`;
-            speakIf('motivation', `Осталось три минуты! По ${formatSpeechDuration(paceNeededSec)} на круг успеваешь ещё ${estMore}${prGoal}`);
+            deliverGeneralCue('threeMinMath', `Осталось три минуты! По ${formatSpeechDuration(paceNeededSec)} на круг успеваешь ещё ${estMore}${prGoal}`, false, 50000);
           } else if (!workout.alerted2Min && totalMins >= 6 && leadRemainingSecs <= 120 && leadRemainingSecs >= 110) {
             workout.alerted2Min = true;
-            overallVoiceTriggered = true;
-            speakIf('motivation', pickFresh('twoMin', VOICE_MOTIVATION.twoMin));
+            deliverGeneralCue('twoMin', pickFresh('twoMin', VOICE_MOTIVATION.twoMin), true, 32000);
           }
         }
       }
@@ -6646,7 +7150,7 @@
         playSound('start_short');
         speakIf('countdown', state.voicePrefs.motivation
           ? 'Время вышло! Доделай круг до конца или завершай тренировку, ты молодец!'
-          : 'Время вышло! Доделай круг или завершай тренировку');
+          : 'Время вышло! Доделай круг или завершай тренировку', null, { priority: 3 });
         vibrate([200, 100, 200]);
       }
     }
@@ -6671,8 +7175,10 @@
 
   function checkLiveRoundVoiceCues(curRoundSecs) {
     if (curRoundSecs < 10) return;
+    const now = Date.now();
     const leadSec = getVoiceLeadSec();
     const effectiveSec = curRoundSecs + leadSec;
+    const batchMode = state.voicePrefs.batchVoiceInfo !== false;
     const refSplitMs = getReferenceSplitMs();
     const refSecs = refSplitMs > 0 ? Math.round(refSplitMs / 1000) : 0;
     const delaySecs = refSecs > 0 ? effectiveSec - refSecs : 0;
@@ -6688,21 +7194,55 @@
     if (scheduledMark > workout.lastSpokenRoundSec) {
       workout.lastSpokenRoundSec = scheduledMark;
       if (effectiveSec - scheduledMark <= 2) {
+        // Window B (15s mark): ideal 15-second pause for Batch 2 & queued general announcements
+        if (scheduledMark === 15) {
+          workout.batch15Spoken = true;
+          const queued15 = batchMode ? popPendingVoice(now, false) : null;
+          if (refSecs > 0 && delaySecs >= 2) {
+            workout.alertedRoundDelay = true;
+            playSound('delay_warn');
+            vibrate([40, 40, 40]);
+            const parts = [];
+            if (state.voicePrefs.roundIntervals) parts.push(formatSpeechDuration(scheduledMark));
+            if (state.voicePrefs.delayWarnings) {
+              const nudge = state.voicePrefs.motivation ? `, ${pickFresh('delayNudge', VOICE_MOTIVATION.delayNudge)}` : '';
+              parts.push(`Задержка ${formatSpeechDuration(delaySecs)}${nudge}`);
+            }
+            if (queued15 && queued15.text) parts.push(queued15.text);
+            if (parts.length > 0 && state.voiceEnabled) {
+              speak(parts.join('. '), null, false, { priority: queued15 ? 1 : 0 });
+            }
+          } else if (queued15 && queued15.text && state.voiceEnabled) {
+            const prefix = state.voicePrefs.roundIntervals ? `${formatSpeechDuration(15)}. ` : '';
+            speak(`${prefix}${queued15.text}`, null, false, { priority: 1 });
+          } else if (state.voicePrefs.roundIntervals && !isHigherPrioritySpeechActive(now, 0)) {
+            speakIf('roundIntervals', formatSpeechDuration(scheduledMark), null, { priority: 0 });
+          }
+          return;
+        }
+
+        // Routine 30s, 40s, 50s... marks: never chop off active higher-priority speech!
+        const urgentQueued = batchMode ? popPendingVoice(now, true) : null;
         if (refSecs > 0 && delaySecs >= 2) {
           workout.alertedRoundDelay = true;
           playSound('delay_warn');
           vibrate([40, 40, 40]);
+          if (isHigherPrioritySpeechActive(now, 0) && !urgentQueued) return;
           const parts = [];
           if (state.voicePrefs.roundIntervals) parts.push(formatSpeechDuration(scheduledMark));
           if (state.voicePrefs.delayWarnings) {
-            const nudge = state.voicePrefs.motivation ? `, ${pickRandom(VOICE_MOTIVATION.delayNudge)}` : '';
+            const nudge = state.voicePrefs.motivation ? `, ${pickFresh('delayNudge', VOICE_MOTIVATION.delayNudge)}` : '';
             parts.push(`Задержка ${formatSpeechDuration(delaySecs)}${nudge}`);
           }
+          if (urgentQueued && urgentQueued.text) parts.push(urgentQueued.text);
           if (parts.length > 0 && state.voiceEnabled) {
-            speak(parts.join('. '));
+            speak(parts.join('. '), null, false, { priority: urgentQueued ? 2 : 0 });
           }
-        } else if (state.voicePrefs.roundIntervals) {
-          speakIf('roundIntervals', formatSpeechDuration(scheduledMark));
+        } else if (urgentQueued && urgentQueued.text && state.voiceEnabled) {
+          const prefix = state.voicePrefs.roundIntervals ? `${formatSpeechDuration(scheduledMark)}. ` : '';
+          speak(`${prefix}${urgentQueued.text}`, null, false, { priority: 2 });
+        } else if (state.voicePrefs.roundIntervals && !isHigherPrioritySpeechActive(now, 0)) {
+          speakIf('roundIntervals', formatSpeechDuration(scheduledMark), null, { priority: 0 });
         }
         return;
       }
@@ -6715,9 +7255,11 @@
         workout.alertedRoundDelay = true;
         playSound('delay_warn');
         vibrate([60, 40, 60]);
-        speakIf('delayWarnings', state.voicePrefs.motivation
-          ? pickRandom(VOICE_MOTIVATION.delayAlert)
-          : `Задержка ${formatSpeechDuration(delaySecs)}`);
+        if (!isHigherPrioritySpeechActive(now, 0)) {
+          speakIf('delayWarnings', state.voicePrefs.motivation
+            ? pickFresh('delayAlert', VOICE_MOTIVATION.delayAlert)
+            : `Задержка ${formatSpeechDuration(delaySecs)}`, null, { priority: 1 });
+        }
       }
     }
   }
@@ -6841,25 +7383,55 @@
     const motivationTag = (!isFinalOvertime && state.voicePrefs.motivation)
       ? analyzeRoundCoach(workout.completedRounds, splitDurationMs, deltaSecs, remainingMs, effectiveElapsedMs, isNewBestSplit)
       : fastStartVoiceCue;
-    const speechText = buildRoundCompleteSpeech(
+    workout.batch15Spoken = false;
+    const batches = buildRoundSummaryBatches(
       workout.completedRounds,
       splitSecs,
       deltaSecs,
       remainingMs,
       isFinalOvertime,
       motivationTag,
-      !!state.voicePrefs.roundSummary,
-      !!(state.voicePrefs.motivation || fastStartVoiceCue)
+      {
+        includeSummary: !!state.voicePrefs.roundSummary,
+        includeMotivation: !!(state.voicePrefs.motivation || fastStartVoiceCue),
+        batchVoiceInfo: state.voicePrefs.batchVoiceInfo !== false
+      }
     );
 
     // If time was already up, completing this round ends the workout!
     if (isFinalOvertime) {
-      finishWorkout(true, speechText);
+      workout.pendingVoiceQueue = [];
+      finishWorkout(true, batches.batch1);
       return;
     }
 
-    if (speechText && state.voiceEnabled) {
-      speak(speechText);
+    // Window A (0s after round finished): speak Batch 1 cleanly; queue Batch 2 for the 15s pause window
+    let immediateSpeech = batches.batch1;
+    if (state.voicePrefs.batchVoiceInfo !== false) {
+      if (batches.batch2) {
+        enqueuePendingVoice({
+          id: 'round_batch2',
+          text: batches.batch2,
+          category: 'motivation',
+          priority: 2,
+          createdAt: now,
+          maxAgeMs: 32000,
+          attachToAnyMark: false
+        }, true);
+      } else if (Array.isArray(workout.pendingVoiceQueue) && workout.pendingVoiceQueue.length > 0) {
+        // No Batch 2 overflow: if a queued general announcement fits safely in the 0s->15s window, speak it now!
+        const nextGeneral = workout.pendingVoiceQueue[0];
+        const candidate = immediateSpeech ? `${immediateSpeech}. ${nextGeneral.text}` : nextGeneral.text;
+        const maxBudget = Math.max(4.5, (15 - getVoiceLeadSec()) - 3.2);
+        if (nextGeneral && estimateSpeechSeconds(candidate, state.voicePrefs.rate || 1.1) <= maxBudget) {
+          popPendingVoice(now, false);
+          immediateSpeech = candidate;
+        }
+      }
+    }
+
+    if (immediateSpeech && state.voiceEnabled) {
+      speak(immediateSpeech, null, false, { priority: 2 });
     }
     startRoundCooldown(workout.completedRounds);
     liveCurrentRoundNum.textContent = workout.completedRounds + 1;
@@ -6876,6 +7448,10 @@
   // Keyboard shortcuts (Space for round, Escape to close open modals/sheets)
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+      if (modalVoiceOrder && modalVoiceOrder.classList.contains('active')) {
+        closeVoiceOrderModal();
+        return;
+      }
       if (modalConfirmReinstall && modalConfirmReinstall.classList.contains('active')) {
         modalConfirmReinstall.classList.remove('active');
         return;
@@ -6933,6 +7509,10 @@
       workout.lastSpokenRoundSec = curElapsedSecs >= 30
         ? Math.floor(curElapsedSecs / 10) * 10
         : (curElapsedSecs >= 15 ? 15 : 0);
+      workout.batch15Spoken = curElapsedSecs >= 15;
+      if (Array.isArray(workout.pendingVoiceQueue)) {
+        workout.pendingVoiceQueue = workout.pendingVoiceQueue.filter(item => item.tag !== 'round_batch2');
+      }
       workout.alertedRoundDelay = false;
       liveCurrentRoundNum.textContent = workout.completedRounds + 1;
       updateLiveStats();
@@ -7026,6 +7606,7 @@
   // FINISH & RESULTS
   function finishWorkout(roundCompletedAtFinish = false, customFinishSpeech = null) {
     workout.active = false;
+    workout.pendingVoiceQueue = [];
     clearRoundCooldown();
     try { localStorage.removeItem(STORAGE_KEY_ACTIVE_WORKOUT); } catch (e) {}
     if (workout.timerInterval) clearInterval(workout.timerInterval);
@@ -8593,14 +9174,248 @@
     [toggleVoiceFastStart, 'fastStartAlert'],
     [toggleVoiceMotivation, 'motivation'],
     [toggleVoiceCountdown, 'countdown'],
-    [toggleVoiceAutoCoach, 'autoSpeakFinishCoach']
+    [toggleVoiceAutoCoach, 'autoSpeakFinishCoach'],
+    [toggleVoiceBatch, 'batchVoiceInfo']
   ].forEach(([el, key]) => {
     if (!el) return;
     el.addEventListener('change', () => {
       state.voicePrefs[key] = el.checked;
       saveSettings();
+      if (key === 'batchVoiceInfo' && modalVoiceOrder && modalVoiceOrder.classList.contains('active')) {
+        renderVoiceOrderPreview();
+      }
     });
   });
+
+  // ==================== VOICE SUMMARY ORDER DRAG-AND-DROP MODAL ====================
+  let draftVoiceOrder = DEFAULT_VOICE_ROUND_ORDER.slice();
+  let draftVoiceFields = { ...DEFAULT_VOICE_ROUND_FIELDS };
+
+  function buildVoiceOrderSampleBatches(order, fields) {
+    const sampleCoach = state.voicePrefs.motivation
+      ? 'За 9 тренировок твой темп уже быстрее первой сессии на 25 секунд на круг!'
+      : '';
+    return buildRoundSummaryBatches(5, 62, 5, 12 * 60000 + 30000, false, sampleCoach, {
+      order,
+      fields,
+      includeSummary: true,
+      includeMotivation: true,
+      batchVoiceInfo: state.voicePrefs.batchVoiceInfo !== false,
+      totalReps: 50
+    });
+  }
+
+  function renderVoiceOrderPreview() {
+    if (!voiceOrderPreviewBatch1) return;
+    const sample = buildVoiceOrderSampleBatches(draftVoiceOrder, draftVoiceFields);
+    if (!sample.batch1 && !sample.batch2) {
+      voiceOrderPreviewBatch1.textContent = 'Отметьте хотя бы одну переменную для озвучки.';
+      if (voiceOrderPreviewBatch2) voiceOrderPreviewBatch2.style.display = 'none';
+      return;
+    }
+    if (sample.batch2) {
+      voiceOrderPreviewBatch1.innerHTML = `<strong>После круга (0с):</strong> ${escapeHtml(sample.batch1)}`;
+      if (voiceOrderPreviewBatch2) {
+        voiceOrderPreviewBatch2.style.display = 'block';
+        voiceOrderPreviewBatch2.innerHTML = `<strong>После 15 сек:</strong> 15 секунд. ${escapeHtml(sample.batch2)}`;
+      }
+    } else {
+      voiceOrderPreviewBatch1.innerHTML = `<strong>После круга (0с):</strong> ${escapeHtml(sample.batch1)}`;
+      if (voiceOrderPreviewBatch2) voiceOrderPreviewBatch2.style.display = 'none';
+    }
+  }
+
+  function renderVoiceOrderModalList() {
+    if (!voiceOrderList) return;
+    voiceOrderList.innerHTML = draftVoiceOrder.map((key, idx) => {
+      const meta = VOICE_ROUND_TOKENS.find(t => t.key === key) || { key, label: key, sample: '' };
+      const checked = !!draftVoiceFields[key];
+      const roundSample = key === 'round'
+        ? (idx === 0 ? '«Круг 5»' : '«5 кругов»')
+        : `«${meta.sample}»`;
+      return `
+        <div class="voice-order-item ${checked ? '' : 'disabled-token'}" data-vkey="${escapeHtml(key)}">
+          <span class="voice-order-handle" title="Перетащить" aria-label="Перетащить ${escapeHtml(meta.label)}">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/>
+              <circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/>
+              <circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/>
+            </svg>
+          </span>
+          <span class="voice-order-num">${idx + 1}</span>
+          <div class="voice-order-meta">
+            <span class="voice-order-title">${escapeHtml(meta.label)}</span>
+            <span class="voice-order-sample">${escapeHtml(roundSample)}</span>
+          </div>
+          <div class="voice-order-controls">
+            <button type="button" class="voice-order-move-btn" data-move="up" data-vkey="${escapeHtml(key)}" aria-label="Выше" ${idx === 0 ? 'disabled' : ''}>↑</button>
+            <button type="button" class="voice-order-move-btn" data-move="down" data-vkey="${escapeHtml(key)}" aria-label="Ниже" ${idx === draftVoiceOrder.length - 1 ? 'disabled' : ''}>↓</button>
+            <input type="checkbox" class="voice-order-check" data-vkey="${escapeHtml(key)}" ${checked ? 'checked' : ''} aria-label="Включить ${escapeHtml(meta.label)}" />
+          </div>
+        </div>
+      `;
+    }).join('');
+    renderVoiceOrderPreview();
+  }
+
+  function openVoiceOrderModal() {
+    draftVoiceOrder = normalizeVoiceRoundOrder(state.voicePrefs.roundOrder);
+    draftVoiceFields = normalizeVoiceRoundFields(state.voicePrefs.roundFields);
+    renderVoiceOrderModalList();
+    if (modalVoiceOrder) modalVoiceOrder.classList.add('active');
+  }
+
+  function closeVoiceOrderModal() {
+    if (modalVoiceOrder) modalVoiceOrder.classList.remove('active');
+  }
+
+  // Unified Pointer Drag-and-Drop (smooth on both mobile touch & desktop mouse)
+  if (voiceOrderList) {
+    let dragState = null;
+
+    voiceOrderList.addEventListener('pointerdown', (e) => {
+      const handle = e.target.closest('.voice-order-handle');
+      if (!handle) return;
+      const row = handle.closest('.voice-order-item');
+      if (!row) return;
+      e.preventDefault();
+      try { handle.setPointerCapture(e.pointerId); } catch (err) {}
+      dragState = {
+        pointerId: e.pointerId,
+        handle,
+        row,
+        startY: e.clientY
+      };
+      row.classList.add('dragging');
+    });
+
+    voiceOrderList.addEventListener('pointermove', (e) => {
+      if (!dragState || e.pointerId !== dragState.pointerId) return;
+      e.preventDefault();
+      const { row } = dragState;
+      const deltaY = e.clientY - dragState.startY;
+      row.style.transform = `translateY(${deltaY}px)`;
+
+      const siblings = Array.from(voiceOrderList.querySelectorAll('.voice-order-item'));
+      const curIdx = siblings.indexOf(row);
+      const rowRect = row.getBoundingClientRect();
+      const rowMid = rowRect.top + rowRect.height / 2;
+
+      if (curIdx > 0) {
+        const prev = siblings[curIdx - 1];
+        const prevRect = prev.getBoundingClientRect();
+        if (rowMid < prevRect.top + prevRect.height / 2) {
+          const prevHeight = prevRect.height + 7;
+          voiceOrderList.insertBefore(row, prev);
+          dragState.startY -= prevHeight;
+          row.style.transform = `translateY(${e.clientY - dragState.startY}px)`;
+          draftVoiceOrder = Array.from(voiceOrderList.querySelectorAll('.voice-order-item')).map(el => el.dataset.vkey);
+          voiceOrderList.querySelectorAll('.voice-order-item').forEach((el, i) => {
+            const numEl = el.querySelector('.voice-order-num');
+            if (numEl) numEl.textContent = String(i + 1);
+          });
+          vibrate(15);
+          renderVoiceOrderPreview();
+          return;
+        }
+      }
+      if (curIdx < siblings.length - 1) {
+        const next = siblings[curIdx + 1];
+        const nextRect = next.getBoundingClientRect();
+        if (rowMid > nextRect.top + nextRect.height / 2) {
+          const nextHeight = nextRect.height + 7;
+          voiceOrderList.insertBefore(next, row);
+          dragState.startY += nextHeight;
+          row.style.transform = `translateY(${e.clientY - dragState.startY}px)`;
+          draftVoiceOrder = Array.from(voiceOrderList.querySelectorAll('.voice-order-item')).map(el => el.dataset.vkey);
+          voiceOrderList.querySelectorAll('.voice-order-item').forEach((el, i) => {
+            const numEl = el.querySelector('.voice-order-num');
+            if (numEl) numEl.textContent = String(i + 1);
+          });
+          vibrate(15);
+          renderVoiceOrderPreview();
+        }
+      }
+    });
+
+    const endDrag = (e) => {
+      if (!dragState || e.pointerId !== dragState.pointerId) return;
+      const { row, handle } = dragState;
+      row.classList.remove('dragging');
+      row.style.transform = '';
+      try { handle.releasePointerCapture(e.pointerId); } catch (err) {}
+      dragState = null;
+      renderVoiceOrderModalList();
+    };
+
+    voiceOrderList.addEventListener('pointerup', endDrag);
+    voiceOrderList.addEventListener('pointercancel', endDrag);
+
+    voiceOrderList.addEventListener('click', (e) => {
+      const moveBtn = e.target.closest('.voice-order-move-btn');
+      if (!moveBtn) return;
+      const key = moveBtn.dataset.vkey;
+      const dir = moveBtn.dataset.move;
+      const idx = draftVoiceOrder.indexOf(key);
+      if (idx === -1) return;
+      const nextIdx = dir === 'up' ? idx - 1 : idx + 1;
+      if (nextIdx < 0 || nextIdx >= draftVoiceOrder.length) return;
+      const [moved] = draftVoiceOrder.splice(idx, 1);
+      draftVoiceOrder.splice(nextIdx, 0, moved);
+      vibrate(15);
+      renderVoiceOrderModalList();
+    });
+
+    voiceOrderList.addEventListener('change', (e) => {
+      const chk = e.target.closest('.voice-order-check');
+      if (!chk) return;
+      const key = chk.dataset.vkey;
+      if (!key) return;
+      draftVoiceFields[key] = chk.checked;
+      const row = chk.closest('.voice-order-item');
+      if (row) row.classList.toggle('disabled-token', !chk.checked);
+      renderVoiceOrderPreview();
+    });
+  }
+
+  if (btnOpenVoiceOrder) btnOpenVoiceOrder.addEventListener('click', openVoiceOrderModal);
+  if (btnCloseVoiceOrder) btnCloseVoiceOrder.addEventListener('click', closeVoiceOrderModal);
+  if (modalVoiceOrder) {
+    modalVoiceOrder.addEventListener('click', (e) => {
+      if (e.target === modalVoiceOrder) closeVoiceOrderModal();
+    });
+  }
+  if (btnResetVoiceOrder) {
+    btnResetVoiceOrder.addEventListener('click', () => {
+      draftVoiceOrder = DEFAULT_VOICE_ROUND_ORDER.slice();
+      draftVoiceFields = { ...DEFAULT_VOICE_ROUND_FIELDS };
+      renderVoiceOrderModalList();
+      showToast('Порядок сброшен по умолчанию');
+    });
+  }
+  if (btnPreviewVoiceOrder) {
+    btnPreviewVoiceOrder.addEventListener('click', () => {
+      const sample = buildVoiceOrderSampleBatches(draftVoiceOrder, draftVoiceFields);
+      const previewSpeech = sample.batch2
+        ? `${sample.batch1}. После пятнадцати секунд: пятнадцать секунд. ${sample.batch2}`
+        : sample.batch1;
+      if (!previewSpeech) {
+        showToast('Выберите хотя бы одну переменную');
+        return;
+      }
+      speak(previewSpeech, state.voicePrefs.rate || 1.1, true);
+    });
+  }
+  if (btnSaveVoiceOrder) {
+    btnSaveVoiceOrder.addEventListener('click', () => {
+      state.voicePrefs.roundOrder = normalizeVoiceRoundOrder(draftVoiceOrder);
+      state.voicePrefs.roundFields = normalizeVoiceRoundFields(draftVoiceFields);
+      saveSettings();
+      syncVoiceSettingsModalUI();
+      closeVoiceOrderModal();
+      showToast('Порядок сводки сохранён');
+    });
+  }
 
   if (voiceLeadPills) {
     voiceLeadPills.addEventListener('click', (e) => {
@@ -8628,10 +9443,11 @@
   btnTestVoice.addEventListener('click', () => {
     const leadSec = getVoiceLeadSec();
     const leadHint = leadSec > 0 ? ` Опережение таймера ${leadSec} ${pluralRu(leadSec, 'секунда', 'секунды', 'секунд')}.` : '';
-    const sample = state.voicePrefs.motivation
-      ? `Круг 5, время одна минута десять секунд. Опережение пять секунд. Ровный темп как метроном!${leadHint}`
-      : `Круг 5, время одна минута десять секунд. Осталось десять минут.${leadHint}`;
-    speak(sample, state.voicePrefs.rate || 1.1, true);
+    const sample = buildVoiceOrderSampleBatches(state.voicePrefs.roundOrder, state.voicePrefs.roundFields);
+    const body = sample.batch2
+      ? `${sample.batch1}. Далее на пятнадцатой секунде: пятнадцать секунд. ${sample.batch2}`
+      : (sample.batch1 || 'Круг 5, время одна минута две секунды.');
+    speak(`${body}${leadHint}`, state.voicePrefs.rate || 1.1, true);
   });
 
   if (settingsThemeGrid) {
@@ -8716,7 +9532,7 @@
         stage50Spoken: elapsedRatio >= 0.50,
         stage75Spoken: elapsedRatio >= 0.75,
         alerted2Min: false,
-        alerted3MinMath: remainingMs <= 165000,
+        alerted3MinMath: (durationMs - effectiveElapsedMs) <= 165000,
         recordTiedSpoken: (saved.completedRounds || 0) >= histRef.recordRounds,
         recordBeatenSpoken: (saved.completedRounds || 0) > histRef.recordRounds,
         hotStartWarned: (saved.completedRounds || 0) >= 2,
@@ -8730,6 +9546,10 @@
         roundLockUntil: 0,
         roundLockTimeout: null,
         lastVoiceSpeakAt: now,
+        speechBusyUntil: 0,
+        activeSpeechPriority: 0,
+        pendingVoiceQueue: [],
+        batch15Spoken: false,
         timerInterval: null,
         wakeLockSentinel: null,
         isOvertime: effectiveElapsedMs >= durationMs,

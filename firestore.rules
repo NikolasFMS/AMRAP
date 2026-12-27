@@ -58,10 +58,31 @@ service cloud.firestore {
         (listVal.size() == 0 || (listVal[0] is map && listVal[0].keys().size() <= 10));
     }
 
+    function isValidRoundOrder(listVal) {
+      return listVal is list &&
+        listVal.size() >= 1 &&
+        listVal.size() <= 6 &&
+        listVal[0] is string &&
+        listVal[0].size() >= 1 &&
+        listVal[0].size() <= 20;
+    }
+
+    function isValidRoundFields(rf) {
+      return rf is map &&
+        rf.keys().hasAll(['round', 'split', 'delta', 'remaining', 'coach', 'reps']) &&
+        rf.keys().hasOnly(['round', 'split', 'delta', 'remaining', 'coach', 'reps']) &&
+        rf.round is bool &&
+        rf.split is bool &&
+        rf.delta is bool &&
+        rf.remaining is bool &&
+        rf.coach is bool &&
+        rf.reps is bool;
+    }
+
     function isValidVoicePrefs(vp) {
       return vp is map &&
-        vp.keys().hasAll(['roundSummary', 'roundIntervals', 'delayWarnings', 'fastStartAlert', 'motivation', 'countdown', 'autoSpeakFinishCoach', 'leadTimeSec', 'rate']) &&
-        vp.keys().hasOnly(['roundSummary', 'roundIntervals', 'delayWarnings', 'fastStartAlert', 'motivation', 'countdown', 'autoSpeakFinishCoach', 'leadTimeSec', 'rate']) &&
+        vp.keys().hasAll(['roundSummary', 'roundIntervals', 'delayWarnings', 'fastStartAlert', 'motivation', 'countdown', 'autoSpeakFinishCoach', 'batchVoiceInfo', 'leadTimeSec', 'rate', 'roundOrder', 'roundFields']) &&
+        vp.keys().hasOnly(['roundSummary', 'roundIntervals', 'delayWarnings', 'fastStartAlert', 'motivation', 'countdown', 'autoSpeakFinishCoach', 'batchVoiceInfo', 'leadTimeSec', 'rate', 'roundOrder', 'roundFields']) &&
         vp.roundSummary is bool &&
         vp.roundIntervals is bool &&
         vp.delayWarnings is bool &&
@@ -69,8 +90,11 @@ service cloud.firestore {
         vp.motivation is bool &&
         vp.countdown is bool &&
         vp.autoSpeakFinishCoach is bool &&
+        vp.batchVoiceInfo is bool &&
         vp.leadTimeSec is number && vp.leadTimeSec >= 0 && vp.leadTimeSec <= 3 &&
-        vp.rate is number && vp.rate >= 0.5 && vp.rate <= 2.0;
+        vp.rate is number && vp.rate >= 0.5 && vp.rate <= 2.0 &&
+        isValidRoundOrder(vp.roundOrder) &&
+        isValidRoundFields(vp.roundFields);
     }
 
     // ==================== VALIDATION BLUEPRINTS ====================

@@ -141,6 +141,36 @@ function sanitizePaceMode(val) {
   return ['session', 'record', 'target'].includes(val) ? val : 'record';
 }
 
+const VOICE_ROUND_KEYS = ['round', 'split', 'delta', 'remaining', 'coach', 'reps'];
+
+function sanitizeVoiceRoundOrder(order) {
+  const result = [];
+  if (Array.isArray(order)) {
+    for (const raw of order) {
+      const key = String(raw || '').trim();
+      if (VOICE_ROUND_KEYS.includes(key) && !result.includes(key)) {
+        result.push(key);
+      }
+    }
+  }
+  for (const key of VOICE_ROUND_KEYS) {
+    if (!result.includes(key)) result.push(key);
+  }
+  return result;
+}
+
+function sanitizeVoiceRoundFields(fields) {
+  const src = fields && typeof fields === 'object' ? fields : {};
+  return {
+    round: src.round !== false,
+    split: src.split !== false,
+    delta: src.delta !== false,
+    remaining: src.remaining !== false,
+    coach: src.coach !== false,
+    reps: src.reps === true,
+  };
+}
+
 function sanitizeVoicePrefs(vp) {
   const src = vp && typeof vp === 'object' ? vp : {};
   return {
@@ -151,8 +181,11 @@ function sanitizeVoicePrefs(vp) {
     motivation: src.motivation !== false,
     countdown: src.countdown !== false,
     autoSpeakFinishCoach: src.autoSpeakFinishCoach !== false,
+    batchVoiceInfo: src.batchVoiceInfo !== false,
     leadTimeSec: Math.round(clampNum(src.leadTimeSec, 0, 3, 0)),
     rate: clampNum(src.rate, 0.5, 2.0, 1.1),
+    roundOrder: sanitizeVoiceRoundOrder(src.roundOrder),
+    roundFields: sanitizeVoiceRoundFields(src.roundFields),
   };
 }
 
